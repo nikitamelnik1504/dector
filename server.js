@@ -72,7 +72,7 @@ app.get('/clients/delete', async (req, res) => {
     getFileData('./assets/clients.json', async (json) => {
        const data = JSON.parse(json);
        for (el of data) { if (el.status == 'complete') { delete el; } }
-       setFileData('./assets/clients.json', '');
+       setFileData('./assets/clients.json', '[]');
        console.log(data);
     });
 });
@@ -161,6 +161,7 @@ app.post('/processing/add', (req, res) => {
                    if (!isAppiumStarted) {;
                     getFileData('./assets/clients.json', async (json) => {
                         const data = JSON.parse(json);
+console.log(data)
                         const filteredData = data.filter(process => process.status === 'sending');
                         isAppiumStarted = true;
                         await runWhatsappSpammer(driver, filteredData, message);

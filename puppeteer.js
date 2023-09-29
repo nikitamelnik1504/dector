@@ -8,6 +8,7 @@ async function isValidPhoneNumber(number) {
 }
 
 async function parseAutoRia(urls, browser, filterId) {
+console.log('123');
     const page = await browser.newPage();
     const phones = [];
 
@@ -33,7 +34,9 @@ async function parseAutoRia(urls, browser, filterId) {
 
                         path = './assets/clients.json';
                         await getFileData(path, async (clients) => {
-                            clients = JSON.parse(clients);
+                           console.log(clients)
+ clients = JSON.parse(clients);
+console.log(clients)
                             let foundMath = false;
                             for (const el of clients) {
                                 for (const client of el.clients) {
@@ -88,8 +91,8 @@ function parseSearch(data = [], url = "https://auto.ria.com/uk/advanced-search/"
     return new Promise(async (resolve, reject) => {
         const browser = await puppeteer.launch({ args: ['--no-sandbox', '--disable-setuid-sandbox'] });
         const page = await browser.newPage();
+console.log(true);
         await page.goto(url, { waitUntil: 'networkidle0', timeout: 0 });
-     
         const cookie = await page.$('label.js-close.c-notifier-btn');
         // await page.evaluate(() => {
         //     window.scrollTo(0, document.body.scrollHeight);
