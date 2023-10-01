@@ -115,7 +115,7 @@ align-items: center;}
 </style>
                             <div class="card-header d-flex test">
                                 <h4 class="card-title"> Simple Table</h4>
-      <button type="button" class="btn">Clear</button>
+      <button id="clear" type="button" class="btn">Clear</button>
                             </div>
                             <div class="card-body">
                                 <div class="table-responsive">
@@ -262,7 +262,6 @@ align-items: center;}
     <script>
 
         const table = document.querySelector('.table tbody');
-
         fetch('/processing/get')
             .then(response => response.json())
             .then(json => {
@@ -275,6 +274,11 @@ align-items: center;}
                     });
                 }
             });
+
+        document.querySelector('#clear').addEventListener('click', () => {
+          fetch('/processings/delete');
+          window.location.reload();
+        });
     </script>
 </body>
 </html>

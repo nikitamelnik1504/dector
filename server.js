@@ -72,16 +72,23 @@ app.get('/clients/delete', async (req, res) => {
     getFileData('./assets/clients.json', async (json) => {
        const data = JSON.parse(json);
        for (el of data) { if (el.status == 'complete') { delete el; } }
-       setFileData('./assets/clients.json', '[]');
+       setFileData('./assets/clients.json', []);
        console.log(data);
     });
 });
 
+app.get('/processings/delete', async (req, res) => {
+     //setFileData('./assets/processing.json', JSON.parse(""));
+     //fs.writeFile('./assets/processing.json', '');
+    await fs.writeFileSync('./assets/processing.json', '', 'utf8');
+});
+	
 app.get('/processing', (req, res) => {
     res.render('processing');
 });
 
 app.get('/processing/get', (req, res) => {
+console.log('get')
     fs.readFile(processing_path, 'utf8', (err, processing_data) => {
         console.log(processing_data);
         res.json(processing_data);
