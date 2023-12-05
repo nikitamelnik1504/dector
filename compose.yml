@@ -1,15 +1,15 @@
 services:
   appium-android:
     image: android-emulator
-    build: ./appium-server
+    build: ./appium-android-server
     ports:
-      - 4725:4725
+      - 4723:4723
     container_name: appium-android-server
     privileged: true
     command:
       - bash
       - -c
       - |
-        ./start_emu_headless.sh
+        ./start_emulator_and_appium.sh
     tty: true
     stdin_open: true

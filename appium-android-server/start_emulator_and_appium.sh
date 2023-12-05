@@ -25,14 +25,14 @@ function check_hardware_acceleration() {
 
 hw_accel_flag=$(check_hardware_acceleration)
 
-function launch_emulator() {
+function emulator_launch() {
   adb devices | grep emulator | cut -f1 | xargs -I {} adb -s "{}" emu kill
   options="@${emulator_name} -no-window -no-snapshot -noaudio -no-boot-anim -memory 648 ${hw_accel_flag} -gpu swiftshader_indirect -camera-back none -cores 4"
   echo "${OSTYPE}: emulator ${options}"
   nohup emulator $options &
 }
 
-function check_emulator_status() {
+function emulator_check_status() {
   hw_accel_support=$(grep -E -c '(vmx|svm)' /proc/cpuinfo)
   if [[ $hw_accel_support == 0 ]]; then
     printf "${YE}==> Acceleration is disabled, android launch could take more than 10 minutes. Please be patient!${NC}\n"
@@ -65,28 +65,40 @@ function check_emulator_status() {
   done
 }
 
-function disable_animation() {
+function emulator_disable_animation() {
   printf "${BL}==> Disabling animations...\n"
   adb shell "settings put global window_animation_scale 0.0"
   adb shell "settings put global transition_animation_scale 0.0"
   adb shell "settings put global animator_duration_scale 0.0"
 }
 
-function hidden_policy() {
+function emulator_hidden_policy() {
   printf "${BL}==> Configuring hidden ploicy...\n"
   adb shell "settings put global hidden_api_policy_pre_p_apps 1;settings put global hidden_api_policy_p_apps 1;settings put global hidden_api_policy 1"
 }
 
-launch_emulator
+emulator_launch
 sleep 2
-check_emulator_status
+emulator_check_status
 sleep 1
-disable_animation
+emulator_disable_animation
 sleep 1
-hidden_policy
+emulator_hidden_policy
 sleep 1
 
-while true; do
-  printf "\e[K${G}==> \u2713 Emulator is working!${NC}\n"
-  sleep 30
-done
+printf "\e[K${G}==> \u2713 Emulator is working!${NC}\n"
+
+function appium_start() {
+  source /root/.bashrc
+  if [ "$APPIUM_PORT" == "" ] || [ "$APPIUM_PORT" == null ]; then
+    printf "${G}==>  ${YE}No port provided, instance will run on 4723 ${G}<==${NC}""\n"
+    sleep 0.5
+    appium
+  else
+    printf "${G}==>  ${BL}Instance will run on ${YE}${APPIUM_PORT} ${G}<==${NC}""\n"
+    sleep 0.5
+    appium -p $APPIUM_PORT
+  fi
+}
+
+appium_start

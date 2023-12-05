@@ -61,7 +61,20 @@ RUN echo "no" | avdmanager --verbose create avd --force --name "${EMULATOR_NAME}
 #=========================
 COPY . /
 
-RUN chmod a+x start_emu_headless.sh
+RUN chmod a+x start_emulator_and_appium.sh
+
+WORKDIR /appium
+
+RUN wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash && \
+    source ~/.bashrc && \
+    nvm install 18 && \
+    nvm use 18
+
+RUN source ~/.bashrc && \
+    npm i -g appium@next --unsafe-perm=true && \
+    appium driver install uiautomator2
+
+WORKDIR /
 
 #=======================
 # framework entry point
