@@ -77,6 +77,11 @@ function emulator_hidden_policy() {
   adb shell "settings put global hidden_api_policy_pre_p_apps 1;settings put global hidden_api_policy_p_apps 1;settings put global hidden_api_policy 1"
 }
 
+function emulator_install_whatsapp() {
+  printf "${BL}==> Installing WhatsApp...\n"
+  adb install apk/whatsapp.apk
+}
+
 emulator_launch
 sleep 2
 emulator_check_status
@@ -84,6 +89,8 @@ sleep 1
 emulator_disable_animation
 sleep 1
 emulator_hidden_policy
+sleep 1
+emulator_install_whatsapp
 sleep 1
 
 printf "\e[K${G}==> \u2713 Emulator is working!${NC}\n"
