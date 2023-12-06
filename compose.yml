@@ -13,3 +13,8 @@ services:
         ./start_emulator_and_appium.sh
     tty: true
     stdin_open: true
+  parser:
+    build: ./parser
+    ports:
+      - 3000:3000
+    container_name: parser
