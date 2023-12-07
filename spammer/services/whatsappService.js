@@ -3,7 +3,7 @@ const { remote } = require('webdriverio');
 async function getRemote() {
   const driver = await remote({
     path: '/',
-    port: 5900,
+    port: 4723,
     capabilities: {
       platformName: 'Android',
       'appium:deviceName': 'Nexus 6',

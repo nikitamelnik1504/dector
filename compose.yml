@@ -19,6 +19,7 @@ services:
       - 3000:3000
     container_name: parser
   spammer:
+    network_mode: 'host'
     depends_on:
       - appium-android
     build: ./spammer
