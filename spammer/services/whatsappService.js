@@ -19,7 +19,7 @@ async function getRemote() {
     }
   });
   try {
-    await driver.launchApp();
+    await driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
     console.log('Initialized');
   } catch { }
 
