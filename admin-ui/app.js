@@ -1,35 +1,37 @@
 // const { parseSearch } = require('./puppeteer.js');
 // const { runWhatsappSpammer, checkInterestedStatus, auth, authNextStep, checkAuth, getRemote, executeADBCommand } = require('./emulator/appium.js');
 // const { getFileData, setFileData } = require('./functions');
+
 const fs = require('fs');
-const { exec, spawn } = require('child_process');
+const {exec, spawn} = require('child_process');
 const path = require('path');
 const express = require('express');
 const app = express();
 
+function getFileData(path, callback) {
+  if (fs.existsSync(path)) {
+    fs.readFile(path, 'utf-8', (err, data) => {
+      callback(data, err);
+    });
+  }
+}
+
+function setFileData(path, data) {
+  fs.writeFileSync(path, JSON.stringify(data), 'utf8', (error) => {
+  });
+}
+
 let isProcessing = false;
-const processing_path = './assets/processing.json';
+const processing_path = './db/processing.json';
 
 let message = '';
-
-
-let driver;
-
-(async () => {
-  // driver = await getRemote();
-  //
-  // getFileData('./assets/message.json', (data) => {
-  //   console.log(JSON.parse(data));
-  //   message = JSON.parse(data);
-  // });
-})();
 
 app.get('/login', (req, res) => {
   res.render('login');
 })
 
 app.set('view engine', 'ejs');
-app.use(express.static(path.join(__dirname, 'assets')));
+app.use(express.static(path.join(__dirname, 'db')));
 
 app.get('/', (req, res) => {
   res.render('dashboard');
@@ -38,10 +40,10 @@ app.get('/', (req, res) => {
 app.get('/clients', async (req, res) => {
   res.render('clients');
 
-  // const interested = await checkInterestedStatus(driver);
+  const interested = fetch('0.0.0.0:3001/whatsapp/checkInterestedStatus');
 
   // if (interested) {
-  //     getFileData('./assets/clients.json', (json) => {
+  //     getFileData('./db/clients.json', (json) => {
   //         const data = JSON.parse(json);
 
   //         for (const interes of interested) {
@@ -53,7 +55,7 @@ app.get('/clients', async (req, res) => {
   //                 }
   //             });
   //         }
-  //         setFileData('./assets/clients.json', data);
+  //         setFileData('./db/clients.json', data);
   //     });
   // }
 });
@@ -61,7 +63,7 @@ app.get('/clients', async (req, res) => {
 app.get('/client/:id', async (req, res) => {
   const id = parseInt(req.params.id);
 
-  getFileData('./assets/clients.json', async (json) => {
+  getFileData('./db/clients.json', async (json) => {
     const data = JSON.parse(json);
     const client = data.map(el => el.clients.find(filter => filter.id == id));
     res.render('client', client[0]);
@@ -69,9 +71,13 @@ app.get('/client/:id', async (req, res) => {
 });
 
 app.get('/clients/delete', async (req, res) => {
-  getFileData('./assets/clients.json', async (json) => {
+  getFileData('./db/clients.json', async (json) => {
     const data = JSON.parse(json);
-    for (el of data) { if (el.status == 'complete') { delete el; } }
+    for (el of data) {
+      if (el.status == 'complete') {
+        delete el;
+      }
+    }
     console.log(data);
   });
 });
@@ -96,12 +102,13 @@ app.post('/processing/add', (req, res) => {
   req.on('end', () => {
     let jsonData = JSON.parse(data);
     waitProcess();
+
     function waitProcess() {
       getFileData(processing_path, (processing_data) => {
         if (processing_data) {
           processing_data = JSON.parse(processing_data);
           const foundedProccessing = processing_data.some(obj => {
-            const objCopy = { ...obj };
+            const objCopy = {...obj};
             delete objCopy.id;
             delete objCopy.status;
             delete jsonData.id;
@@ -156,8 +163,9 @@ app.post('/processing/add', (req, res) => {
           console.log('puppeteer close');
           await processQueue();
         } else {
-          if (!isAppiumStarted) {;
-            getFileData('./assets/clients.json', async (json) => {
+          if (!isAppiumStarted) {
+            ;
+            getFileData('./db/clients.json', async (json) => {
               const data = JSON.parse(json);
               const filteredData = data.filter(process => process.status === 'sending');
               isAppiumStarted = true;
@@ -184,7 +192,7 @@ app.get('/config', async (req, res) => {
   //         'auth': check
   //     }
 
-  //     setFileData('./assets/config.json', data);
+  //     setFileData('./db/config.json', data);
   // }
 
 });
@@ -195,11 +203,11 @@ app.get('/config/auth/qr', async (req, res) => {
   if (await authQrCode) {
     res.statusCode = 200;
     res.end(JSON.stringify(true));
-    setFileData('./assets/config.json', { 'auth': true });
+    setFileData('./db/config.json', {'auth': true});
   } else {
     res.statusCode = 500;
     res.end(JSON.stringify(false));
-    setFileData('./assets/config.json', { 'auth': false });
+    setFileData('./db/config.json', {'auth': false});
   }
 
 });
@@ -221,22 +229,23 @@ app.post('/config/auth', (req, res) => {
   req.on('end', () => {
     const data = JSON.parse(json);
 
+    fetch('0.0.0.0:3001/whatsapp/auth', {
+      method: 'POST'
+    });
 
+    if (data.message === null) {
+      if (data.code === null) {
 
+        // auth(driver, data.number);
+      } else {
+        authNextStep(driver, data.bot_name, data.code);
+      }
+    } else {
+      message = data.message;
+      setFileData('./db/message.json', data.message);
+    }
 
-    // console.log(data);
-    // if (data.message === null) {
-    //     if (data.code === null) {
-    //         auth(driver, data.number);
-    //     } else {
-    //         authNextStep(driver, data.bot_name, data.code);
-    //     }
-    // } else {
-    //     message = data.message;
-    //     setFileData('./assets/message.json', data.message);
-    // }
-
-    setFileData('./assets/config.json', { 'auth': true });
+    setFileData('./db/config.json', {'auth': true});
     res.statusCode = 200;
     res.end(JSON.stringify(true));
   });
@@ -247,7 +256,7 @@ app.get('/config/logout', async (req, res) => {
   const data = {
     'auth': false
   }
-  setFileData('./assets/config.json', data);
+  setFileData('./db/config.json', data);
 
 });
 
@@ -260,7 +269,7 @@ app.post('/config/message', (req, res) => {
   req.on('end', () => {
     const data = JSON.parse(json);
     console.log(data.message);
-    setFileData('./assets/message.json', data.message);
+    setFileData('./db/message.json', data.message);
     res.statusCode = 200;
     res.end(JSON.stringify(true));
   })
@@ -281,7 +290,7 @@ app.listen(3000, () => {
 function runEmulator() {
   const docker = 'docker';
   const emulatorArgs = ['exec', '--privileged', 'appium-android-server', 'emulator', '@nexus', '-no-window', '-no-snapshot', '-noaudio', '-no-boot-anim', '-memory', '648', '-accel', 'on', '-gpu', 'swiftshader_indirect', '-camera-back', 'none', '-cores', '4'];
-  const emulatorProcess = spawn(docker, emulatorArgs, { stdio: 'inherit' });
+  const emulatorProcess = spawn(docker, emulatorArgs, {stdio: 'inherit'});
   new Promise((resolve) => setTimeout(resolve, 15000));
   const appiumProcess = spawn(docker, ['exec', '--privileged', 'appium-android-server', 'bash', '-c', 'appium -p 5900'])
   new Promise((resolve) => setTimeout(resolve, 15000));

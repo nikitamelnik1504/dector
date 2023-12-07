@@ -1,31 +1,182 @@
-const { remote } = require('webdriverio');
+const {remote} = require('webdriverio');
 
-async function getRemote() {
-  const driver = await remote({
-    path: '/',
-    port: 4723,
-    capabilities: {
-      platformName: 'Android',
-      'appium:deviceName': 'Nexus 6',
-      'appium:appPackage': 'com.whatsapp',
-      'appium:appActivity': 'com.whatsapp.Main',
-      "appium:automationName": 'uiautomator2',
-      'appium:noReset': true,
-      'appium:fullReset': false,
-      'appium:newCommandTimeout': 0,
-      'appium:adbExecTimeout': 2147483647,
-      'appium:appWaitDuration': 0,
-      'appium:uiautomator2ServerLaunchTimeout': 6000000
+class WhatsappService {
+  driver;
+
+  constructor() {
+    this.driver = this.getRemote();
+  }
+
+  async getRemote() {
+    const driver = await remote({
+      path: '/',
+      port: 4723,
+      capabilities: {
+        platformName: 'Android',
+        'appium:deviceName': 'Nexus 6',
+        'appium:appPackage': 'com.whatsapp',
+        'appium:appActivity': 'com.whatsapp.Main',
+        "appium:automationName": 'uiautomator2',
+        'appium:noReset': true,
+        'appium:fullReset': false,
+        'appium:newCommandTimeout': 0,
+        'appium:adbExecTimeout': 2147483647,
+        'appium:appWaitDuration': 0,
+        'appium:uiautomator2ServerLaunchTimeout': 6000000
+      }
+    });
+    try {
+      await driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
+      console.log('Initialized');
+    } catch {
     }
-  });
-  try {
-    await driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
-    console.log('Initialized');
-  } catch { }
 
-  return driver;
+    return driver;
+  }
+
+  /**
+   * @returns {Promise<[]>}
+   */
+  async checkInterestedStatus() {
+    let driver = this.driver;
+
+    async function check() {
+      if (await findElement('resourceId("com.whatsapp:id/conversations_row_message_count")')) {
+        await getInterested();
+        await check();
+      } else {
+        console.log(false);
+        // await driver.closeApp();
+      }
+    }
+
+    async function getInterested() {
+      await elClick('resourceId("com.whatsapp:id/conversations_row_message_count")');
+      const numberElement = await findElement('resourceId("com.whatsapp:id/conversation_contact_name")');
+      const messageElements = await driver.$$('android=new UiSelector().resourceId("com.whatsapp:id/message_text")');
+      const messageElement = await messageElements[messageElements.length - 1];
+      const number = await numberElement.getText();
+      const message = await messageElement.getText()
+      await clients.push({
+        'number': number,
+        'message': message
+      })
+    }
+
+    async function findElement(element, timeout = 36000) {
+      try {
+        const selector = `android=new UiSelector().${element}`;
+        await driver.$(selector).waitForDisplayed({timeout: timeout});
+        return await driver.$(selector);
+      } catch {
+        return null;
+      }
+    }
+
+    async function elClick(el) {
+      try {
+        const element = await findElement(el);
+        if (element !== null) {
+          await element.click();
+        }
+      } catch (err) {
+        console.log(`element ${el} undefined` + '' + err);
+      }
+    }
+
+    await driver.closeApp();
+    await driver.launchApp();
+
+    const clients = [];
+    await check();
+    console.log(clients);
+    return clients;
+  }
+
+  async auth(number) {
+    await this.driver.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
+    await this.driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
+
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+    await elClick('text("CONTINUE")');
+    await elClick('resourceId("com.whatsapp:id/next_button")');
+
+    // const registration_phone = number.replace(/^\+380/, "");
+    //Step 1:
+
+    // await new Promise((resolve) => setTimeout(resolve, 25000));
+
+    if (await findElement('resourceId("com.whatsapp:id/eula_accept")')) {
+      await elClick('resourceId("com.whatsapp:id/eula_accept")');
+      await elClick('resourceId("com.whatsapp:id/menuitem_overflow")');
+      await elClick('text("Link to existing account")');
+
+      await new Promise((resolve) => setTimeout(resolve, 10000));
+      await executeADBCommand(`exec-out screencap -p > ./assets/qr.png`);
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+
+      return true;
+
+
+      // //Step2:
+      // await elClick('resourceId("com.whatsapp:id/eula_accept")');
+      // await new Promise((resolve) => setTimeout(resolve, 5000));
+
+      // // //Step3:
+      // await elClick('text("United States")');
+      // await new Promise((resolve) => setTimeout(resolve, 3000));
+      // await elClick('resourceId("com.whatsapp:id/menuitem_search")');
+      // await new Promise((resolve) => setTimeout(resolve, 3000));
+      // await elSetValue('resourceId("com.whatsapp:id/search_src_text")', 'Ukraine');
+      // await new Promise((resolve) => setTimeout(resolve, 5000));
+      // await elClick('resourceId("com.whatsapp:id/country_first_name")');
+      // await new Promise((resolve) => setTimeout(resolve, 3000));
+      // await elSetValue('resourceId("com.whatsapp:id/registration_phone")', registration_phone);
+      // await new Promise((resolve) => setTimeout(resolve, 3000));
+      // await elClick('resourceId("com.whatsapp:id/registration_submit")');
+      // await new Promise((resolve) => setTimeout(resolve, 20000));
+      // await elClick('resourceId("android:id/button1")');
+      // await new Promise((resolve) => setTimeout(resolve, 15000));
+      // if (await findElement('text("OK")')) {
+      //   await elClick('text("OK")');
+
+      // }
+    }
+    return false;
+
+    async function findElement(element, timeout = 20000) {
+      try {
+        const selector = `android=new UiSelector().${element}`;
+        await driver.$(selector).waitForDisplayed({timeout: timeout});
+        return await driver.$(selector);
+      } catch {
+        return null;
+      }
+    }
+
+    async function elClick(el) {
+      try {
+        const element = await findElement(el);
+        if (element !== null) {
+          await element.click();
+        }
+      } catch (err) {
+        console.log(`element ${el} undefined` + '' + err);
+      }
+    }
+
+    async function elSetValue(el, value) {
+      try {
+        const element = await findElement(el);
+        if (element !== null) {
+          await element.setValue(value);
+        }
+      } catch (err) {
+        console.log(`element ${el} undefined` + '' + err);
+      }
+    }
+  }
 }
-
 
 
 async function runWhatsappSpammer(driver, clients_list, message) {
@@ -87,9 +238,11 @@ async function runWhatsappSpammer(driver, clients_list, message) {
   async function findElement(element, timeout = 30000) {
     try {
       const selector = `android=new UiSelector().${element}`;
-      await driver.$(selector).waitForDisplayed({ timeout: timeout });
+      await driver.$(selector).waitForDisplayed({timeout: timeout});
       return await driver.$(selector);
-    } catch { return null; }
+    } catch {
+      return null;
+    }
   }
 
   async function elClick(el) {
@@ -193,61 +346,6 @@ async function runWhatsappSpammer(driver, clients_list, message) {
   //await screenshot();
 }
 
-async function checkInterestedStatus(driver) {
-
-  async function check() {
-    if (await findElement('resourceId("com.whatsapp:id/conversations_row_message_count")')) {
-      await getInterested();
-      await check();
-    } else {
-      console.log(false);
-      // await driver.closeApp();
-    }
-  }
-
-  async function getInterested() {
-    await elClick('resourceId("com.whatsapp:id/conversations_row_message_count")');
-    const numberElement = await findElement('resourceId("com.whatsapp:id/conversation_contact_name")');
-    const messageElements = await driver.$$('android=new UiSelector().resourceId("com.whatsapp:id/message_text")');
-    const messageElement = await messageElements[messageElements.length - 1];
-    const number = await numberElement.getText();
-    const message = await messageElement.getText()
-    await clients.push({
-      'number': number,
-      'message': message
-    })
-  }
-
-  async function findElement(element, timeout = 36000) {
-    try {
-      const selector = `android=new UiSelector().${element}`;
-      await driver.$(selector).waitForDisplayed({ timeout: timeout });
-      return await driver.$(selector);
-    } catch { return null; }
-  }
-
-  async function elClick(el) {
-    try {
-      const element = await findElement(el);
-      if (element !== null) {
-        await element.click();
-      }
-    } catch (err) {
-      console.log(`element ${el} undefined` + '' + err);
-    }
-  }
-
-
-  await driver.closeApp();
-  await driver.launchApp();
-
-  const clients = [];
-  await check();
-  console.log(clients);
-  return clients;
-
-}
-
 async function checkAuth(driver) {
   driver.closeApp();
   driver.launchApp();
@@ -261,9 +359,11 @@ async function checkAuth(driver) {
   async function findElement(element, timeout = 6000) {
     try {
       const selector = `android=new UiSelector().${element}`;
-      await driver.$(selector).waitForDisplayed({ timeout: timeout });
+      await driver.$(selector).waitForDisplayed({timeout: timeout});
       return await driver.$(selector);
-    } catch { return null; }
+    } catch {
+      return null;
+    }
   }
 
   async function elClick(el) {
@@ -271,91 +371,6 @@ async function checkAuth(driver) {
       const element = await findElement(el);
       if (element !== null) {
         await element.click();
-      }
-    } catch (err) {
-      console.log(`element ${el} undefined` + '' + err);
-    }
-  }
-}
-
-async function auth(driver, number) {
-  await driver.closeApp();
-  await driver.launchApp();
-  await new Promise((resolve) => setTimeout(resolve, 10000));
-  await elClick('text("CONTINUE")');
-  await elClick('resourceId("com.whatsapp:id/next_button")');
-
-  // const registration_phone = number.replace(/^\+380/, "");
-  //Step 1:
-
-  // await new Promise((resolve) => setTimeout(resolve, 25000));
-
-  if (await findElement('resourceId("com.whatsapp:id/eula_accept")')) {
-    await elClick('resourceId("com.whatsapp:id/eula_accept")');
-    await elClick('resourceId("com.whatsapp:id/menuitem_overflow")');
-    await elClick('text("Link to existing account")');
-
-    await new Promise((resolve) => setTimeout(resolve, 10000));
-    await executeADBCommand(`exec-out screencap -p > ./assets/qr.png`);
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-
-    return true;
-
-
-
-
-
-
-    // //Step2:
-    // await elClick('resourceId("com.whatsapp:id/eula_accept")');
-    // await new Promise((resolve) => setTimeout(resolve, 5000));
-
-    // // //Step3:
-    // await elClick('text("United States")');
-    // await new Promise((resolve) => setTimeout(resolve, 3000));
-    // await elClick('resourceId("com.whatsapp:id/menuitem_search")');
-    // await new Promise((resolve) => setTimeout(resolve, 3000));
-    // await elSetValue('resourceId("com.whatsapp:id/search_src_text")', 'Ukraine');
-    // await new Promise((resolve) => setTimeout(resolve, 5000));
-    // await elClick('resourceId("com.whatsapp:id/country_first_name")');
-    // await new Promise((resolve) => setTimeout(resolve, 3000));
-    // await elSetValue('resourceId("com.whatsapp:id/registration_phone")', registration_phone);
-    // await new Promise((resolve) => setTimeout(resolve, 3000));
-    // await elClick('resourceId("com.whatsapp:id/registration_submit")');
-    // await new Promise((resolve) => setTimeout(resolve, 20000));
-    // await elClick('resourceId("android:id/button1")');
-    // await new Promise((resolve) => setTimeout(resolve, 15000));
-    // if (await findElement('text("OK")')) {
-    //   await elClick('text("OK")');
-
-    // }
-  }
-  return false;
-
-  async function findElement(element, timeout = 20000) {
-    try {
-      const selector = `android=new UiSelector().${element}`;
-      await driver.$(selector).waitForDisplayed({ timeout: timeout });
-      return await driver.$(selector);
-    } catch { return null; }
-  }
-
-  async function elClick(el) {
-    try {
-      const element = await findElement(el);
-      if (element !== null) {
-        await element.click();
-      }
-    } catch (err) {
-      console.log(`element ${el} undefined` + '' + err);
-    }
-  }
-
-  async function elSetValue(el, value) {
-    try {
-      const element = await findElement(el);
-      if (element !== null) {
-        await element.setValue(value);
       }
     } catch (err) {
       console.log(`element ${el} undefined` + '' + err);
@@ -383,9 +398,11 @@ async function authNextStep(driver, bot_name, code) {
   async function findElement(element, timeout = 60000) {
     try {
       const selector = `android=new UiSelector().${element}`;
-      await driver.$(selector).waitForDisplayed({ timeout: timeout });
+      await driver.$(selector).waitForDisplayed({timeout: timeout});
       return await driver.$(selector);
-    } catch { return null; }
+    } catch {
+      return null;
+    }
   }
 
   async function elClick(el) {
@@ -421,12 +438,13 @@ function executeADBCommand(command) {
   }
 }
 
-module.exports = {
-  getRemote,
-  runWhatsappSpammer,
-  checkInterestedStatus,
-  auth,
-  authNextStep,
-  checkAuth,
-  executeADBCommand
-}
+module.exports = WhatsappService;
+
+// {
+// getRemote,
+// runWhatsappSpammer,
+// auth,
+// authNextStep,
+// checkAuth,
+// executeADBCommand
+// }

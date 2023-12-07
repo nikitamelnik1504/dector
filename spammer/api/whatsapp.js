@@ -1,10 +1,18 @@
 const express = require('express');
-const {getRemote} = require("../services/whatsappService");
+const WhatsappService = require("../services/whatsappService");
 const router = express.Router();
 
-router.get('/test', (req, res) => {
-  getRemote();
-  res.send('It works!')
-})
+// runWhatsappSpammer, checkInterestedStatus, auth, authNextStep, checkAuth, getRemote, executeADBCommand
+
+const service = new WhatsappService();
+
+router.post('/auth', () => {
+  service.auth();
+});
+
+router.get('/checkInterestedStatus', async (req, res) => {
+  const clients = service.checkInterestedStatus();
+  res.json(JSON.stringify(clients));
+});
 
 module.exports = router
