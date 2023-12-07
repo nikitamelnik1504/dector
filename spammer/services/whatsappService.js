@@ -1,30 +1,47 @@
 const {remote} = require('webdriverio');
+const { execSync } = require('child_process');
+const { clearInterval } = require('timers');
+
+const APPIUM_ANDROID_HOST = 'appium-android-server';
+const APPIUM_ANDROID_PORT = 4723;
 
 class WhatsappService {
   driver;
 
   constructor() {
-    this.driver = this.getRemote();
+    this.init();
   }
 
-  async getRemote() {
-    const driver = await remote({
-      path: '/',
-      port: 4723,
-      capabilities: {
-        platformName: 'Android',
-        'appium:deviceName': 'Nexus 6',
-        'appium:appPackage': 'com.whatsapp',
-        'appium:appActivity': 'com.whatsapp.Main',
-        "appium:automationName": 'uiautomator2',
-        'appium:noReset': true,
-        'appium:fullReset': false,
-        'appium:newCommandTimeout': 0,
-        'appium:adbExecTimeout': 2147483647,
-        'appium:appWaitDuration': 0,
-        'appium:uiautomator2ServerLaunchTimeout': 6000000
+  async init() {
+    const interval = setInterval(async () => {
+      try {
+        this.driver = await remote({
+          path: '/',
+          hostname: APPIUM_ANDROID_HOST,
+          port: APPIUM_ANDROID_PORT,
+          capabilities: {
+            platformName: 'Android',
+            'appium:deviceName': 'Nexus 6',
+            'appium:appPackage': 'com.whatsapp',
+            'appium:appActivity': 'com.whatsapp.Main',
+            "appium:automationName": 'uiautomator2',
+            'appium:noReset': true,
+            'appium:fullReset': false,
+            'appium:newCommandTimeout': 0,
+            'appium:adbExecTimeout': 2147483647,
+            'appium:appWaitDuration': 0,
+            'appium:uiautomator2ServerLaunchTimeout': 6000000
+          }
+        });
+        clearInterval(interval);
       }
-    });
+      catch {
+        console.error('Appium is not available from emulator container. Please wait...')
+      }
+    }, 30000);
+  }
+
+  async openApp() {
     try {
       await driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
       console.log('Initialized');
@@ -84,8 +101,8 @@ class WhatsappService {
       }
     }
 
-    await driver.closeApp();
-    await driver.launchApp();
+    await this.driver.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
+    await this.driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
 
     const clients = [];
     await check();

@@ -6,8 +6,10 @@ const router = express.Router();
 
 const service = new WhatsappService();
 
-router.post('/auth', () => {
+router.post('/auth', (req, res) => {
+  console.log(req.body);
   service.auth();
+  res.status(200);
 });
 
 router.get('/checkInterestedStatus', async (req, res) => {
