@@ -96,6 +96,7 @@ sleep 1
 printf "\e[K${G}==> \u2713 Emulator is working!${NC}\n"
 
 function appium_start() {
+  printf "${BL}==> Starting Appium...\n"
   source /root/.bashrc
   if [ "$APPIUM_PORT" == "" ] || [ "$APPIUM_PORT" == null ]; then
     printf "${G}==>  ${YE}No port provided, instance will run on 4723 ${G}<==${NC}""\n"
@@ -106,6 +107,7 @@ function appium_start() {
     sleep 0.5
     appium -p $APPIUM_PORT
   fi
+  printf "\e[K${G}==> Appium is connected to emulator!${NC}\n"
 }
 
 appium_start
