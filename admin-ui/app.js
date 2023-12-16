@@ -9,6 +9,7 @@ const express = require('express');
 const app = express();
 
 const SPAMMER_HOST = 'http://spammer:3000';
+const PARSER_HOST = 'http://parser:3000';
 
 function getFileData(path, callback) {
   if (fs.existsSync(path)) {
@@ -67,7 +68,7 @@ app.get('/client/:id', async (req, res) => {
 
   getFileData('./db/clients.json', async (json) => {
     const data = JSON.parse(json);
-    const client = data.map(el => el.clients.find(filter => filter.id == id));
+    const client = data.map(el => el.clients.find(filter => filter.id === id));
     res.render('client', client[0]);
   });
 });
@@ -76,7 +77,7 @@ app.get('/clients/delete', async (req, res) => {
   getFileData('./db/clients.json', async (json) => {
     const data = JSON.parse(json);
     for (el of data) {
-      if (el.status == 'complete') {
+      if (el.status === 'complete') {
         delete el;
       }
     }
@@ -115,7 +116,7 @@ app.post('/processing/add', (req, res) => {
             delete objCopy.status;
             delete jsonData.id;
             delete jsonData.status;
-            return JSON.stringify(objCopy) == JSON.stringify(jsonData);
+            return JSON.stringify(objCopy) === JSON.stringify(jsonData);
           });
           console.log(foundedProccessing);
           if (!foundedProccessing) {
@@ -151,13 +152,22 @@ app.post('/processing/add', (req, res) => {
         if (json.indexOf('parsing') !== -1) {
           const data = JSON.parse(json);
 
-          for (const el of data) {
-            if (el.status == 'parsing') {
+          for (const element of data) {
+            if (element.status === 'parsing') {
               try {
-                await parseSearch(el);
-                el.status = 'sending'
+                await fetch(PARSER_HOST + '/autoria/parseSearch/', {
+                  method: 'POST',
+                  headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                  },
+                  body: JSON.stringify(({
+                    data: element
+                  }))
+                })
+                element.status = 'sending';
               } catch (error) {
-                console.error('Ошибка при выполнении запроса:', error);
+                console.log(`Error executing the request: ${error}`);
               }
             }
           }
@@ -166,7 +176,6 @@ app.post('/processing/add', (req, res) => {
           await processQueue();
         } else {
           if (!isAppiumStarted) {
-            ;
             getFileData('./db/clients.json', async (json) => {
               const data = JSON.parse(json);
               const filteredData = data.filter(process => process.status === 'sending');
