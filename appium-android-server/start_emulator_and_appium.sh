@@ -73,7 +73,7 @@ function emulator_disable_animation() {
 }
 
 function emulator_hidden_policy() {
-  printf "${BL}==> Configuring hidden ploicy...\n"
+  printf "${BL}==> Configuring hidden policy...\n"
   adb shell "settings put global hidden_api_policy_pre_p_apps 1;settings put global hidden_api_policy_p_apps 1;settings put global hidden_api_policy 1"
 }
 
