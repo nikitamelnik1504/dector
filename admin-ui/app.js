@@ -180,7 +180,7 @@ app.post('/processing/add', (req, res) => {
               const data = JSON.parse(json);
               const filteredData = data.filter(process => process.status === 'sending');
               isAppiumStarted = true;
-              await runWhatsappSpammer(driver, filteredData, message);
+              // await runWhatsappSpammer(driver, filteredData, message);
               isAppiumStarted = false;
             });
           }
