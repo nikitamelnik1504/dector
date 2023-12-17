@@ -42,29 +42,6 @@ app.get('/', (req, res) => {
   res.render('create-job');
 });
 
-app.get('/clients', async (req, res) => {
-  res.render('clients');
-
-  const interested = fetch(SPAMMER_HOST + '/whatsapp/checkInterestedStatus');
-
-  // if (interested) {
-  //     getFileData('./db/clients.json', (json) => {
-  //         const data = JSON.parse(json);
-
-  //         for (const interes of interested) {
-  //             data.forEach(el => {
-  //                 const number = el.clients.find(filter => filter.number === interes.number);
-  //                 if (number) {
-  //                     number.interested = 'Yes';
-  //                     number.message_from = interes.message;
-  //                 }
-  //             });
-  //         }
-  //         setFileData('./db/clients.json', data);
-  //     });
-  // }
-});
-
 app.get('/client/:id', async (req, res) => {
   const id = parseInt(req.params.id);
 
@@ -72,18 +49,6 @@ app.get('/client/:id', async (req, res) => {
     const data = JSON.parse(json);
     const client = data.map(el => el.clients.find(filter => filter.id === id));
     res.render('client', client[0]);
-  });
-});
-
-app.get('/clients/delete', async (req, res) => {
-  getFileData('./db/clients.json', async (json) => {
-    const data = JSON.parse(json);
-    for (el of data) {
-      if (el.status === 'complete') {
-        delete el;
-      }
-    }
-    console.log(data);
   });
 });
 
