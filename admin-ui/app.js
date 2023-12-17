@@ -37,7 +37,7 @@ app.set('view engine', 'ejs');
 app.use(express.static(path.join(__dirname, 'assets')));
 
 app.get('/', (req, res) => {
-  res.render('dashboard');
+  res.render('create-job');
 });
 
 app.get('/clients', async (req, res) => {
