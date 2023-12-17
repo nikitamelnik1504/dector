@@ -161,9 +161,7 @@ app.post('/processing/add', (req, res) => {
                     'Accept': 'application/json',
                     'Content-Type': 'application/json'
                   },
-                  body: JSON.stringify({
-                    data: element
-                  })
+                  body: JSON.stringify(element)
                 })
                 element.status = 'sending';
               } catch (error) {
