@@ -33,7 +33,7 @@ class AutoriaService {
             phones.push(phoneNumber);
 
             // @TODO Replace by SQL database client.
-            let path = './_assets/clients.json';
+            let path = require.main.path + '/db/clients.json';
             await getFileData(path, async (clients) => {
               console.log(clients)
               clients = JSON.parse(clients);

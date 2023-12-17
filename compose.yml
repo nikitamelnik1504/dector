@@ -27,6 +27,8 @@ services:
     ports:
       - 3000:3000
     container_name: parser
+    volumes:
+      - ./db:/app/db
   admin-ui:
     build: ./admin-ui
     ports:
