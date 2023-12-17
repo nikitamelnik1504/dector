@@ -155,15 +155,15 @@ app.post('/processing/add', (req, res) => {
           for (const element of data) {
             if (element.status === 'parsing') {
               try {
-                await fetch(PARSER_HOST + '/autoria/parseSearch/', {
+                await fetch(PARSER_HOST + '/autoria/parseSearch', {
                   method: 'POST',
                   headers: {
                     'Accept': 'application/json',
                     'Content-Type': 'application/json'
                   },
-                  body: JSON.stringify(({
+                  body: JSON.stringify({
                     data: element
-                  }))
+                  })
                 })
                 element.status = 'sending';
               } catch (error) {

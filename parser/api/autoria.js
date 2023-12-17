@@ -4,9 +4,10 @@ const AutoriaService = require("../services/autoriaService");
 
 const autoriaService = new AutoriaService();
 
-router.get('/parseSearch', (req, res) => {
+router.post('/parseSearch', (req, res) => {
+  console.log(req.body);
   // @TODO Add `el` arg from `req` var.
-  autoriaService.parseSearch();
+  // autoriaService.parseSearch();
   res.send('It should be `parseSearch` js method.')
 })
 
