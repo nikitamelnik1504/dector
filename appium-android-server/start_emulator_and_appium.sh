@@ -39,7 +39,7 @@ function emulator_check_status() {
   fi
 
   printf "${G}==> ${BL}Checking emulator booting up status. Launching emulator...${NC}\n"
-  spinner=("⠹" "⠺" "⠼" "⠶" "⠦" "⠧" "⠇" "⠏")
+  spinner=("⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏",)
   i=0
 
   while true; do
@@ -54,7 +54,7 @@ function emulator_check_status() {
       printf "${YE}==> Emulator is partially booted, please wait... ${spinner[$i]} ${NC}\n"
     else
       printf "${RED}==> $result, please wait... ${spinner[$i]} ${NC}\n"
-      i=$(((i + 1) % 8))
+      i=$(((i + 1) % 10))
     fi
 
     if [[ $hw_accel_support == 0 ]]; then
