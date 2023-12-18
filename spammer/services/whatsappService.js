@@ -58,7 +58,7 @@ class WhatsappService {
     let driver = this.driver;
 
     async function check() {
-      if (await findElement('resourceId("com.whatsapp:id/conversations_row_message_count")')) {
+      if (await findElement('resourceId("com.whatsapp:id/conversations_row_message_count")', 36000)) {
         await getInterested();
         await check();
       } else {
@@ -69,7 +69,7 @@ class WhatsappService {
 
     async function getInterested() {
       await elClick('resourceId("com.whatsapp:id/conversations_row_message_count")');
-      const numberElement = await findElement('resourceId("com.whatsapp:id/conversation_contact_name")');
+      const numberElement = await findElement('resourceId("com.whatsapp:id/conversation_contact_name")', 36000);
       const messageElements = await driver.$$('android=new UiSelector().resourceId("com.whatsapp:id/message_text")');
       const messageElement = await messageElements[messageElements.length - 1];
       const number = await numberElement.getText();
@@ -80,19 +80,9 @@ class WhatsappService {
       })
     }
 
-    async function findElement(element, timeout = 36000) {
-      try {
-        const selector = `android=new UiSelector().${element}`;
-        await driver.$(selector).waitForDisplayed({timeout: timeout});
-        return await driver.$(selector);
-      } catch {
-        return null;
-      }
-    }
-
     async function elClick(el) {
       try {
-        const element = await findElement(el);
+        const element = await findElement(el, 36000);
         if (element !== null) {
           await element.click();
         }
@@ -123,7 +113,7 @@ class WhatsappService {
 
     // await new Promise((resolve) => setTimeout(resolve, 25000));
 
-    if (await findElement('resourceId("com.whatsapp:id/eula_accept")')) {
+    if (await findElement('resourceId("com.whatsapp:id/eula_accept")', 20000)) {
       await elClick('resourceId("com.whatsapp:id/eula_accept")');
       await elClick('resourceId("com.whatsapp:id/menuitem_overflow")');
       await elClick('text("Link to existing account")');
@@ -154,26 +144,16 @@ class WhatsappService {
       // await new Promise((resolve) => setTimeout(resolve, 20000));
       // await elClick('resourceId("android:id/button1")');
       // await new Promise((resolve) => setTimeout(resolve, 15000));
-      // if (await findElement('text("OK")')) {
+      // if (await findElement('text("OK")', 20000)) {
       //   await elClick('text("OK")');
 
       // }
     }
     return false;
 
-    async function findElement(element, timeout = 20000) {
-      try {
-        const selector = `android=new UiSelector().${element}`;
-        await driver.$(selector).waitForDisplayed({timeout: timeout});
-        return await driver.$(selector);
-      } catch {
-        return null;
-      }
-    }
-
     async function elClick(el) {
       try {
-        const element = await findElement(el);
+        const element = await findElement(el, 20000);
         if (element !== null) {
           await element.click();
         }
@@ -184,7 +164,7 @@ class WhatsappService {
 
     async function elSetValue(el, value) {
       try {
-        const element = await findElement(el);
+        const element = await findElement(el, 20000);
         if (element !== null) {
           await element.setValue(value);
         }
@@ -195,6 +175,15 @@ class WhatsappService {
   }
 }
 
+async function findElement(element, timeout) {
+  try {
+    const selector = `android=new UiSelector().${element}`;
+    await driver.$(selector).waitForDisplayed({timeout: timeout});
+    return await driver.$(selector);
+  } catch {
+    return null;
+  }
+}
 
 async function runWhatsappSpammer(driver, clients_list, message) {
   let index = 0;
@@ -252,19 +241,9 @@ async function runWhatsappSpammer(driver, clients_list, message) {
     });
   }
 
-  async function findElement(element, timeout = 30000) {
-    try {
-      const selector = `android=new UiSelector().${element}`;
-      await driver.$(selector).waitForDisplayed({timeout: timeout});
-      return await driver.$(selector);
-    } catch {
-      return null;
-    }
-  }
-
   async function elClick(el) {
     try {
-      const element = await findElement(el);
+      const element = await findElement(el, 30000);
       if (element !== null) {
         await element.click();
       }
@@ -275,7 +254,7 @@ async function runWhatsappSpammer(driver, clients_list, message) {
 
   async function elSetValue(el, value) {
     try {
-      const element = await findElement(el);
+      const element = await findElement(el, 30000);
       if (element !== null) {
         await element.setValue(value);
       }
@@ -326,7 +305,7 @@ async function runWhatsappSpammer(driver, clients_list, message) {
   }
 
   async function sendMessage(client_phone, message) {
-    if (await findElement('resourceId("com.whatsapp:id/fab")')) {
+    if (await findElement('resourceId("com.whatsapp:id/fab")', 30000)) {
       await elClick('resourceId("com.whatsapp:id/fab")');
     } else {
       await elClick('text("Send message")');
@@ -338,7 +317,7 @@ async function runWhatsappSpammer(driver, clients_list, message) {
     await new Promise((resolve) => setTimeout(resolve, 5000));
     await elSetValue('resourceId("com.whatsapp:id/search_src_text")', client_phone);
     await new Promise((resolve) => setTimeout(resolve, 5000));
-    if (await findElement(`text("No results found for '${client_phone}'")`)) {
+    if (await findElement(`text("No results found for '${client_phone}'")`, 30000)) {
       return false;
     }
     await new Promise((resolve) => setTimeout(resolve, 5000));
@@ -346,7 +325,7 @@ async function runWhatsappSpammer(driver, clients_list, message) {
     await new Promise((resolve) => setTimeout(resolve, 5000));
     await elSetValue('resourceId("com.whatsapp:id/entry")', message);
     await new Promise((resolve) => setTimeout(resolve, 5000));
-    if (await findElement('resourceId("com.whatsapp:id/send")')) {
+    if (await findElement('resourceId("com.whatsapp:id/send")', 30000)) {
       await elClick('resourceId("com.whatsapp:id/send")');
       return true;
     }
@@ -368,24 +347,14 @@ async function checkAuth(driver) {
   driver.launchApp();
 
   // await elClick('resourceId("com.whatsapp:id/next_button")');
-  if (await findElement('resourceId("com.whatsapp:id/eula_accept")')) {
+  if (await findElement('resourceId("com.whatsapp:id/eula_accept")', 6000)) {
     return false;
   }
   return true;
 
-  async function findElement(element, timeout = 6000) {
-    try {
-      const selector = `android=new UiSelector().${element}`;
-      await driver.$(selector).waitForDisplayed({timeout: timeout});
-      return await driver.$(selector);
-    } catch {
-      return null;
-    }
-  }
-
   async function elClick(el) {
     try {
-      const element = await findElement(el);
+      const element = await findElement(el, 6000);
       if (element !== null) {
         await element.click();
       }
@@ -411,20 +380,9 @@ async function authNextStep(driver, bot_name, code) {
   await new Promise((resolve) => setTimeout(resolve, 15000));
   await elClick('resourceId("com.whatsapp:id/register_name_accept")');
 
-
-  async function findElement(element, timeout = 60000) {
-    try {
-      const selector = `android=new UiSelector().${element}`;
-      await driver.$(selector).waitForDisplayed({timeout: timeout});
-      return await driver.$(selector);
-    } catch {
-      return null;
-    }
-  }
-
   async function elClick(el) {
     try {
-      const element = await findElement(el);
+      const element = await findElement(el, 60000);
       if (element !== null) {
         await element.click();
       }
@@ -435,7 +393,7 @@ async function authNextStep(driver, bot_name, code) {
 
   async function elSetValue(el, value) {
     try {
-      const element = await findElement(el);
+      const element = await findElement(el, 60000);
       if (element !== null) {
         await element.setValue(value);
       }
