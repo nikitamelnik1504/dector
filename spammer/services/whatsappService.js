@@ -115,41 +115,29 @@ class WhatsappService {
 
 
       // //Step2:
-      // await elClick('resourceId("com.whatsapp:id/eula_accept")');
+      // await elClick('resourceId("com.whatsapp:id/eula_accept", 20000)');
       // await new Promise((resolve) => setTimeout(resolve, 5000));
 
       // // //Step3:
-      // await elClick('text("United States")');
+      // await elClick('text("United States")', 20000);
       // await new Promise((resolve) => setTimeout(resolve, 3000));
-      // await elClick('resourceId("com.whatsapp:id/menuitem_search")');
+      // await elClick('resourceId("com.whatsapp:id/menuitem_search")', 20000);
       // await new Promise((resolve) => setTimeout(resolve, 3000));
-      // await elSetValue('resourceId("com.whatsapp:id/search_src_text")', 'Ukraine');
+      // await elSetValue('resourceId("com.whatsapp:id/search_src_text")', 'Ukraine', 20000);
       // await new Promise((resolve) => setTimeout(resolve, 5000));
-      // await elClick('resourceId("com.whatsapp:id/country_first_name")');
+      // await elClick('resourceId("com.whatsapp:id/country_first_name")', 20000);
       // await new Promise((resolve) => setTimeout(resolve, 3000));
-      // await elSetValue('resourceId("com.whatsapp:id/registration_phone")', registration_phone);
+      // await elSetValue('resourceId("com.whatsapp:id/registration_phone")', registration_phone, 20000);
       // await new Promise((resolve) => setTimeout(resolve, 3000));
-      // await elClick('resourceId("com.whatsapp:id/registration_submit")');
+      // await elClick('resourceId("com.whatsapp:id/registration_submit")', 20000);
       // await new Promise((resolve) => setTimeout(resolve, 20000));
-      // await elClick('resourceId("android:id/button1")');
+      // await elClick('resourceId("android:id/button1")', 20000);
       // await new Promise((resolve) => setTimeout(resolve, 15000));
       // if (await findElement('text("OK")', 20000)) {
-      //   await elClick('text("OK")');
-
+      //   await elClick('text("OK")', 20000);
       // }
     }
     return false;
-
-    async function elSetValue(el, value) {
-      try {
-        const element = await findElement(el, 20000);
-        if (element !== null) {
-          await element.setValue(value);
-        }
-      } catch (err) {
-        console.log(`element ${el} undefined` + '' + err);
-      }
-    }
   }
 }
 
@@ -168,6 +156,17 @@ async function elClick(element, timeout) {
     const el = await findElement(element, timeout);
     if (el !== null) {
       await el.click();
+    }
+  } catch (err) {
+    console.log(`element ${element} undefined` + '' + err);
+  }
+}
+
+async function elSetValue(element, value, timeout) {
+  try {
+    const el = await findElement(element, timeout);
+    if (el !== null) {
+      await el.setValue(value);
     }
   } catch (err) {
     console.log(`element ${element} undefined` + '' + err);
@@ -230,17 +229,6 @@ async function runWhatsappSpammer(driver, clients_list, message) {
     });
   }
 
-  async function elSetValue(el, value) {
-    try {
-      const element = await findElement(el, 30000);
-      if (element !== null) {
-        await element.setValue(value);
-      }
-    } catch (err) {
-      console.log(`element ${el} undefined` + '' + err);
-    }
-  }
-
   async function reloadApp() {
     await driver.closeApp();
     await driver.launchApp();
@@ -293,7 +281,7 @@ async function runWhatsappSpammer(driver, clients_list, message) {
     await new Promise((resolve) => setTimeout(resolve, 5000));
     await elClick('resourceId("com.whatsapp:id/search_src_text")', 30000);
     await new Promise((resolve) => setTimeout(resolve, 5000));
-    await elSetValue('resourceId("com.whatsapp:id/search_src_text")', client_phone);
+    await elSetValue('resourceId("com.whatsapp:id/search_src_text")', client_phone, 30000);
     await new Promise((resolve) => setTimeout(resolve, 5000));
     if (await findElement(`text("No results found for '${client_phone}'")`, 30000)) {
       return false;
@@ -301,7 +289,7 @@ async function runWhatsappSpammer(driver, clients_list, message) {
     await new Promise((resolve) => setTimeout(resolve, 5000));
     await elClick('resourceId("com.whatsapp:id/contactpicker_text_container")', 30000);
     await new Promise((resolve) => setTimeout(resolve, 5000));
-    await elSetValue('resourceId("com.whatsapp:id/entry")', message);
+    await elSetValue('resourceId("com.whatsapp:id/entry")', message, 30000);
     await new Promise((resolve) => setTimeout(resolve, 5000));
     if (await findElement('resourceId("com.whatsapp:id/send")', 30000)) {
       await elClick('resourceId("com.whatsapp:id/send")', 30000);
@@ -333,7 +321,7 @@ async function checkAuth(driver) {
 
 async function authNextStep(driver, bot_name, code) {
   await new Promise((resolve) => setTimeout(resolve, 30000));
-  await elSetValue('resourceId("com.whatsapp:id/verify_sms_code_input")', code);
+  await elSetValue('resourceId("com.whatsapp:id/verify_sms_code_input")', code, 30000);
   await elClick('resourceId("com.whatsapp:id/submit")', 60000);
   await new Promise((resolve) => setTimeout(resolve, 5000));
   await elClick('text("Allow")', 60000);
@@ -343,20 +331,9 @@ async function authNextStep(driver, bot_name, code) {
   await elClick('text("Skip")', 60000);
   await new Promise((resolve) => setTimeout(resolve, 15000));
 
-  await elSetValue('resourceId("com.whatsapp:id/registration_name")', bot_name);
+  await elSetValue('resourceId("com.whatsapp:id/registration_name")', bot_name, 30000);
   await new Promise((resolve) => setTimeout(resolve, 15000));
   await elClick('resourceId("com.whatsapp:id/register_name_accept")', 60000);
-
-  async function elSetValue(el, value) {
-    try {
-      const element = await findElement(el, 60000);
-      if (element !== null) {
-        await element.setValue(value);
-      }
-    } catch (err) {
-      console.log(`element ${el} undefined` + '' + err);
-    }
-  }
 }
 
 function executeADBCommand(command) {
