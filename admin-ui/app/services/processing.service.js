@@ -82,7 +82,10 @@ class ProcessingService {
             isAppiumStarted = false;
           });
         }
-        await this.processQueue();
+
+        setInterval(async () => {
+          this.processQueue();
+        }, 60000)
       }
     });
   }
