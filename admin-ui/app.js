@@ -1,13 +1,8 @@
-// const { parseSearch } = require('./puppeteer.js');
-// const { runWhatsappSpammer, checkInterestedStatus, auth, authNextStep, checkAuth, getRemote, executeADBCommand } = require('./emulator/appium.js');
-const {exec, spawn} = require('child_process');
-const path = require('path');
+// const { executeADBCommand } = require('./emulator/appium.js');
+// const {exec, spawn} = require('child_process');
 const express = require('express');
 
 const app = express();
-
-app.set('view engine', 'ejs');
-app.use(express.static(path.join(__dirname, 'assets')));
 
 const routes = require('./app/routes');
 app.use('/', routes)

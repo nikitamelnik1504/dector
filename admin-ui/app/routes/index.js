@@ -1,3 +1,4 @@
+const path = require("path");
 const express = require('express');
 const app = express();
 
@@ -5,6 +6,10 @@ const processingRoute = require('./processing.route');
 const clientsRoute = require('./clients.route');
 const clientRoute = require('./client.route');
 const configRoute = require('./config.route');
+
+app.use(express.static(path.join(process.cwd(), 'assets')));
+app.set('views', path.join(process.cwd(), 'app/views'));
+app.set('view engine', 'ejs');
 
 app.get('/', (req, res) => {
   res.render('create-job');
