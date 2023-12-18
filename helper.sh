@@ -1,7 +1,7 @@
 #!/bin/bash
 
 function emulator_make_screenshot() {
-  current_date_time=$(date +"%d-%m-%Y_%H:%M")
+  current_date_time=$(date +"%d-%m-%Y-%H:%M")
 
   printf "Please wait until screenshot will be made...\n"
   docker exec appium-android-server adb exec-out screencap -p > screenshot_android_"$current_date_time".png
