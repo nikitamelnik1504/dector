@@ -1,5 +1,9 @@
 const ProcessingService = require('../services/processing.service')
 
+async function index(req, res) {
+  res.render('processing');
+}
+
 async function add(req, res, next) {
   let data = '';
 
@@ -16,5 +20,6 @@ async function add(req, res, next) {
 }
 
 module.exports = {
+  index,
   add
 }
