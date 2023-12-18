@@ -21,7 +21,6 @@ router.get('/', async (req, res) => {
 
   //     setFileData('./db/config.json', data);
   // }
-
 });
 
 router.post('/auth', (req, res) => {

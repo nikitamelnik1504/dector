@@ -167,7 +167,6 @@ class AutoriaService {
       }
     })
   }
-
 }
 
 function getFileData(path, callback) {
