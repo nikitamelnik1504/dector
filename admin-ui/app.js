@@ -1,6 +1,6 @@
 // const { parseSearch } = require('./puppeteer.js');
 // const { runWhatsappSpammer, checkInterestedStatus, auth, authNextStep, checkAuth, getRemote, executeADBCommand } = require('./emulator/appium.js');
-// const { getFileData, setFileData } = require('./functions');
+// const { getFileData } = require('./functions');
 
 const fs = require('fs');
 const {exec, spawn} = require('child_process');
@@ -17,15 +17,6 @@ function getFileData(path, callback) {
     });
   }
 }
-
-function setFileData(path, data) {
-  fs.writeFileSync(path, JSON.stringify(data), 'utf8', (error) => {
-  });
-}
-
-let isProcessing = false;
-
-let message = '';
 
 app.set('view engine', 'ejs');
 app.use(express.static(path.join(__dirname, 'assets')));
@@ -51,106 +42,6 @@ app.get('/client/:id', async (req, res) => {
     res.render('client', client[0]);
   });
 });
-
-app.get('/config', async (req, res) => {
-  res.render('config');
-
-  // if (!isProcessing) {
-  //     isProcessing = true;
-  //     const check = await checkAuth(driver);
-  //     isProcessing = false;
-
-  //     const data = {
-  //         'auth': check
-  //     }
-
-  //     setFileData('./db/config.json', data);
-  // }
-
-});
-
-app.get('/config/auth/qr', async (req, res) => {
-  const authQrCode = await auth(driver);
-
-  if (await authQrCode) {
-    res.statusCode = 200;
-    res.end(JSON.stringify(true));
-    setFileData('./db/config.json', {'auth': true});
-  } else {
-    res.statusCode = 500;
-    res.end(JSON.stringify(false));
-    setFileData('./db/config.json', {'auth': false});
-  }
-
-});
-
-// app.get('/config/check', async (req, res) => {
-//     const check = await checkAuth(driver);
-
-//     res.statusCode = 200;
-//     res.end(JSON.stringify(check));
-// })
-
-app.post('/config/auth', (req, res) => {
-  let json = '';
-
-  req.on('data', (chunk) => {
-    json += chunk;
-  });
-
-  req.on('end', () => {
-    const data = JSON.parse(json);
-
-    if (data.message === null) {
-      if (data.code === null) {
-        // auth(driver, data.number);
-        fetch(SPAMMER_HOST + '/whatsapp/auth', {
-          method: 'POST',
-          headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            number: data.number
-          })
-        });
-      } else {
-        authNextStep(driver, data.bot_name, data.code);
-      }
-    } else {
-      message = data.message;
-      setFileData('./db/message.json', data.message);
-    }
-
-    setFileData('./db/config.json', {'auth': true});
-    res.statusCode = 200;
-    res.end(JSON.stringify(true));
-  });
-});
-
-app.get('/config/logout', async (req, res) => {
-  await spawn('docker', ['exec', '--privileged', 'appium-android-server', 'adb', 'shell', 'pm', 'clear', 'com.whatsapp']);
-  const data = {
-    'auth': false
-  }
-  setFileData('./db/config.json', data);
-
-});
-
-app.post('/config/message', (req, res) => {
-  let json = '';
-  req.on('data', (chunk) => {
-    json += chunk;
-  });
-
-  req.on('end', () => {
-    const data = JSON.parse(json);
-    console.log(data.message);
-    setFileData('./db/message.json', data.message);
-    res.statusCode = 200;
-    res.end(JSON.stringify(true));
-  })
-})
 
 app.get('/screenshot', (req, res) => {
   executeADBCommand(`exec-out screencap -p > ./assets/screenshotStep.png`);
