@@ -280,11 +280,6 @@ async function runWhatsappSpammer(driver, clients_list, message) {
     }
   }
 
-  async function screenshot() {
-    await new Promise((resolve) => setTimeout(resolve, 10000));
-    executeADBCommand(`exec-out screencap -p > screenshotStep.png`);
-  }
-
   //get All Xml on the page
   // console.log(await driver.getPageSource());
 
@@ -302,28 +297,10 @@ async function checkAuth(driver) {
   return true;
 }
 
-async function authNextStep(driver, bot_name, code) {
-  await new Promise((resolve) => setTimeout(resolve, 30000));
-  await elSetValue('resourceId("com.whatsapp:id/verify_sms_code_input")', code, 30000);
-  await elClick('resourceId("com.whatsapp:id/submit")', 60000);
-  await new Promise((resolve) => setTimeout(resolve, 5000));
-  await elClick('text("Allow")', 60000);
-  await new Promise((resolve) => setTimeout(resolve, 5000));
-  await elClick('text("Allow")', 60000);
-  await new Promise((resolve) => setTimeout(resolve, 5000));
-  await elClick('text("Skip")', 60000);
-  await new Promise((resolve) => setTimeout(resolve, 15000));
-
-  await elSetValue('resourceId("com.whatsapp:id/registration_name")', bot_name, 30000);
-  await new Promise((resolve) => setTimeout(resolve, 15000));
-  await elClick('resourceId("com.whatsapp:id/register_name_accept")', 60000);
-}
-
 module.exports = WhatsappService;
 
 // {
 // getRemote,
 // runWhatsappSpammer,
-// authNextStep,
 // checkAuth,
 // }
