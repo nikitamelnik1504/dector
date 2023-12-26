@@ -97,7 +97,7 @@ class WhatsappService {
     return clients;
   }
 
-  async auth(number) {
+  async auth() {
     await this.driver.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
     await this.driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
 
@@ -109,39 +109,12 @@ class WhatsappService {
       await this.elClick('resourceId("com.whatsapp:id/eula_accept")');
     }
 
-    // Step 1
     await this.elClick('resourceId("com.whatsapp:id/menuitem_overflow")', 10000);
     await this.elClick('text("Link as companion device")', 15000);
 
     // await new Promise((resolve) => setTimeout(resolve, 10000));
     // await executeADBCommand(`exec-out screencap -p > ./assets/qr.png`);
     // await new Promise((resolve) => setTimeout(resolve, 5000));
-
-    // return true;
-
-    // //Step2:
-    // await elClick('resourceId("com.whatsapp:id/eula_accept", 20000)');
-    // await new Promise((resolve) => setTimeout(resolve, 5000));
-
-    // // //Step3:
-    // await elClick('text("United States")', 20000);
-    // await new Promise((resolve) => setTimeout(resolve, 3000));
-    // await elClick('resourceId("com.whatsapp:id/menuitem_search")', 20000);
-    // await new Promise((resolve) => setTimeout(resolve, 3000));
-    // await elSetValue('resourceId("com.whatsapp:id/search_src_text")', 'Ukraine', 20000);
-    // await new Promise((resolve) => setTimeout(resolve, 5000));
-    // await elClick('resourceId("com.whatsapp:id/country_first_name")', 20000);
-    // await new Promise((resolve) => setTimeout(resolve, 3000));
-    // await elSetValue('resourceId("com.whatsapp:id/registration_phone")', registration_phone, 20000);
-    // await new Promise((resolve) => setTimeout(resolve, 3000));
-    // await elClick('resourceId("com.whatsapp:id/registration_submit")', 20000);
-    // await new Promise((resolve) => setTimeout(resolve, 20000));
-    // await elClick('resourceId("android:id/button1")', 20000);
-    // await new Promise((resolve) => setTimeout(resolve, 15000));
-    // if (await findElement('text("OK")', 20000)) {
-    //   await elClick('text("OK")', 20000);
-    // }
-    // }
     return false;
   }
 
