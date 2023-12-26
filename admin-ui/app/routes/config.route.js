@@ -6,6 +6,8 @@ const configController = require('../controllers/config.controller');
 
 router.get('/', configController.index);
 
+router.get('/get', configController.get);
+
 router.post('/auth', configController.auth);
 
 router.get('/auth/qr', configController.authQr);

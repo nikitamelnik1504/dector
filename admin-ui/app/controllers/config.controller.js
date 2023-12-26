@@ -1,4 +1,4 @@
-const {setFileData} = require("../utils/file.util");
+const {setFileData, getFileData} = require("../utils/file.util");
 
 const SPAMMER_HOST = 'http://spammer:3000';
 let configMessage;
@@ -17,6 +17,12 @@ async function index(req, res, next) {
 
   //     setFileData('./db/config.json', data);
   // }
+}
+
+async function get(req, res, next) {
+  getFileData(require.main.path + '/db/config.json',  (json) => {
+    res.end(json)
+  });
 }
 
 async function auth(req, res, next) {
@@ -87,6 +93,7 @@ async function message(req, res, next) {
 
 module.exports = {
   index,
+  get,
   auth,
   authQr,
   message
