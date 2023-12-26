@@ -101,32 +101,23 @@ class WhatsappService {
     await this.driver.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
     await this.driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
 
-    if (await this.findElement('resourceId("com.whatsapp:id/next_button")')) {
+    if (await this.findElement('resourceId("com.whatsapp:id/next_button")', 10000)) {
       await this.elClick('resourceId("com.whatsapp:id/next_button")');
-      await new Promise((resolve) => setTimeout(resolve, 5000));
     }
 
-    if (await this.findElement('resourceId("com.whatsapp:id/eula_accept")')) {
+    if (await this.findElement('resourceId("com.whatsapp:id/eula_accept")', 10000)) {
       await this.elClick('resourceId("com.whatsapp:id/eula_accept")');
-      await new Promise((resolve) => setTimeout(resolve, 5000));
     }
 
-    // const registration_phone = number.replace(/^\+380/, "");
-    //Step 1:
-
-    // await new Promise((resolve) => setTimeout(resolve, 25000));
-
-    // if (await this.findElement('resourceId("com.whatsapp:id/eula_accept")', 20000)) {
-    // await this.elClick('resourceId("com.whatsapp:id/eula_accept")');
-    // await this.elClick('resourceId("com.whatsapp:id/menuitem_overflow")');
-    // await elClick('text("Link to existing account")');
+    // Step 1
+    await this.elClick('resourceId("com.whatsapp:id/menuitem_overflow")', 10000);
+    await this.elClick('text("Link as companion device")', 15000);
 
     // await new Promise((resolve) => setTimeout(resolve, 10000));
     // await executeADBCommand(`exec-out screencap -p > ./assets/qr.png`);
     // await new Promise((resolve) => setTimeout(resolve, 5000));
 
     // return true;
-
 
     // //Step2:
     // await elClick('resourceId("com.whatsapp:id/eula_accept", 20000)');
