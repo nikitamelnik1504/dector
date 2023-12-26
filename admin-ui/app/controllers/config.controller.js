@@ -41,6 +41,10 @@ async function authQr(req, res, next) {
   }
 }
 
+async function authQrImage(req, res, next) {
+  res.sendFile(require.main.path + '/db/qr.png');
+}
+
 async function message(req, res, next) {
   let json = '';
   req.on('data', (chunk) => {
@@ -60,5 +64,6 @@ module.exports = {
   index,
   get,
   authQr,
+  authQrImage,
   message
 }

@@ -10,6 +10,8 @@ router.get('/get', configController.get);
 
 router.get('/auth/qr', configController.authQr);
 
+router.get('/auth/qr/image', configController.authQrImage);
+
 router.post('/message', configController.message)
 
 // router.get('/check', async (req, res) => {

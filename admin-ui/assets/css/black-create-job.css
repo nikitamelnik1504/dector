@@ -3613,6 +3613,7 @@ a[data-toggle="collapse"][aria-expanded="true"] .caret,
 
 img {
   max-width: 100%;
+  max-height: 500px;
   border-radius: 0.2857rem;
 }
 
