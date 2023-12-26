@@ -1,6 +1,7 @@
 const {remote} = require('webdriverio');
 const {execSync} = require('child_process');
 const {clearInterval} = require('timers');
+const fs = require('fs');
 
 const APPIUM_ANDROID_HOST = 'appium-android-server';
 const APPIUM_ANDROID_PORT = 4723;
@@ -112,9 +113,10 @@ class WhatsappService {
     await this.elClick('resourceId("com.whatsapp:id/menuitem_overflow")', 10000);
     await this.elClick('text("Link as companion device")', 15000);
 
-    // await new Promise((resolve) => setTimeout(resolve, 10000));
-    // await executeADBCommand(`exec-out screencap -p > ./assets/qr.png`);
-    // await new Promise((resolve) => setTimeout(resolve, 5000));
+    await new Promise((resolve) => setTimeout(resolve, 15000));
+    let screenshotBuffer = Buffer.from(await this.driver.takeScreenshot(), 'base64');
+    fs.writeFileSync(require.main.path + '/db/qr.png', screenshotBuffer);
+
     return true;
   }
 
