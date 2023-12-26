@@ -63,17 +63,19 @@ async function auth(req, res, next) {
 }
 
 async function authQr(req, res, next) {
-  const authQrCode = await auth(driver);
+  const authQrCode = await fetch(SPAMMER_HOST + '/whatsapp/auth', {
+    method: 'POST',
+  });
 
-  if (await authQrCode) {
-    res.statusCode = 200;
-    res.end(JSON.stringify(true));
-    setFileData(require.main.path + '/db/config.json', {'auth': true});
-  } else {
-    res.statusCode = 500;
-    res.end(JSON.stringify(false));
-    setFileData(require.main.path + '/db/config.json', {'auth': false});
-  }
+  // if (await authQrCode) {
+  //   res.statusCode = 200;
+  //   res.end(JSON.stringify(true));
+  //   setFileData(require.main.path + '/db/config.json', {'auth': true});
+  // } else {
+  //   res.statusCode = 500;
+  //   res.end(JSON.stringify(false));
+  //   setFileData(require.main.path + '/db/config.json', {'auth': false});
+  // }
 }
 
 async function message(req, res, next) {

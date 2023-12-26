@@ -1,6 +1,6 @@
 const {remote} = require('webdriverio');
-const { execSync } = require('child_process');
-const { clearInterval } = require('timers');
+const {execSync} = require('child_process');
+const {clearInterval} = require('timers');
 
 const APPIUM_ANDROID_HOST = 'appium-android-server';
 const APPIUM_ANDROID_PORT = 4723;
@@ -12,33 +12,41 @@ class WhatsappService {
     this.init();
   }
 
+  async createSession() {
+    return await remote({
+      path: '/',
+      hostname: APPIUM_ANDROID_HOST,
+      port: APPIUM_ANDROID_PORT,
+      capabilities: {
+        platformName: 'Android',
+        'appium:deviceName': 'Nexus 6',
+        'appium:appPackage': 'com.whatsapp',
+        'appium:appActivity': 'com.whatsapp.Main',
+        "appium:automationName": 'uiautomator2',
+        'appium:noReset': true,
+        'appium:fullReset': false,
+        'appium:newCommandTimeout': 0,
+        'appium:adbExecTimeout': 2147483647,
+        'appium:appWaitDuration': 0,
+        'appium:uiautomator2ServerLaunchTimeout': 6000000
+      }
+    });
+  }
+
   async init() {
-    const interval = setInterval(async () => {
-      try {
-        this.driver = await remote({
-          path: '/',
-          hostname: APPIUM_ANDROID_HOST,
-          port: APPIUM_ANDROID_PORT,
-          capabilities: {
-            platformName: 'Android',
-            'appium:deviceName': 'Nexus 6',
-            'appium:appPackage': 'com.whatsapp',
-            'appium:appActivity': 'com.whatsapp.Main',
-            "appium:automationName": 'uiautomator2',
-            'appium:noReset': true,
-            'appium:fullReset': false,
-            'appium:newCommandTimeout': 0,
-            'appium:adbExecTimeout': 2147483647,
-            'appium:appWaitDuration': 0,
-            'appium:uiautomator2ServerLaunchTimeout': 6000000
-          }
-        });
-        clearInterval(interval);
-      }
-      catch {
-        console.error('Appium is not available from emulator container. Please wait...')
-      }
-    }, 30000);
+    // @todo Optimize self call.
+    try {
+      this.driver = await this.createSession();
+    } catch {
+      const interval = setInterval(async () => {
+        try {
+          this.driver = await this.createSession();
+          clearInterval(interval);
+        } catch {
+          console.error('Appium is not available from emulator container. Please wait...')
+        }
+      }, 30000);
+    }
   }
 
   async openApp() {
@@ -93,83 +101,89 @@ class WhatsappService {
     await this.driver.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
     await this.driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
 
-    await new Promise((resolve) => setTimeout(resolve, 10000));
-    await elClick('text("CONTINUE")', 20000);
-    await elClick('resourceId("com.whatsapp:id/next_button")', 20000);
+    if (await this.findElement('resourceId("com.whatsapp:id/next_button")')) {
+      await this.elClick('resourceId("com.whatsapp:id/next_button")');
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+    }
+
+    if (await this.findElement('resourceId("com.whatsapp:id/eula_accept")')) {
+      await this.elClick('resourceId("com.whatsapp:id/eula_accept")');
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+    }
 
     // const registration_phone = number.replace(/^\+380/, "");
     //Step 1:
 
     // await new Promise((resolve) => setTimeout(resolve, 25000));
 
-    if (await findElement('resourceId("com.whatsapp:id/eula_accept")', 20000)) {
-      await elClick('resourceId("com.whatsapp:id/eula_accept")');
-      await elClick('resourceId("com.whatsapp:id/menuitem_overflow")');
-      await elClick('text("Link to existing account")');
+    // if (await this.findElement('resourceId("com.whatsapp:id/eula_accept")', 20000)) {
+    // await this.elClick('resourceId("com.whatsapp:id/eula_accept")');
+    // await this.elClick('resourceId("com.whatsapp:id/menuitem_overflow")');
+    // await elClick('text("Link to existing account")');
 
-      await new Promise((resolve) => setTimeout(resolve, 10000));
-      await executeADBCommand(`exec-out screencap -p > ./assets/qr.png`);
-      await new Promise((resolve) => setTimeout(resolve, 5000));
+    // await new Promise((resolve) => setTimeout(resolve, 10000));
+    // await executeADBCommand(`exec-out screencap -p > ./assets/qr.png`);
+    // await new Promise((resolve) => setTimeout(resolve, 5000));
 
-      return true;
+    // return true;
 
 
-      // //Step2:
-      // await elClick('resourceId("com.whatsapp:id/eula_accept", 20000)');
-      // await new Promise((resolve) => setTimeout(resolve, 5000));
+    // //Step2:
+    // await elClick('resourceId("com.whatsapp:id/eula_accept", 20000)');
+    // await new Promise((resolve) => setTimeout(resolve, 5000));
 
-      // // //Step3:
-      // await elClick('text("United States")', 20000);
-      // await new Promise((resolve) => setTimeout(resolve, 3000));
-      // await elClick('resourceId("com.whatsapp:id/menuitem_search")', 20000);
-      // await new Promise((resolve) => setTimeout(resolve, 3000));
-      // await elSetValue('resourceId("com.whatsapp:id/search_src_text")', 'Ukraine', 20000);
-      // await new Promise((resolve) => setTimeout(resolve, 5000));
-      // await elClick('resourceId("com.whatsapp:id/country_first_name")', 20000);
-      // await new Promise((resolve) => setTimeout(resolve, 3000));
-      // await elSetValue('resourceId("com.whatsapp:id/registration_phone")', registration_phone, 20000);
-      // await new Promise((resolve) => setTimeout(resolve, 3000));
-      // await elClick('resourceId("com.whatsapp:id/registration_submit")', 20000);
-      // await new Promise((resolve) => setTimeout(resolve, 20000));
-      // await elClick('resourceId("android:id/button1")', 20000);
-      // await new Promise((resolve) => setTimeout(resolve, 15000));
-      // if (await findElement('text("OK")', 20000)) {
-      //   await elClick('text("OK")', 20000);
-      // }
-    }
+    // // //Step3:
+    // await elClick('text("United States")', 20000);
+    // await new Promise((resolve) => setTimeout(resolve, 3000));
+    // await elClick('resourceId("com.whatsapp:id/menuitem_search")', 20000);
+    // await new Promise((resolve) => setTimeout(resolve, 3000));
+    // await elSetValue('resourceId("com.whatsapp:id/search_src_text")', 'Ukraine', 20000);
+    // await new Promise((resolve) => setTimeout(resolve, 5000));
+    // await elClick('resourceId("com.whatsapp:id/country_first_name")', 20000);
+    // await new Promise((resolve) => setTimeout(resolve, 3000));
+    // await elSetValue('resourceId("com.whatsapp:id/registration_phone")', registration_phone, 20000);
+    // await new Promise((resolve) => setTimeout(resolve, 3000));
+    // await elClick('resourceId("com.whatsapp:id/registration_submit")', 20000);
+    // await new Promise((resolve) => setTimeout(resolve, 20000));
+    // await elClick('resourceId("android:id/button1")', 20000);
+    // await new Promise((resolve) => setTimeout(resolve, 15000));
+    // if (await findElement('text("OK")', 20000)) {
+    //   await elClick('text("OK")', 20000);
+    // }
+    // }
     return false;
   }
-}
 
-async function findElement(element, timeout) {
-  try {
-    const selector = `android=new UiSelector().${element}`;
-    await driver.$(selector).waitForDisplayed({timeout: timeout});
-    return await driver.$(selector);
-  } catch {
-    return null;
-  }
-}
-
-async function elClick(element, timeout) {
-  try {
-    const el = await findElement(element, timeout);
-    if (el !== null) {
-      await el.click();
+  async findElement(element, timeout) {
+    try {
+      const selector = `android=new UiSelector().${element}`;
+      await this.driver.$(selector).waitForDisplayed({timeout: timeout});
+      return await this.driver.$(selector);
+    } catch {
+      return null;
     }
-  } catch (err) {
-    console.log(`element ${element} undefined` + '' + err);
   }
-}
 
-async function elSetValue(element, value, timeout) {
-  try {
-    const el = await findElement(element, timeout);
-    if (el !== null) {
-      await el.setValue(value);
+  async elClick(element, timeout) {
+    try {
+      const el = await this.findElement(element, timeout);
+      if (el !== null) {
+        await el.click();
+      }
+    } catch (err) {
+      console.log(`element ${element} undefined` + '' + err);
     }
-  } catch (err) {
-    console.log(`element ${element} undefined` + '' + err);
+  }
+
+  async elSetValue(element, value, timeout) {
+    try {
+      const el = await this.findElement(element, timeout);
+      if (el !== null) {
+        await el.setValue(value);
+      }
+    } catch (err) {
+      console.log(`element ${element} undefined` + '' + err);
+    }
   }
 }
 
