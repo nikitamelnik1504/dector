@@ -1,5 +1,4 @@
 const {remote} = require('webdriverio');
-const {execSync} = require('child_process');
 const {clearInterval} = require('timers');
 const fs = require('fs');
 
@@ -114,8 +113,7 @@ class WhatsappService {
     await this.elClick('text("Link as companion device")', 15000);
 
     await new Promise((resolve) => setTimeout(resolve, 15000));
-    let screenshotBuffer = Buffer.from(await this.driver.takeScreenshot(), 'base64');
-    fs.writeFileSync(require.main.path + '/db/qr.png', screenshotBuffer);
+    await this.screenshot(require.main.path + '/db', 'qr.png');
 
     return true;
   }
@@ -150,6 +148,11 @@ class WhatsappService {
     } catch (err) {
       console.log(`element ${element} undefined` + '' + err);
     }
+  }
+
+  async screenshot(path, name) {
+    let screenshotBuffer = Buffer.from(await this.driver.takeScreenshot(), 'base64');
+    fs.writeFileSync(path + '/' + name, screenshotBuffer);
   }
 }
 
@@ -316,23 +319,11 @@ async function authNextStep(driver, bot_name, code) {
   await elClick('resourceId("com.whatsapp:id/register_name_accept")', 60000);
 }
 
-function executeADBCommand(command) {
-  try {
-    const output = execSync(`docker exec --privileged appium-android-server adb ${command}`);
-    return output;
-  } catch (error) {
-    console.error('Ошибка выполнения команды ADB:', error);
-    throw error;
-  }
-}
-
 module.exports = WhatsappService;
 
 // {
 // getRemote,
 // runWhatsappSpammer,
-// auth,
 // authNextStep,
 // checkAuth,
-// executeADBCommand
 // }
