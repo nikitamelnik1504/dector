@@ -115,7 +115,7 @@ class WhatsappService {
     // await new Promise((resolve) => setTimeout(resolve, 10000));
     // await executeADBCommand(`exec-out screencap -p > ./assets/qr.png`);
     // await new Promise((resolve) => setTimeout(resolve, 5000));
-    return false;
+    return true;
   }
 
   async findElement(element, timeout) {
