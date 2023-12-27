@@ -49,16 +49,6 @@ class WhatsappService {
     }
   }
 
-  async openApp() {
-    try {
-      await driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
-      console.log('Initialized');
-    } catch {
-    }
-
-    return driver;
-  }
-
   /**
    * @returns {Promise<[]>}
    */
