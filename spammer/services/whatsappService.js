@@ -87,6 +87,130 @@ class WhatsappService {
     return clients;
   }
 
+  async runWhatsappSpammer(clients_list, message) {
+    let index = 0;
+    // await this.reloadApp();
+    // if (findElement('text("Send message")')) {
+    //   if (!findElement('text("SCFW")', 30000)) {
+    //     await elClick('text("Send message")', 30000);
+    //     await addNewClient('SCFW', 'Maker', '0688400671');
+    //   }
+    // }
+
+    for (const client_list of clients_list) {
+      const decline_clients = [];
+      for (const client of client_list.clients) {
+        index++;
+        const number = client.number;
+        let client_phone = number.replace(/[()]/g, "");
+        //client_phone = '380688400671';
+        client_phone = '38' + client_phone;
+        if (await sendMessage(client_phone, message)) {
+          await this.driver.back();
+        } else {
+          decline_clients.push(client);
+          await this.reloadApp();
+        }
+      }
+
+      getFileData('./assets/clients.json', (json) => {
+        const data = JSON.parse(json);
+        const client = data.find(filter => filter.filter_id === client_list.filter_id);
+
+        for (const client_data of client.clients) {
+          for (const decline_client of decline_clients) {
+            if (!decline_client.id === client_data.id) {
+              client_data.status = 'complete';
+              client_data.messanger = 'whatsapp';
+              client_data.message_to = message;
+              delete client_data;
+            }
+          }
+        }
+
+        client.status = 'complete';
+        console.log(data);
+        setFileData('./assets/clients.json', data);
+      })
+
+      getFileData('./assets/processing.json', (json) => {
+        const data = JSON.parse(json);
+
+        const client = data.find(filter => filter.id === client_list.filter_id);
+        //client.status = 'complete';
+        console.log(data);
+        setFileData('./assets/processing.json', data);
+      });
+    }
+
+    async function addNewClient(client_name, client_last_name, client_phone) {
+      try {
+        await (await driver.$('android=new UiSelector().text("New contact")')).click();
+        await new Promise((resolve) => setTimeout(resolve, 25000));
+        const first_name = await driver.$('android=new UiSelector().resourceId("com.whatsapp:id/first_name_field")');
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        await first_name.click();
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        await first_name.setValue(client_name);
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        const last_name = await driver.$('android=new UiSelector().text("Last name")');
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        await last_name.click();
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        await last_name.setValue(client_last_name);
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        await (await driver.$('android=new UiSelector().resourceId("com.whatsapp:id/country_code_field")')).click();
+        await new Promise((resolve) => setTimeout(resolve, 30000));
+        await (await driver.$('android=new UiSelector().resourceId("com.whatsapp:id/menuitem_search")')).click();
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        await (await driver.$('android= new UiSelector().resourceId("com.whatsapp:id/search_src_text")')).setValue('Ukraine');
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        const country = await driver.$('android=new UiSelector().resourceId("com.whatsapp:id/country_first_name")');
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        await country.click();
+        await new Promise((resolve) => setTimeout(resolve, 30000));
+        await (await driver.$('android=new UiSelector().text("Phone")')).setValue(client_phone);
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        await (await driver.$('android=new UiSelector().text("SAVE")')).click();
+        await new Promise((resolve) => setTimeout(resolve, 30000));
+      } catch {
+        console.log('User not been added');
+      }
+    }
+
+    async function sendMessage(client_phone, message) {
+      if (await findElement('resourceId("com.whatsapp:id/fab")', 30000)) {
+        await elClick('resourceId("com.whatsapp:id/fab")', 30000);
+      } else {
+        await elClick('text("Send message")', 30000);
+      }
+
+      await elClick('resourceId("com.whatsapp:id/menuitem_search")', 30000);
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+      await elClick('resourceId("com.whatsapp:id/search_src_text")', 30000);
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+      await elSetValue('resourceId("com.whatsapp:id/search_src_text")', client_phone, 30000);
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+      if (await findElement(`text("No results found for '${client_phone}'")`, 30000)) {
+        return false;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+      await elClick('resourceId("com.whatsapp:id/contactpicker_text_container")', 30000);
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+      await elSetValue('resourceId("com.whatsapp:id/entry")', message, 30000);
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+      if (await findElement('resourceId("com.whatsapp:id/send")', 30000)) {
+        await elClick('resourceId("com.whatsapp:id/send")', 30000);
+        return true;
+      }
+    }
+
+    //get All Xml on the page
+    // console.log(await driver.getPageSource());
+
+    //await screenshot();
+  }
+
   async auth() {
     await this.driver.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
     await this.driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
@@ -140,140 +264,16 @@ class WhatsappService {
     }
   }
 
+  async reloadApp() {
+    await this.driver.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
+    await this.driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+  }
+
   async screenshot(path, name) {
     let screenshotBuffer = Buffer.from(await this.driver.takeScreenshot(), 'base64');
     fs.writeFileSync(path + '/' + name, screenshotBuffer);
   }
-}
-
-async function runWhatsappSpammer(clients_list, message) {
-  let index = 0;
-  //await reloadApp();
-  // if (findElement('text("Send message")')) {
-  //   if (!findElement('text("SCFW")', 30000)) {
-  //     await elClick('text("Send message")', 30000);
-  //     await addNewClient('SCFW', 'Maker', '0688400671');
-  //   }
-  // }
-
-  for (const client_list of clients_list) {
-    const decline_clients = [];
-    for (const client of client_list.clients) {
-      index++;
-      const number = client.number;
-      let client_phone = number.replace(/[()]/g, "");
-      //client_phone = '380688400671';
-      client_phone = '38' + client_phone;
-      if (await sendMessage(client_phone, message)) {
-        await driver.back();
-      } else {
-        decline_clients.push(client);
-        await reloadApp();
-      }
-    }
-
-    getFileData('./assets/clients.json', (json) => {
-      const data = JSON.parse(json);
-      const client = data.find(filter => filter.filter_id === client_list.filter_id);
-
-      for (const client_data of client.clients) {
-        for (const decline_client of decline_clients) {
-          if (!decline_client.id === client_data.id) {
-            client_data.status = 'complete';
-            client_data.messanger = 'whatsapp';
-            client_data.message_to = message;
-            delete client_data;
-          }
-        }
-      }
-
-      client.status = 'complete';
-      console.log(data);
-      setFileData('./assets/clients.json', data);
-    })
-
-    getFileData('./assets/processing.json', (json) => {
-      const data = JSON.parse(json);
-
-      const client = data.find(filter => filter.id === client_list.filter_id);
-      //client.status = 'complete';
-      console.log(data);
-      setFileData('./assets/processing.json', data);
-    });
-  }
-
-  async function reloadApp() {
-    await driver.closeApp();
-    await driver.launchApp();
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-  }
-
-  async function addNewClient(client_name, client_last_name, client_phone) {
-    try {
-      await (await driver.$('android=new UiSelector().text("New contact")')).click();
-      await new Promise((resolve) => setTimeout(resolve, 25000));
-      const first_name = await driver.$('android=new UiSelector().resourceId("com.whatsapp:id/first_name_field")');
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      await first_name.click();
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      await first_name.setValue(client_name);
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      const last_name = await driver.$('android=new UiSelector().text("Last name")');
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      await last_name.click();
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      await last_name.setValue(client_last_name);
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      await (await driver.$('android=new UiSelector().resourceId("com.whatsapp:id/country_code_field")')).click();
-      await new Promise((resolve) => setTimeout(resolve, 30000));
-      await (await driver.$('android=new UiSelector().resourceId("com.whatsapp:id/menuitem_search")')).click();
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      await (await driver.$('android= new UiSelector().resourceId("com.whatsapp:id/search_src_text")')).setValue('Ukraine');
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      const country = await driver.$('android=new UiSelector().resourceId("com.whatsapp:id/country_first_name")');
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      await country.click();
-      await new Promise((resolve) => setTimeout(resolve, 30000));
-      await (await driver.$('android=new UiSelector().text("Phone")')).setValue(client_phone);
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      await (await driver.$('android=new UiSelector().text("SAVE")')).click();
-      await new Promise((resolve) => setTimeout(resolve, 30000));
-    } catch {
-      console.log('User not been added');
-    }
-  }
-
-  async function sendMessage(client_phone, message) {
-    if (await findElement('resourceId("com.whatsapp:id/fab")', 30000)) {
-      await elClick('resourceId("com.whatsapp:id/fab")', 30000);
-    } else {
-      await elClick('text("Send message")', 30000);
-    }
-
-    await elClick('resourceId("com.whatsapp:id/menuitem_search")', 30000);
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    await elClick('resourceId("com.whatsapp:id/search_src_text")', 30000);
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    await elSetValue('resourceId("com.whatsapp:id/search_src_text")', client_phone, 30000);
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    if (await findElement(`text("No results found for '${client_phone}'")`, 30000)) {
-      return false;
-    }
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    await elClick('resourceId("com.whatsapp:id/contactpicker_text_container")', 30000);
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    await elSetValue('resourceId("com.whatsapp:id/entry")', message, 30000);
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    if (await findElement('resourceId("com.whatsapp:id/send")', 30000)) {
-      await elClick('resourceId("com.whatsapp:id/send")', 30000);
-      return true;
-    }
-  }
-
-  //get All Xml on the page
-  // console.log(await driver.getPageSource());
-
-  //await screenshot();
 }
 
 async function checkAuth(driver) {
