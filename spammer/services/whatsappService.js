@@ -146,7 +146,7 @@ class WhatsappService {
   }
 }
 
-async function runWhatsappSpammer(driver, clients_list, message) {
+async function runWhatsappSpammer(clients_list, message) {
   let index = 0;
   //await reloadApp();
   // if (findElement('text("Send message")')) {
