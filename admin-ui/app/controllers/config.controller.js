@@ -2,21 +2,22 @@ const {setFileData, getFileData} = require("../utils/file.util");
 
 const SPAMMER_HOST = 'http://spammer:3000';
 let configMessage;
+let isProcessing = false;
 
 async function index(req, res, next) {
   res.render('config');
 
-  // if (!isProcessing) {
-  //     isProcessing = true;
-  //     const check = await checkAuth(driver);
-  //     isProcessing = false;
+  if (!isProcessing) {
+      isProcessing = true;
+      const check = await fetch(SPAMMER_HOST + '/whatsapp/checkAuth');
+      isProcessing = false;
 
-  //     const data = {
-  //         'auth': check
-  //     }
+      const data = {
+          'auth': check
+      }
 
-  //     setFileData('./db/config.json', data);
-  // }
+      setFileData('./db/config.json', data);
+  }
 }
 
 async function get(req, res, next) {
