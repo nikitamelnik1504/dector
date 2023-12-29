@@ -2,7 +2,7 @@ const express = require('express');
 const WhatsappService = require("../services/whatsappService");
 const router = express.Router();
 
-// runWhatsappSpammer, checkInterestedStatus, auth, checkAuth, getRemote, executeADBCommand
+// checkAuth
 
 const service = new WhatsappService();
 
