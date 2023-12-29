@@ -123,7 +123,7 @@ class WhatsappService {
               client_data.status = 'complete';
               client_data.messanger = 'whatsapp';
               client_data.message_to = message;
-              delete client_data;
+              // delete client_data;
             }
           }
         }
@@ -287,10 +287,16 @@ async function checkAuth(driver) {
   return true;
 }
 
-module.exports = WhatsappService;
+function getFileData(path, callback) {
+  if (fs.existsSync(path)) {
+    fs.readFile(path, 'utf-8', (err, data) => {
+      callback(data, err);
+    });
+  }
+}
 
-// {
-// getRemote,
-// runWhatsappSpammer,
-// checkAuth,
-// }
+function setFileData(path, data) {
+  fs.writeFileSync(path, JSON.stringify(data), 'utf8', (error) => {});
+}
+
+module.exports = WhatsappService;

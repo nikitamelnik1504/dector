@@ -5,6 +5,12 @@ let isProcessing = false;
 let isAppiumStarted = false;
 
 const PARSER_HOST = 'http://parser:3000';
+const SPAMMER_HOST = 'http://spammer:3000';
+
+let message;
+getFileData(require.main.path + '/db/message.json', (json) => {
+  message = JSON.parse(json);
+});
 
 class ProcessingService {
   async start(data) {
@@ -78,7 +84,17 @@ class ProcessingService {
             const data = JSON.parse(json);
             const filteredData = data.filter(process => process.status === 'sending');
             isAppiumStarted = true;
-            // await runWhatsappSpammer(driver, filteredData, message);
+            await fetch(SPAMMER_HOST + '/whatsapp/runWhatsappSpammer', {
+              method: 'POST',
+              headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                clients: JSON.stringify(filteredData),
+                message
+              })
+            });
             isAppiumStarted = false;
           });
         }
