@@ -89,9 +89,9 @@ class WhatsappService {
 
   async runWhatsappSpammer(clients_list, message) {
     let index = 0;
+    const decline_clients = [];
 
     for (const client_list of clients_list) {
-      const decline_clients = [];
       for (const client of client_list.clients) {
         index++;
         const number = client.number;
@@ -106,25 +106,30 @@ class WhatsappService {
         }
       }
 
-      // getFileData('./assets/clients.json', (json) => {
-      //   const data = JSON.parse(json);
-      //   const client = data.find(filter => filter.filter_id === client_list.filter_id);
-      //
-      //   for (const client_data of client.clients) {
-      //     for (const decline_client of decline_clients) {
-      //       if (!decline_client.id === client_data.id) {
-      //         client_data.status = 'complete';
-      //         client_data.messanger = 'whatsapp';
-      //         client_data.message_to = message;
-      //         // delete client_data;
-      //       }
-      //     }
-      //   }
-      //
-      //   client.status = 'complete';
-      //   console.log(data);
-      //   setFileData('./assets/clients.json', data);
-      // })
+      getFileData(require.main.path + '/db/clients.json', (json) => {
+        const data = JSON.parse(json);
+        const client = data.find(filter => filter.filter_id === client_list.filter_id);
+
+        function isClientDeclined(client) {
+          for (const decline_client of decline_clients) {
+            if (decline_client.id === client.id) {
+              return true;
+            }
+          }
+          return false;
+        }
+
+        for (const client_data of client.clients) {
+          if (!isClientDeclined(client_data)) {
+            client_data.status = 'complete';
+            client_data.messanger = 'whatsapp';
+            client_data.message_to = message;
+          }
+        }
+
+        client.status = 'complete';
+        setFileData(require.main.path + '/db/clients.json', data);
+      })
 
       // getFileData('./assets/processing.json', (json) => {
       //   const data = JSON.parse(json);
@@ -136,45 +141,8 @@ class WhatsappService {
       // });
     }
 
-    async function addNewClient(client_name, client_last_name, client_phone) {
-      try {
-        await (await driver.$('android=new UiSelector().text("New contact")')).click();
-        await new Promise((resolve) => setTimeout(resolve, 25000));
-        const first_name = await driver.$('android=new UiSelector().resourceId("com.whatsapp:id/first_name_field")');
-        await new Promise((resolve) => setTimeout(resolve, 5000));
-        await first_name.click();
-        await new Promise((resolve) => setTimeout(resolve, 5000));
-        await first_name.setValue(client_name);
-        await new Promise((resolve) => setTimeout(resolve, 5000));
-        const last_name = await driver.$('android=new UiSelector().text("Last name")');
-        await new Promise((resolve) => setTimeout(resolve, 5000));
-        await last_name.click();
-        await new Promise((resolve) => setTimeout(resolve, 5000));
-        await last_name.setValue(client_last_name);
-        await new Promise((resolve) => setTimeout(resolve, 5000));
-        await (await driver.$('android=new UiSelector().resourceId("com.whatsapp:id/country_code_field")')).click();
-        await new Promise((resolve) => setTimeout(resolve, 30000));
-        await (await driver.$('android=new UiSelector().resourceId("com.whatsapp:id/menuitem_search")')).click();
-        await new Promise((resolve) => setTimeout(resolve, 5000));
-        await (await driver.$('android= new UiSelector().resourceId("com.whatsapp:id/search_src_text")')).setValue('Ukraine');
-        await new Promise((resolve) => setTimeout(resolve, 5000));
-        const country = await driver.$('android=new UiSelector().resourceId("com.whatsapp:id/country_first_name")');
-        await new Promise((resolve) => setTimeout(resolve, 5000));
-        await country.click();
-        await new Promise((resolve) => setTimeout(resolve, 30000));
-        await (await driver.$('android=new UiSelector().text("Phone")')).setValue(client_phone);
-        await new Promise((resolve) => setTimeout(resolve, 5000));
-        await (await driver.$('android=new UiSelector().text("SAVE")')).click();
-        await new Promise((resolve) => setTimeout(resolve, 30000));
-      } catch {
-        console.log('User not been added');
-      }
-    }
-
     //get All Xml on the page
     // console.log(await driver.getPageSource());
-
-    //await screenshot();
   }
 
   async sendMessage(client_phone, message) {
