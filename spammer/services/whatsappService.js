@@ -131,18 +131,15 @@ class WhatsappService {
         setFileData(require.main.path + '/db/clients.json', data);
       })
 
-      // getFileData('./assets/processing.json', (json) => {
-      //   const data = JSON.parse(json);
-      //
-      //   const client = data.find(filter => filter.id === client_list.filter_id);
-      //   //client.status = 'complete';
-      //   console.log(data);
-      //   setFileData('./assets/processing.json', data);
-      // });
-    }
+      getFileData(require.main.path + '/db/processing.json', (json) => {
+        const data = JSON.parse(json);
 
-    //get All Xml on the page
-    // console.log(await driver.getPageSource());
+        const client = data.find(filter => filter.id === client_list.filter_id);
+        client.status = 'complete';
+        setFileData(require.main.path + '/db/processing.json', data);
+      });
+    }
+    // await driver.getPageSource(); # Get All Xml on the page
   }
 
   async sendMessage(client_phone, message) {
