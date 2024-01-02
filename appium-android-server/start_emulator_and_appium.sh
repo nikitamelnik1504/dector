@@ -45,12 +45,12 @@ function emulator_check_status() {
   while true; do
     result=$(adb shell getprop sys.boot_completed 2>&1)
 
-    if [ "$result" == "1" ]; then
+    if [[ "$result" == *"1"* ]]; then
       printf "\e[K${G}==> \u2713 Emulator is ready : '$result'           ${NC}\n"
       adb devices -l
       adb shell input keyevent 82
       break
-    elif [ "$result" == "" ]; then
+    elif [[ "$result" == "" ]]; then
       printf "${YE}==> Emulator is partially booted, please wait... ${spinner[$i]} ${NC}\n"
     else
       printf "${RED}==> $result, please wait... ${spinner[$i]} ${NC}\n"

@@ -14,8 +14,8 @@ RUN apt update && apt install -y curl sudo wget unzip bzip2 libdrm-dev libxkbcom
 # Android SDK ARGS
 #==============================
 ARG ARCH="x86_64" 
-ARG TARGET="google_apis_playstore"  
-ARG API_LEVEL="29" 
+ARG TARGET="google_apis"
+ARG API_LEVEL="26"
 ARG BUILD_TOOLS="34.0.0"
 ARG ANDROID_ARCH=${ANDROID_ARCH_DEFAULT}
 ARG ANDROID_API_LEVEL="android-${API_LEVEL}"
@@ -56,13 +56,6 @@ ENV EMULATOR_NAME=$EMULATOR_NAME
 ENV DEVICE_NAME=$EMULATOR_DEVICE
 RUN echo "no" | avdmanager --verbose create avd --force --name "${EMULATOR_NAME}" --device "${EMULATOR_DEVICE}" --package "${EMULATOR_PACKAGE}"
 
-#=========================
-# Copying Scripts to root
-#=========================
-COPY . /
-
-RUN chmod a+x start_emulator_and_appium.sh
-
 WORKDIR /appium
 
 RUN wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash && \
@@ -75,6 +68,13 @@ RUN source ~/.bashrc && \
     appium driver install uiautomator2
 
 WORKDIR /
+
+#=========================
+# Copying Scripts and APKs to root
+#=========================
+COPY . /
+
+RUN chmod a+x start_emulator_and_appium.sh
 
 #=======================
 # framework entry point
