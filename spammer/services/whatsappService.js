@@ -28,7 +28,8 @@ class WhatsappService {
         'appium:newCommandTimeout': 0,
         'appium:adbExecTimeout': 2147483647,
         'appium:appWaitDuration': 0,
-        'appium:uiautomator2ServerLaunchTimeout': 6000000
+        'appium:uiautomator2ServerLaunchTimeout': 6000000,
+        'appium:uiautomator2ServerInstallTimeout': 6000000
       }
     });
   }
