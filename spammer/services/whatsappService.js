@@ -89,13 +89,6 @@ class WhatsappService {
 
   async runWhatsappSpammer(clients_list, message) {
     let index = 0;
-    // await this.reloadApp();
-    // if (findElement('text("Send message")')) {
-    //   if (!findElement('text("SCFW")', 30000)) {
-    //     await elClick('text("Send message")', 30000);
-    //     await addNewClient('SCFW', 'Maker', '0688400671');
-    //   }
-    // }
 
     for (const client_list of clients_list) {
       const decline_clients = [];
@@ -105,7 +98,7 @@ class WhatsappService {
         let client_phone = number.replace(/[()]/g, "");
         //client_phone = '380688400671';
         client_phone = '38' + client_phone;
-        if (await sendMessage(client_phone, message)) {
+        if (await this.sendMessage(client_phone, message)) {
           await this.driver.back();
         } else {
           decline_clients.push(client);
@@ -113,34 +106,34 @@ class WhatsappService {
         }
       }
 
-      getFileData('./assets/clients.json', (json) => {
-        const data = JSON.parse(json);
-        const client = data.find(filter => filter.filter_id === client_list.filter_id);
+      // getFileData('./assets/clients.json', (json) => {
+      //   const data = JSON.parse(json);
+      //   const client = data.find(filter => filter.filter_id === client_list.filter_id);
+      //
+      //   for (const client_data of client.clients) {
+      //     for (const decline_client of decline_clients) {
+      //       if (!decline_client.id === client_data.id) {
+      //         client_data.status = 'complete';
+      //         client_data.messanger = 'whatsapp';
+      //         client_data.message_to = message;
+      //         // delete client_data;
+      //       }
+      //     }
+      //   }
+      //
+      //   client.status = 'complete';
+      //   console.log(data);
+      //   setFileData('./assets/clients.json', data);
+      // })
 
-        for (const client_data of client.clients) {
-          for (const decline_client of decline_clients) {
-            if (!decline_client.id === client_data.id) {
-              client_data.status = 'complete';
-              client_data.messanger = 'whatsapp';
-              client_data.message_to = message;
-              // delete client_data;
-            }
-          }
-        }
-
-        client.status = 'complete';
-        console.log(data);
-        setFileData('./assets/clients.json', data);
-      })
-
-      getFileData('./assets/processing.json', (json) => {
-        const data = JSON.parse(json);
-
-        const client = data.find(filter => filter.id === client_list.filter_id);
-        //client.status = 'complete';
-        console.log(data);
-        setFileData('./assets/processing.json', data);
-      });
+      // getFileData('./assets/processing.json', (json) => {
+      //   const data = JSON.parse(json);
+      //
+      //   const client = data.find(filter => filter.id === client_list.filter_id);
+      //   //client.status = 'complete';
+      //   console.log(data);
+      //   setFileData('./assets/processing.json', data);
+      // });
     }
 
     async function addNewClient(client_name, client_last_name, client_phone) {
@@ -178,37 +171,37 @@ class WhatsappService {
       }
     }
 
-    async function sendMessage(client_phone, message) {
-      if (await findElement('resourceId("com.whatsapp:id/fab")', 30000)) {
-        await elClick('resourceId("com.whatsapp:id/fab")', 30000);
-      } else {
-        await elClick('text("Send message")', 30000);
-      }
-
-      await elClick('resourceId("com.whatsapp:id/menuitem_search")', 30000);
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      await elClick('resourceId("com.whatsapp:id/search_src_text")', 30000);
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      await elSetValue('resourceId("com.whatsapp:id/search_src_text")', client_phone, 30000);
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      if (await findElement(`text("No results found for '${client_phone}'")`, 30000)) {
-        return false;
-      }
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      await elClick('resourceId("com.whatsapp:id/contactpicker_text_container")', 30000);
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      await elSetValue('resourceId("com.whatsapp:id/entry")', message, 30000);
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      if (await findElement('resourceId("com.whatsapp:id/send")', 30000)) {
-        await elClick('resourceId("com.whatsapp:id/send")', 30000);
-        return true;
-      }
-    }
-
     //get All Xml on the page
     // console.log(await driver.getPageSource());
 
     //await screenshot();
+  }
+
+  async sendMessage(client_phone, message) {
+    if (await this.findElement('resourceId("com.whatsapp:id/fab")', 30000)) {
+      await this.elClick('resourceId("com.whatsapp:id/fab")', 30000);
+    } else {
+      await this.elClick('text("Send message")', 30000);
+    }
+
+    await this.elClick('resourceId("com.whatsapp:id/menuitem_search")', 30000);
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+    await this.elClick('resourceId("com.whatsapp:id/search_src_text")', 30000);
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+    await this.elSetValue('resourceId("com.whatsapp:id/search_src_text")', client_phone, 30000);
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+    if (await this.findElement(`text("No results found for '${client_phone}'")`, 30000)) {
+      return false;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+    await this.elClick('resourceId("com.whatsapp:id/contactpicker_text_container")', 30000);
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+    await this.elSetValue('resourceId("com.whatsapp:id/entry")', message, 30000);
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+    if (await this.findElement('resourceId("com.whatsapp:id/send")', 30000)) {
+      await this.elClick('resourceId("com.whatsapp:id/send")', 30000);
+      return true;
+    }
   }
 
   async auth() {
@@ -224,7 +217,7 @@ class WhatsappService {
     }
 
     await this.elClick('resourceId("com.whatsapp:id/menuitem_overflow")', 10000);
-    await this.elClick('text("Link as companion device")', 15000);
+    await this.elClick('text("Link as companion device")', 10000);
 
     await new Promise((resolve) => setTimeout(resolve, 15000));
     await this.screenshot(require.main.path + '/db', 'qr.png');

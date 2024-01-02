@@ -18,7 +18,7 @@ router.get('/checkAuth', async (req, res) => {
 });
 
 router.post('/runWhatsappSpammer', async (req, res) => {
-  await service.runWhatsappSpammer(req.body.clients, req.body.message).then(
+  await service.runWhatsappSpammer(JSON.parse(req.body.clients), req.body.message).then(
     result => res.send(result)
   );
 });
