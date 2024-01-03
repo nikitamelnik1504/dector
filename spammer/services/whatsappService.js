@@ -54,38 +54,37 @@ class WhatsappService {
    * @returns {Promise<[]>}
    */
   async checkInterestedStatus() {
-    let driver = this.driver;
-
-    async function check() {
-      if (await findElement('resourceId("com.whatsapp:id/conversations_row_message_count")', 36000)) {
-        await getInterested();
-        await check();
-      } else {
-        console.log(false);
-        // await driver.closeApp();
-      }
-    }
-
-    async function getInterested() {
-      await elClick('resourceId("com.whatsapp:id/conversations_row_message_count")', 36000);
-      const numberElement = await findElement('resourceId("com.whatsapp:id/conversation_contact_name")', 36000);
-      const messageElements = await driver.$$('android=new UiSelector().resourceId("com.whatsapp:id/message_text")');
-      const messageElement = await messageElements[messageElements.length - 1];
-      const number = await numberElement.getText();
-      const message = await messageElement.getText()
-      await clients.push({
-        'number': number,
-        'message': message
-      })
-    }
-
     await this.driver.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
     await this.driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
 
-    const clients = [];
-    await check();
-    console.log(clients);
-    return clients;
+    const interested_clients = [];
+
+    if (await this.findElement('resourceId("com.whatsapp:id/contact_row_container")', 10000)) {
+      const container = await this.driver.$$('android=new UiSelector().resourceId("com.whatsapp:id/contact_row_container")');
+
+      for (const element of container) {
+        await element.waitForDisplayed({timeout: 5000});
+        await element.click();
+        const numberElement = await this.findElement('resourceId("com.whatsapp:id/conversation_contact_name")', 5000);
+        const messageElements = await this.driver.$$('android=new UiSelector().resourceId("com.whatsapp:id/message_text")');
+        const messageElement = await messageElements[messageElements.length - 1];
+        const number = await numberElement.getText();
+        const message = await messageElement.getText();
+
+        interested_clients.push({
+          'number': number,
+          'message': message
+        });
+
+        if (await this.findElement('resourceId("com.whatsapp:id/whatsapp_toolbar_home")', 5000)) {
+          await this.elClick('resourceId("com.whatsapp:id/whatsapp_toolbar_home")', 5000);
+        }
+      }
+    } else {
+      await this.driver.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
+    }
+
+    return interested_clients;
   }
 
   async runWhatsappSpammer(clients_list, message) {
