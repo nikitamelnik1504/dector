@@ -1,24 +1,32 @@
-async function index(req, res) {
+const {setFileData, getFileData} = require("../utils/file.util");
+
+const SPAMMER_HOST = 'http://spammer:3000';
+
+async function index(req, res, next) {
   res.render('clients');
 
-  // const interested = fetch(SPAMMER_HOST + '/whatsapp/checkInterestedStatus');
+  const interested_clients = await fetch(SPAMMER_HOST + '/whatsapp/checkInterestedStatus').then(
+    result => result.json()
+  );
 
-  // if (interested) {
-  //     getFileData('./db/clients.json', (json) => {
-  //         const data = JSON.parse(json);
+  if (interested_clients) {
+    getFileData('./db/clients.json', (json) => {
+      const data = JSON.parse(json);
 
-  //         for (const interes of interested) {
-  //             data.forEach(el => {
-  //                 const number = el.clients.find(filter => filter.number === interes.number);
-  //                 if (number) {
-  //                     number.interested = 'Yes';
-  //                     number.message_from = interes.message;
-  //                 }
-  //             });
-  //         }
-  //         setFileData('./db/clients.json', data);
-  //     });
-  // }
+      for (const interested_client of interested_clients) {
+        data.forEach(el => {
+          const number = el.clients.find(filter => filter.number === interested_client.number);
+
+          if (number) {
+            number.interested = 'Yes';
+            number.message_from = interested_client.message;
+          }
+        });
+      }
+
+      setFileData('./db/clients.json', data);
+    });
+  }
 }
 
 module.exports = {

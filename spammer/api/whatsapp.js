@@ -25,7 +25,7 @@ router.post('/runWhatsappSpammer', async (req, res) => {
 
 router.get('/checkInterestedStatus', async (req, res) => {
   await service.checkInterestedStatus().then(
-    result => res.json(JSON.stringify(result))
+    result => res.send(result)
   );
 });
 

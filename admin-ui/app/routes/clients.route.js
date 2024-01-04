@@ -3,8 +3,6 @@ const router = express.Router();
 const { getFileData, setFileData } = require('../utils/file.util');
 const clientsController = require('../controllers/clients.controller');
 
-const SPAMMER_HOST = 'http://spammer:3000';
-
 router.get('/', clientsController.index);
 
 router.get('/delete', async (req, res) => {
