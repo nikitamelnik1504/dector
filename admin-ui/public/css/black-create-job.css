@@ -3848,18 +3848,18 @@ img {
 }
 
 table.tablesorter thead tr .header {
-  background-image: url("../../../assets/img/dashboard/pro/bg.gif");
+  background-image: url("../../../public/img/dashboard/pro/bg.gif");
   background-repeat: no-repeat;
   background-position: center right;
   cursor: pointer;
 }
 
 table.tablesorter thead tr .headerSortUp {
-  background-image: url("../../../assets/img/dashboard/pro/asc.gif");
+  background-image: url("../../../public/img/dashboard/pro/asc.gif");
 }
 
 table.tablesorter thead tr .headerSortDown {
-  background-image: url("../../../assets/img/dashboard/pro/desc.gif");
+  background-image: url("../../../public/img/dashboard/pro/desc.gif");
 }
 
 .wrapper {

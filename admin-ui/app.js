@@ -13,7 +13,7 @@ app.listen(3000, () => {
 });
 
 // app.get('/screenshot', (req, res) => {
-//   executeADBCommand(`exec-out screencap -p > ./assets/screenshotStep.png`);
+//   executeADBCommand(`exec-out screencap -p > ./public/screenshotStep.png`);
 //   new Promise((resolve) => setTimeout(resolve, 5000));
 //   res.render('screenshot');
 // });
