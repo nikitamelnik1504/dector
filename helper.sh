@@ -4,7 +4,7 @@ function emulator_make_screenshot() {
   current_date_time=$(date +"%d-%m-%Y-%H:%M")
 
   printf "Please wait until screenshot will be made...\n"
-  docker exec appium-android-server adb exec-out screencap -p > screenshot_android_"$current_date_time".png
+  docker exec android-server adb exec-out screencap -p > screenshot_android_"$current_date_time".png
 
   if [ $? -ne 0 ]; then
       exit 1
@@ -15,7 +15,7 @@ function emulator_make_screenshot() {
 
 function emulator_boot_status() {
   printf "Please wait until emulator will response...\n"
-  result=$(docker exec appium-android-server adb shell getprop sys.boot_completed)
+  result=$(docker exec android-server adb shell getprop sys.boot_completed)
 
   if [ $? -ne 0 ]; then
       exit 1

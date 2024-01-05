@@ -1,21 +1,23 @@
 services:
-  appium-android:
+  android-server:
     image: android-emulator
-    build: ./appium-android-server
+    build: android-server
     ports:
       - 4723:4723
-    container_name: appium-android-server
+    expose:
+      - 3003:3000
+    container_name: android-server
     privileged: true
     command:
       - bash
       - -c
       - |
-        ./start_emulator_and_appium.sh
+        ./start.sh
     tty: true
     stdin_open: true
   spammer:
     depends_on:
-      - appium-android
+      - android-server
     build: ./spammer
     ports:
       - 3001:3000

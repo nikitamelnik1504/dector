@@ -15,7 +15,7 @@ router.get('/auth/qr/image', configController.authQrImage);
 router.post('/message', configController.message)
 
 router.get('/logout', async (req, res) => {
-  await spawn('docker', ['exec', '--privileged', 'appium-android-server', 'adb', 'shell', 'pm', 'clear', 'com.whatsapp']);
+  await spawn('docker', ['exec', '--privileged', 'android-server', 'adb', 'shell', 'pm', 'clear', 'com.whatsapp']);
   const data = {
     'auth': false
   }

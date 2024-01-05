@@ -95,6 +95,12 @@ sleep 1
 
 printf "\e[K${G}==> \u2713 Emulator is working!${NC}\n"
 
+function api_start() {
+  printf "${BL}==> Starting API...\n"
+  source /root/.bashrc
+  npm start
+}
+
 function appium_start() {
   printf "${BL}==> Starting Appium...\n"
   source /root/.bashrc
@@ -110,4 +116,7 @@ function appium_start() {
   printf "\e[K${G}==> Appium is connected to emulator!${NC}\n"
 }
 
-appium_start
+api_start &
+appium_start &
+
+wait

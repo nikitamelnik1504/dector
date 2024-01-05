@@ -2,7 +2,7 @@ const {remote} = require('webdriverio');
 const {clearInterval} = require('timers');
 const fs = require('fs');
 
-const APPIUM_ANDROID_HOST = 'appium-android-server';
+const APPIUM_ANDROID_HOST = 'android-server';
 const APPIUM_ANDROID_PORT = 4723;
 
 class WhatsappService {

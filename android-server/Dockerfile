@@ -56,25 +56,24 @@ ENV EMULATOR_NAME=$EMULATOR_NAME
 ENV DEVICE_NAME=$EMULATOR_DEVICE
 RUN echo "no" | avdmanager --verbose create avd --force --name "${EMULATOR_NAME}" --device "${EMULATOR_DEVICE}" --package "${EMULATOR_PACKAGE}"
 
-WORKDIR /appium
+WORKDIR /app
 
 RUN wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash && \
     source ~/.bashrc && \
     nvm install 18 && \
     nvm use 18
 
-RUN source ~/.bashrc && \
-    npm i -g appium@next --unsafe-perm=true && \
-    appium driver install uiautomator2
-
-WORKDIR /
-
 #=========================
 # Copying Scripts and APKs to root
 #=========================
-COPY . /
+COPY . ./
 
-RUN chmod a+x start_emulator_and_appium.sh
+RUN source ~/.bashrc && \
+    npm i && \
+    npm i -g appium@next && \
+    appium driver install uiautomator2
+
+RUN chmod a+x start.sh
 
 #=======================
 # framework entry point
