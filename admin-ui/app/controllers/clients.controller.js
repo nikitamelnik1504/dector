@@ -10,7 +10,7 @@ async function index(req, res, next) {
   );
 
   if (interested_clients) {
-    getFileData('./db/clients.json', (json) => {
+    getFileData(require.main.path + '/db/clients.json', (json) => {
       const data = JSON.parse(json);
 
       for (const interested_client of interested_clients) {
@@ -24,7 +24,7 @@ async function index(req, res, next) {
         });
       }
 
-      setFileData('./db/clients.json', data);
+      setFileData(require.main.path + '/db/clients.json', data);
     });
   }
 }
