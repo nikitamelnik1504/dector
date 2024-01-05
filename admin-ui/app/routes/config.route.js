@@ -12,14 +12,8 @@ router.get('/auth/qr', configController.authQr);
 
 router.get('/auth/qr/image', configController.authQrImage);
 
-router.post('/message', configController.message)
+router.post('/message', configController.message);
 
-router.get('/logout', async (req, res) => {
-  await spawn('docker', ['exec', '--privileged', 'android-server', 'adb', 'shell', 'pm', 'clear', 'com.whatsapp']);
-  const data = {
-    'auth': false
-  }
-  setFileData(require.main.path + '/db/config.json', data);
-});
+router.get('/logout', configController.logout);
 
 module.exports = router

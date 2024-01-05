@@ -4,11 +4,12 @@ const app = express();
 const port = 3000;
 
 app.get('/whatsapp/resetData', async (req, res) => {
-  await spawn('docker', ['exec', '--privileged', 'android-server', 'adb', 'shell', 'pm', 'clear', 'com.whatsapp']);
+  await spawn('adb', ['shell', 'pm', 'clear', 'com.whatsapp']);
+  res.send(JSON.stringify('Data reset successful.'));
 });
 
 app.listen(port, () => {
-  console.log(`Android Server API is running ${port}.`);
+  console.log(`Android Server API is running on ${port} port.`);
 });
 
 module.exports = app;

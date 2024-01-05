@@ -1,6 +1,9 @@
 const {setFileData, getFileData} = require("../utils/file.util");
+const {spawn} = require("child_process");
 
 const SPAMMER_HOST = 'http://spammer:3000';
+const ANDROID_SERVER_HOST = 'http://android-server:3000';
+
 let configMessage;
 let isProcessing = false;
 
@@ -9,14 +12,16 @@ async function index(req, res, next) {
 
   if (!isProcessing) {
       isProcessing = true;
-      const check = await fetch(SPAMMER_HOST + '/whatsapp/checkAuth');
+      const check = await fetch(SPAMMER_HOST + '/whatsapp/checkAuth').then(
+        result => result.json()
+      );
       isProcessing = false;
 
       const data = {
           'auth': check
       }
 
-      setFileData('./db/config.json', data);
+      setFileData(require.main.path + '/db/config.json', data);
   }
 }
 
@@ -61,10 +66,23 @@ async function message(req, res, next) {
   })
 }
 
+async function logout(req, res) {
+  await fetch(ANDROID_SERVER_HOST + '/whatsapp/resetData')
+    .then(result => result.json())
+    .then(data => console.log(data));
+
+  const data = {
+    'auth': false
+  }
+
+  setFileData(require.main.path + '/db/config.json', data);
+}
+
 module.exports = {
   index,
   get,
   authQr,
   authQrImage,
-  message
+  message,
+  logout,
 }
