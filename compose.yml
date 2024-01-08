@@ -3,6 +3,7 @@ services:
     image: android-emulator
     build: android-server
     ports:
+      - 4723:4723
       - 3003:3000
     container_name: android-server
     privileged: true
