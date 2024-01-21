@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="apple-touch-icon" sizes="76x76" href="../public/img/apple-icon.png">
+  <link rel="icon" type="image/png" href="../public/img/favicon.png">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <title>
+    Black Dashboard by Creative Tim
+  </title>
+  <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no'
+    name='viewport' />
+  <!--     Fonts and icons     -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,600,700,800" rel="stylesheet" />
+  <link href="https://use.fontawesome.com/releases/v5.0.6/css/all.css" rel="stylesheet">
+  <!-- Nucleo Icons -->
+  <link href="/css/nucleo-icons.css" rel="stylesheet" />
+  <!-- CSS Files -->
+  <link href="/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="/css/black-create-job.css?v=1.0.0" rel="stylesheet" />
+  <!-- CSS Just for demo purpose, don't include it in your project -->
+  <link href="/demo/demo.css" rel="stylesheet" />
+</head>
+
+<body class=" ">
+  <div class="wrapper ">
+    <div class="sidebar" data-color="blue">
+      <!--
+    Tip 1: You can change the color of the sidebar using: data-color="blue | green | orange | red | yellow"
+-->
+      <div class="sidebar-wrapper">
+        <div class="logo">
+          <a href="" class="simple-text logo-mini">
+            ps
+          </a>
+          <a href="" class="simple-text logo-normal">
+            Parser
+          </a>
+        </div>
+        <ul class="nav">
+          <li>
+            <a href="/">
+              <i class="tim-icons icon-chart-pie-36"></i>
+              <p>Create Job</p>
+            </a>
+          </li>
+          <li>
+            <a href="/clients">
+              <i class="tim-icons icon-single-02"></i>
+              <p>Clients</p>
+            </a>
+          </li>
+          <li class="">
+            <a href="/processing">
+              <i class="tim-icons icon-puzzle-10"></i>
+              <p>Processing</p>
+            </a>
+          </li>
+          <li class="active">
+            <a href="/config">
+              <i class="tim-icons icon-puzzle-10"></i>
+              <p>Config</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="main-panel">
+      <!-- Navbar -->
+      <nav class="navbar navbar-expand-lg navbar-absolute navbar-transparent   ">
+        <div class="container-fluid">
+          <div class="navbar-wrapper">
+            <div class="navbar-toggle d-inline">
+              <button type="button" class="navbar-toggler">
+                <span class="navbar-toggler-bar bar1"></span>
+                <span class="navbar-toggler-bar bar2"></span>
+                <span class="navbar-toggler-bar bar3"></span>
+              </button>
+            </div>
+            <a class="navbar-brand" href="#pablo">User Profile</a>
+          </div>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation"
+            aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-bar navbar-kebab"></span>
+            <span class="navbar-toggler-bar navbar-kebab"></span>
+            <span class="navbar-toggler-bar navbar-kebab"></span>
+          </button>
+        </div>
+      </nav>
+      <div class="modal fade" id="searchModal" tabindex="-1" role="dialog" aria-labelledby="searchModal"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <input type="text" class="form-control" id="inlineFormInputGroup" placeholder="SEARCH">
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <i class="tim-icons icon-simple-remove"></i>
+              </button>
+            </div>
+            <div class="modal-footer">
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- End Navbar -->
+      <div class="content">
+        <div class="row">
+          <div class="col-md-10">
+            <div class="card p-4">
+              <div class="card-header">
+                <h5 class="title">Auth whatsapp <a id="edit_message" style="margin-left: 10px;" href="#">Edit
+                    message</a></h5>
+              </div>
+              <div class="card-body">
+                <form>
+                  <div class="row d-none" id="index0">
+                    <div class="col-md px-md-1">
+                      <div class="form-group">
+                        <h3>You are already logged in</h3>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row d-none" id="index1">
+                    <div class="col-md px-md-1">
+                      <div class="form-group">
+                        <label>Bot name</label>
+                        <input id="bot_name" name="bot_name" type="text" class="form-control" placeholder="Client name"
+                          value="">
+                      </div>
+                    </div>
+
+                    <div class="col-md px-md-1">
+                      <div class="form-group">
+                        <label>Bot phone number</label>
+                        <input id="number" name="number" type="text" class="form-control" placeholder="Phone number"
+                          value="+380">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row d-none" id="index2">
+                    <div class="col-md px-md-1">
+                      <div class="form-group">
+                        <label>Code</label>
+                        <input id="code" name="code" type="text" class="form-control" placeholder="Code" value="">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row d-none" id="index3">
+                    <div class="col-md px-md-1">
+                      <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="message" rows="4" cols="80" class="form-control" placeholder="Message"
+                          value=""></textarea>
+                        <button id="message_btn" type="button" class="btn btn-fill btn-primary">Save</button>
+                      </div>
+                    </div>
+                  </div>
+
+
+                  <div class="row d-none" id="qr_preview">
+                    <div class="col-md px-md-1">
+                      <div class="form-group">
+                        <h2>Moment please...</h2>
+
+                      </div>
+                    </div>
+                  </div>
+
+
+
+                </form>
+              </div>
+              <div class="card-footer">
+                <button id="btn" type="button" class="btn btn-fill btn-primary">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--   Core JS Files   -->
+  <script src="/js/core/jquery.min.js"></script>
+  <script src="/js/core/popper.min.js"></script>
+  <script src="/js/core/bootstrap.min.js"></script>
+  <script src="/js/plugins/perfect-scrollbar.jquery.min.js"></script>
+  <!-- Chart JS -->
+
+  <!--  Notifications Plugin    -->
+
+  <!-- Control Center for Black Dashboard: parallax effects, scripts for the example pages etc -->
+  <script src="/js/black-create-job.min.js?v=1.0.0" type="text/javascript"></script>
+  <!-- Black Dashboard DEMO methods, don't include it in your project! -->
+  <script src="/demo/demo.js"></script>
+  <script>
+    $(document).ready(function () {
+      $().ready(function () {
+        $sidebar = $('.sidebar');
+        $navbar = $('.navbar');
+
+        $full_page = $('.full-page');
+
+        $sidebar_responsive = $('body > .navbar-collapse');
+        sidebar_mini_active = true;
+        white_color = false;
+
+        window_width = $(window).width();
+
+        fixed_plugin_open = $('.sidebar .sidebar-wrapper .nav li.active a p').html();
+
+
+
+        $('.fixed-plugin a').click(function (event) {
+          // Alex if we click on switch, stop propagation of the event, so the dropdown will not be hide, otherwise we set the  section active
+          if ($(this).hasClass('switch-trigger')) {
+            if (event.stopPropagation) {
+              event.stopPropagation();
+            } else if (window.event) {
+              window.event.cancelBubble = true;
+            }
+          }
+        });
+
+        $('.fixed-plugin .background-color span').click(function () {
+          $(this).siblings().removeClass('active');
+          $(this).addClass('active');
+
+          var new_color = $(this).data('color');
+
+          if ($sidebar.length != 0) {
+            $sidebar.attr('data-color', new_color);
+          }
+
+          if ($navbar.length != 0) {
+            $navbar.attr('data-color', new_color);
+          }
+
+          if ($full_page.length != 0) {
+            $full_page.attr('filter-color', new_color);
+          }
+
+          if ($sidebar_responsive.length != 0) {
+            $sidebar_responsive.attr('data-color', new_color);
+          }
+        });
+
+        $('.switch-sidebar-mini input').on("switchChange.bootstrapSwitch", function () {
+          var $btn = $(this);
+
+          if (sidebar_mini_active == true) {
+            $('body').removeClass('sidebar-mini');
+            sidebar_mini_active = false;
+            blackDashboard.showSidebarMessage('Sidebar mini deactivated...');
+          } else {
+            $('body').addClass('sidebar-mini');
+            sidebar_mini_active = true;
+            blackDashboard.showSidebarMessage('Sidebar mini activated...');
+          }
+
+          // we simulate the window Resize so the charts will get updated in realtime.
+          var simulateWindowResize = setInterval(function () {
+            window.dispatchEvent(new Event('resize'));
+          }, 180);
+
+          // we stop the simulation of Window Resize after the animations are completed
+          setTimeout(function () {
+            clearInterval(simulateWindowResize);
+          }, 1000);
+        });
+
+        $('.switch-change-color input').on("switchChange.bootstrapSwitch", function () {
+          var $btn = $(this);
+
+          if (white_color == true) {
+
+            $('body').addClass('change-background');
+            setTimeout(function () {
+              $('body').removeClass('change-background');
+              $('body').removeClass('white-content');
+            }, 900);
+            white_color = false;
+          } else {
+
+            $('body').addClass('change-background');
+            setTimeout(function () {
+              $('body').removeClass('change-background');
+              $('body').addClass('white-content');
+            }, 900);
+
+            white_color = true;
+          }
+
+
+        });
+
+        $('.light-badge').click(function () {
+          $('body').addClass('white-content');
+        });
+
+        $('.dark-badge').click(function () {
+          $('body').removeClass('white-content');
+        });
+      });
+    });
+  </script>
+
+  <script>
+    let step = 0;
+
+    const btn = document.querySelector('#btn');
+    const index0 = document.querySelector('#index0');
+    const index1 = document.querySelector('#index1');
+    const index2 = document.querySelector('#index2');
+    const index3 = document.querySelector('#index3');
+    const qr_preview = document.querySelector('#qr_preview');
+    const edit_message = document.querySelector('#edit_message');
+    const message_field = document.querySelector('#message');
+
+    edit_message.addEventListener('click', () => {
+      index0.classList.add('d-none');
+      index3.classList.remove('d-none');
+      btn.classList.add('d-none');
+
+      document.querySelector('#message_btn').addEventListener('click', () => {
+        const message = {
+          'message': message_field.value
+        };
+
+        fetch('/config/message', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(message)
+        }).then(response => response.json())
+        window.location.href = '/';
+      })
+    })
+
+
+    fetch('/config/get')
+      .then(response => response.json())
+      .then(data => {
+        if (data.auth) {
+          index0.classList.remove('d-none');
+          document.querySelector('#btn').innerText = 'Logout';
+          step = -1;
+        } else {
+          index0.classList.add('d-none');
+          qr_preview.classList.remove('d-none');
+          document.querySelector('#btn').classList.add('d-none');
+          message_field.classList.add('d-none');
+
+          fetch('/config/auth/qr')
+            .then(response => response.json())
+            .then(auth => {
+
+              if (auth === true) {
+                qr_preview.innerHTML = `
+                <img src="/config/auth/qr/image">
+              `
+              } else {
+                qr_preview.innerText = 'Error auth'
+              }
+            });
+        }
+      });
+
+    document.querySelector('#btn').addEventListener('click', () => {
+      step++;
+
+      if (step === -1) {
+        document.querySelector('#btn').classList.remove('d-none');
+        index0.classList.remove('d-none');
+        qr_preview.classList.add('d-none');
+      }
+
+
+      if (step === 0) {
+        fetch('/config/logout', {
+          method: 'GET'
+        });
+        document.querySelector('#btn').classList.add('d-none');
+        index0.classList.add('d-none');
+        index2.classList.add('d-none');
+
+        qr_preview.classList.remove('d-none');
+
+
+        fetch('/config/auth/qr')
+          .then(response => response.json())
+          .then(data => {
+            console.log(data);
+
+            if (data === true) {
+              qr_preview.innerHTML = `
+                  <img src="/config/auth/qr/image">
+              `
+            } else {
+              qr_preview.innerText = 'Error auth'
+            }
+          });
+      }
+
+
+      //   if (step === 1) {
+      //     index1.classList.add('d-none');
+      //     index2.classList.remove('d-none');
+      //     document.querySelector('#btn').setAttribute('disabled', 'disabled');
+      //     document.querySelector('#code').addEventListener('input', () => {
+      //       document.querySelector('#btn').removeAttribute('disabled');
+      //     });
+      //   }
+
+      //   if (step === 2) {
+      //     index2.classList.add('d-none');
+      //     index3.classList.remove('d-none');
+      //   }
+
+      //   if (step === 3) {
+      //     index2.classList.add('d-none');
+      //     index0.classList.remove('d-none');
+      //     index3.classList.add('d-none');
+      //     document.querySelector('#btn').innerText = 'Logout';
+      //   }
+
+      //   const botName = document.querySelector('#bot_name').value;
+      //   const number = document.querySelector('#number').value;
+      //   const code = document.querySelector('#code').value;
+      //   const message = document.querySelector('#message').value;
+
+      //   const data = {
+      //     'bot_name': botName !== '' ? botName : null,
+      //     'number': number !== '' ? number : null,
+      //     'code': code !== '' ? code : null,
+      //     'message': message !== '' ? message : null
+      //   }
+
+      //   fetch('/config/auth', {
+      //     method: 'POST',
+      //     headers: {
+      //       'Content-Type': 'application/json'
+      //     },
+      //     body: JSON.stringify(data)
+      //   }).then(response => response.json())
+      //     .then(responseData => {
+      //       console.log(responseData);
+      //     })
+    });
+
+  </script>
+</body>
+
+</html>

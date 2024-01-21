@@ -1,0 +1,39 @@
+services:
+  android-server:
+    image: android-emulator
+    build: android-server
+    ports:
+      - 4723:4723
+      - 3003:3000
+    container_name: android-server
+    privileged: true
+    command:
+      - bash
+      - -c
+      - |
+        ./start.sh
+    tty: true
+    stdin_open: true
+  spammer:
+    depends_on:
+      - android-server
+    build: ./spammer
+    ports:
+      - 3001:3000
+    container_name: spammer
+    volumes:
+      - ./db:/app/db
+  parser:
+    build: ./parser
+    ports:
+      - 3000:3000
+    container_name: parser
+    volumes:
+      - ./db:/app/db
+  admin-ui:
+    build: ./admin-ui
+    ports:
+      - 3002:3000
+    container_name: admin-ui
+    volumes:
+      - ./db:/app/db

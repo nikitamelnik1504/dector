@@ -1,0 +1,15 @@
+{
+  "name": "spammer",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "Nikita Melnyk",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "webdriverio": "^8.24.12"
+  }
+}
