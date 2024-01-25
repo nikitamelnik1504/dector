@@ -1,4 +1,4 @@
-# Autoria Parser/Spammer
+# Dector
 This project collect people phone numbers from AutoRia and send messages to them via WhatsApp.
 
 ## Structure
