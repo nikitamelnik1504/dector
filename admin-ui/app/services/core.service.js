@@ -1,0 +1,41 @@
+const {getFileData, setFileData} = require("../utils/file.util");
+
+const SPAMMER_HOST = 'http://spammer:3000';
+const CLIENTS_FILE = require.main.path + '/db/clients.json';
+
+class CoreService {
+
+    async loadInterestedStatusOfParsedClientsFromAutoria() {
+        let interested_clients;
+
+        try {
+            interested_clients = await fetch(SPAMMER_HOST + '/whatsapp/checkInterestedStatus').then(
+                result => result.json()
+            );
+        } catch (err) {
+            console.error('Error loading interested status of the clients: ', err);
+            return;
+        }
+
+        if (interested_clients) {
+            getFileData(CLIENTS_FILE, (json) => {
+                const data = JSON.parse(json);
+
+                for (const interested_client of interested_clients) {
+                    data.forEach(el => {
+                        const number = el.clients.find(filter => filter.number === interested_client.number);
+
+                        if (number) {
+                            number.interested = 'Yes';
+                            number.message_from = interested_client.message;
+                        }
+                    });
+                }
+
+                setFileData(CLIENTS_FILE, data);
+            });
+        }
+    }
+}
+
+module.exports = CoreService;
