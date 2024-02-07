@@ -8,43 +8,7 @@
     <div class="wrapper ">
       <%- include('partials/sidebar', {current_page: 'clients'}); %>
       <div class="main-panel">
-        <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-absolute navbar-transparent   ">
-          <div class="container-fluid">
-            <div class="navbar-wrapper">
-              <div class="navbar-toggle d-inline">
-                <button type="button" class="navbar-toggler">
-                  <span class="navbar-toggler-bar bar1"></span>
-                  <span class="navbar-toggler-bar bar2"></span>
-                  <span class="navbar-toggler-bar bar3"></span>
-                </button>
-              </div>
-              <a class="navbar-brand" href="#pablo">User Profile</a>
-            </div>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation"
-              aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
-              <span class="navbar-toggler-bar navbar-kebab"></span>
-              <span class="navbar-toggler-bar navbar-kebab"></span>
-              <span class="navbar-toggler-bar navbar-kebab"></span>
-            </button>
-          </div>
-        </nav>
-        <div class="modal fade" id="searchModal" tabindex="-1" role="dialog" aria-labelledby="searchModal"
-          aria-hidden="true">
-          <div class="modal-dialog" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <input type="text" class="form-control" id="inlineFormInputGroup" placeholder="SEARCH">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <i class="tim-icons icon-simple-remove"></i>
-                </button>
-              </div>
-              <div class="modal-footer">
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- End Navbar -->
+        <%- include('partials/navbar', {title: 'User Profile' }); %>
         <div class="content">
           <div class="row">
             <div class="col-md-10">
@@ -192,8 +156,6 @@
 
           fixed_plugin_open = $('.sidebar .sidebar-wrapper .nav li.active a p').html();
 
-
-
           $('.fixed-plugin a').click(function (event) {
             // Alex if we click on switch, stop propagation of the event, so the dropdown will not be hide, otherwise we set the  section active
             if ($(this).hasClass('switch-trigger')) {
@@ -256,7 +218,6 @@
             var $btn = $(this);
 
             if (white_color == true) {
-
               $('body').addClass('change-background');
               setTimeout(function () {
                 $('body').removeClass('change-background');
@@ -264,7 +225,6 @@
               }, 900);
               white_color = false;
             } else {
-
               $('body').addClass('change-background');
               setTimeout(function () {
                 $('body').removeClass('change-background');
@@ -273,8 +233,6 @@
 
               white_color = true;
             }
-
-
           });
 
           $('.light-badge').click(function () {
@@ -286,10 +244,6 @@
           });
         });
       });
-    </script>
-
-    <script>
-
     </script>
   </body>
 </html>

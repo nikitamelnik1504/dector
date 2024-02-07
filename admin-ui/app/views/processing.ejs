@@ -9,76 +9,36 @@
       <%- include('partials/sidebar', {current_page: 'processing'}); %>
 
       <div class="main-panel">
-          <!-- Navbar -->
-          <nav class="navbar navbar-expand-lg navbar-absolute navbar-transparent" data-color="blue">
-              <div class="container-fluid">
-                  <div class="navbar-wrapper">
-                      <div class="navbar-toggle d-inline">
-                          <button type="button" class="navbar-toggler">
-                              <span class="navbar-toggler-bar bar1"></span>
-                              <span class="navbar-toggler-bar bar2"></span>
-                              <span class="navbar-toggler-bar bar3"></span>
-                          </button>
-                      </div>
-                      <a class="navbar-brand" href="#pablo">Table List</a>
+        <%- include('partials/navbar', {title: 'Table List'}); %>
+        <div class="content">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="card ">
+                <style>
+                  .test {
+                    justify-content: space-between;
+                    align-items: center;
+                  }
+                </style>
+                <div class="card-header d-flex test">
+                  <h4 class="card-title"> Simple Table</h4>
+                  <button id="clear" type="button" class="btn">Clear</button>
+                </div>
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="table tablesorter " id="">
+                        <thead class=" text-primary">
+                          <th>Filter id</th>
+                          <th>Status</th>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
                   </div>
-                  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation"
-                      aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
-                      <span class="navbar-toggler-bar navbar-kebab"></span>
-                      <span class="navbar-toggler-bar navbar-kebab"></span>
-                      <span class="navbar-toggler-bar navbar-kebab"></span>
-                  </button>
+                </div>
               </div>
-          </nav>
-          <div class="modal fade" id="searchModal" tabindex="-1" role="dialog" aria-labelledby="searchModal"
-              aria-hidden="true">
-              <div class="modal-dialog" role="document">
-                  <div class="modal-content">
-                      <div class="modal-header">
-                          <input type="text" class="form-control" id="inlineFormInputGroup" placeholder="SEARCH">
-                          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                              <i class="tim-icons icon-simple-remove"></i>
-                          </button>
-                      </div>
-                      <div class="modal-footer">
-                      </div>
-                  </div>
-              </div>
+            </div>
           </div>
-          <!-- End Navbar -->
-          <div class="content">
-              <div class="row">
-                  <div class="col-md-12">
-                      <div class="card ">
-                      <style>
-.test {
-justify-content: space-between;
-align-items: center;}
-</style>
-                          <div class="card-header d-flex test">
-                              <h4 class="card-title"> Simple Table</h4>
-  <button id="clear" type="button" class="btn">Clear</button>
-                          </div>
-                          <div class="card-body">
-                              <div class="table-responsive">
-                                  <table class="table tablesorter " id="">
-                                      <thead class=" text-primary">
-                                          <th>
-                                              Filter id
-                                          </th>
-                                          <th>
-                                              Status
-                                          </th>
-                                      </thead>
-                                      <tbody>
-                                      </tbody>
-                                  </table>
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-              </div>
-          </div>
+        </div>
       </div>
     </div>
     <!--   Core JS Files   -->
@@ -86,6 +46,8 @@ align-items: center;}
     <script src="/js/core/popper.min.js"></script>
     <script src="/js/core/bootstrap.min.js"></script>
     <script src="/js/plugins/perfect-scrollbar.jquery.min.js"></script>
+    <!-- Control Center for Black Dashboard: parallax effects, scripts for the example pages etc -->
+    <script src="/js/black-create-job.min.js?v=1.0.0" type="text/javascript"></script>
     <!--  Notifications Plugin    -->
     <script src="/js/plugins/bootstrap-notify.js"></script>
     <script src="/demo/demo.js"></script>
