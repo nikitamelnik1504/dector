@@ -1,3 +1,7 @@
+document.querySelector('#clear').addEventListener('click' , () => { 
+  fetch('/clients/delete');
+});
+
 fetch('/clients.json')
     .then(response => response.json())
     .then(clients => {
