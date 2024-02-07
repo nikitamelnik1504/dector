@@ -6,47 +6,7 @@
 
   <body class=" ">
     <div class="wrapper ">
-      <div class="sidebar" data-color="blue">
-        <!--
-      Tip 1: You can change the color of the sidebar using: data-color="blue | green | orange | red | yellow"
-  -->
-        <div class="sidebar-wrapper">
-          <div class="logo">
-            <a href="" class="simple-text logo-mini">
-              ps
-            </a>
-            <a href="" class="simple-text logo-normal">
-              Parser
-            </a>
-          </div>
-          <ul class="nav">
-            <li>
-              <a href="/">
-                <i class="tim-icons icon-chart-pie-36"></i>
-                <p>Create Job</p>
-              </a>
-            </li>
-            <li>
-              <a href="/clients">
-                <i class="tim-icons icon-single-02"></i>
-                <p>Clients</p>
-              </a>
-            </li>
-            <li class="">
-              <a href="/processing">
-                <i class="tim-icons icon-puzzle-10"></i>
-                <p>Processing</p>
-              </a>
-            </li>
-            <li class="">
-              <a href="/config">
-                <i class="tim-icons icon-puzzle-10"></i>
-                <p>Config</p>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
+      <%- include('partials/sidebar', {current_page: 'clients'}); %>
       <div class="main-panel">
         <!-- Navbar -->
         <nav class="navbar navbar-expand-lg navbar-absolute navbar-transparent   ">
