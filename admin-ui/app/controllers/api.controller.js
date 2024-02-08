@@ -21,9 +21,14 @@ async function runWhatsappAuthByQr(req, res, next) {
   res.end(JSON.stringify(result));
 }
 
+async function getWhatsappAuthQrImage(req, res, next) {
+  res.sendFile(coreService.getWhatsappAuthQrImagePath());
+}
+
 module.exports = {
   getWhatsappAuthStatus,
   loadInterestedStatusOfParsedClientsFromAutoria,
   loadConfig,
-  runWhatsappAuthByQr
+  runWhatsappAuthByQr,
+  getWhatsappAuthQrImage
 }

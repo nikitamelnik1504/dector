@@ -78,6 +78,10 @@ class CoreService {
 
     return !!authQrCode;
   }
+
+  async getWhatsappAuthQrImagePath() {
+    return require.main.path + '/db/qr.png';
+  }
 }
 
 module.exports = CoreService;

@@ -1,15 +1,10 @@
-const {setFileData, getFileData} = require("../utils/file.util");
+const {setFileData} = require("../utils/file.util");
 
-const SPAMMER_HOST = 'http://spammer:3000';
 const ANDROID_SERVER_HOST = 'http://android-server:3000';
 
 async function index(req, res, next) {
   res.render('config');
   // @todo Insert /api/getWhatsappAuthStatus call to template.
-}
-
-async function authQrImage(req, res, next) {
-  res.sendFile(require.main.path + '/db/qr.png');
 }
 
 async function message(req, res, next) {
@@ -41,7 +36,6 @@ async function logout(req, res) {
 
 module.exports = {
   index,
-  authQrImage,
   message,
   logout,
 }

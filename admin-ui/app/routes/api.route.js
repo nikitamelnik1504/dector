@@ -7,5 +7,6 @@ router.get('/getWhatsappAuthStatus', apiController.getWhatsappAuthStatus);
 router.get('/loadInterestedStatusOfParsedClientsFromAutoria', apiController.loadInterestedStatusOfParsedClientsFromAutoria); // @todo Convert to POST.
 router.get('/config/get', apiController.loadConfig);
 router.get('/config/auth/qr', apiController.runWhatsappAuthByQr);
+router.get('/config/auth/qr/image', apiController.getWhatsappAuthQrImage);
 
 module.exports = router
