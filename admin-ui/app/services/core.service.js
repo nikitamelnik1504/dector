@@ -3,6 +3,7 @@ const {getFileData, setFileData} = require("../utils/file.util");
 const SPAMMER_HOST = 'http://spammer:3000';
 const CLIENTS_FILE = require.main.path + '/db/clients.json';
 const CONFIG_FILE = require.main.path + '/db/config.json';
+const WHATSAPP_MESSAGE_FILE = require.main.path + '/db/message.json';
 
 class CoreService {
 
@@ -27,7 +28,7 @@ class CoreService {
     return status;
   }
 
-  async loadConfig() {
+  loadConfig() {
     let config;
 
     getFileData(CONFIG_FILE, (json) => {
@@ -74,13 +75,17 @@ class CoreService {
       method: 'POST',
     });
 
-    setFileData(require.main.path + '/db/config.json', {'auth': !!authQrCode});
+    setFileData(CONFIG_FILE, {'auth': !!authQrCode});
 
     return !!authQrCode;
   }
 
-  async getWhatsappAuthQrImagePath() {
+  getWhatsappAuthQrImagePath() {
     return require.main.path + '/db/qr.png';
+  }
+
+  setWhatsappChatMessage(message) {
+    setFileData(WHATSAPP_MESSAGE_FILE, message);
   }
 }
 

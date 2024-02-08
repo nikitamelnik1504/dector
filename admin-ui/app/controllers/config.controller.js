@@ -7,21 +7,6 @@ async function index(req, res, next) {
   // @todo Insert /api/getWhatsappAuthStatus call to template.
 }
 
-async function message(req, res, next) {
-  let json = '';
-  req.on('data', (chunk) => {
-    json += chunk;
-  });
-
-  req.on('end', () => {
-    const data = JSON.parse(json);
-    console.log(data.message);
-    setFileData(require.main.path + '/db/message.json', data.message);
-    res.statusCode = 200;
-    res.end(JSON.stringify(true));
-  })
-}
-
 async function logout(req, res) {
   await fetch(ANDROID_SERVER_HOST + '/whatsapp/resetData')
     .then(result => result.json())
@@ -36,6 +21,5 @@ async function logout(req, res) {
 
 module.exports = {
   index,
-  message,
   logout,
 }
