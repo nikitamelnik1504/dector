@@ -44,6 +44,10 @@ async function logoutFromWhatsapp(req, res, next) {
   res.end();
 }
 
+async function loadProcessList(req, res, next) {
+  res.json(await coreService.loadProcessList());
+}
+
 module.exports = {
   getWhatsappAuthStatus,
   loadInterestedStatusOfParsedClientsFromAutoria,
@@ -51,5 +55,6 @@ module.exports = {
   runWhatsappAuthByQr,
   getWhatsappAuthQrImage,
   setWhatsappChatMessage,
-  logoutFromWhatsapp
+  logoutFromWhatsapp,
+  loadProcessList
 }

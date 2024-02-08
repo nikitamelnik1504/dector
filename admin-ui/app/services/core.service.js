@@ -1,9 +1,11 @@
 const {getFileData, setFileData} = require("../utils/file.util");
+const fs = require("fs").promises;
 
 const SPAMMER_HOST = 'http://spammer:3000';
 const ANDROID_SERVER_HOST = 'http://android-server:3000';
 const CLIENTS_FILE = require.main.path + '/db/clients.json';
 const CONFIG_FILE = require.main.path + '/db/config.json';
+const PROCESS_FILE = require.main.path + '/db/processing.json';
 const WHATSAPP_MESSAGE_FILE = require.main.path + '/db/message.json';
 
 class CoreService {
@@ -99,6 +101,10 @@ class CoreService {
     }
 
     setFileData(CONFIG_FILE, data);
+  }
+
+  async loadProcessList() {
+    return await fs.readFile(PROCESS_FILE, 'utf8');
   }
 }
 

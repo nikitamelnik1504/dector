@@ -46,7 +46,7 @@
     <script>
       const table = document.querySelector('.table tbody');
       
-      fetch('/processing/get')
+      fetch('/api/processing/get')
       .then(response => response.json())
       .then(json => {
         if (json) {

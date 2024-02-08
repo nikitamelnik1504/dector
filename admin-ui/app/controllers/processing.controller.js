@@ -1,17 +1,7 @@
-const fs = require('fs');
-
 const ProcessingService = require('../services/processing.service')
-
-const processing_path = require.main.path + '/db/processing.json';
 
 async function index(req, res, next) {
   res.render('processing');
-}
-
-async function get(req, res, next) {
-  fs.readFile(processing_path, 'utf8', (err, processing_data) => {
-    res.json(processing_data);
-  });
 }
 
 async function add(req, res, next) {
@@ -31,6 +21,5 @@ async function add(req, res, next) {
 
 module.exports = {
   index,
-  get,
   add
 }

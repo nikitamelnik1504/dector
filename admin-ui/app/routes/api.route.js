@@ -10,5 +10,6 @@ router.get('/config/auth/qr', apiController.runWhatsappAuthByQr);
 router.get('/config/auth/qr/image', apiController.getWhatsappAuthQrImage);
 router.post('/config/message', apiController.setWhatsappChatMessage);
 router.get('/config/logout', apiController.logoutFromWhatsapp);
+router.get('/processing/get', apiController.loadProcessList);
 
 module.exports = router
