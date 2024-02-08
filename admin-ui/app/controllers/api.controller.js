@@ -15,8 +15,15 @@ async function loadConfig(req, res, next){
   res.end(coreService.loadConfig())
 }
 
+async function runWhatsappAuthByQr(req, res, next) {
+  const result = await coreService.runWhatsappAuthByQr();
+  res.statusCode(result ? 200 : 500);
+  res.end(JSON.stringify(result));
+}
+
 module.exports = {
   getWhatsappAuthStatus,
   loadInterestedStatusOfParsedClientsFromAutoria,
-  loadConfig
+  loadConfig,
+  runWhatsappAuthByQr
 }

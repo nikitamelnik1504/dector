@@ -138,7 +138,7 @@
             document.querySelector('#btn').classList.add('d-none');
             message_field.classList.add('d-none');
 
-            fetch('/config/auth/qr')
+            fetch('/api/config/auth/qr')
               .then(response => response.json())
               .then(auth => {
 
@@ -174,7 +174,7 @@
           qr_preview.classList.remove('d-none');
 
 
-          fetch('/config/auth/qr')
+          fetch('/api/config/auth/qr')
             .then(response => response.json())
             .then(data => {
               console.log(data);
@@ -223,7 +223,7 @@
         //     'message': message !== '' ? message : null
         //   }
 
-        //   fetch('/config/auth', {
+        //   fetch('/api/config/auth', {
         //     method: 'POST',
         //     headers: {
         //       'Content-Type': 'application/json'

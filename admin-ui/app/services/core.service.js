@@ -68,6 +68,16 @@ class CoreService {
       });
     }
   }
+
+  async runWhatsappAuthByQr() {
+    const authQrCode = await fetch(SPAMMER_HOST + '/whatsapp/auth', {
+      method: 'POST',
+    });
+
+    setFileData(require.main.path + '/db/config.json', {'auth': !!authQrCode});
+
+    return !!authQrCode;
+  }
 }
 
 module.exports = CoreService;

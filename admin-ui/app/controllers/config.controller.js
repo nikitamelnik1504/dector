@@ -8,22 +8,6 @@ async function index(req, res, next) {
   // @todo Insert /api/getWhatsappAuthStatus call to template.
 }
 
-async function authQr(req, res, next) {
-  const authQrCode = await fetch(SPAMMER_HOST + '/whatsapp/auth', {
-    method: 'POST',
-  });
-
-  if (await authQrCode) {
-    res.statusCode = 200;
-    res.end(JSON.stringify(true));
-    setFileData(require.main.path + '/db/config.json', {'auth': true});
-  } else {
-    res.statusCode = 500;
-    res.end(JSON.stringify(false));
-    setFileData(require.main.path + '/db/config.json', {'auth': false});
-  }
-}
-
 async function authQrImage(req, res, next) {
   res.sendFile(require.main.path + '/db/qr.png');
 }
@@ -57,8 +41,6 @@ async function logout(req, res) {
 
 module.exports = {
   index,
-  get,
-  authQr,
   authQrImage,
   message,
   logout,

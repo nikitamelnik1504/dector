@@ -4,8 +4,6 @@ const configController = require('../controllers/config.controller');
 
 router.get('/', configController.index);
 
-router.get('/auth/qr', configController.authQr);
-
 router.get('/auth/qr/image', configController.authQrImage);
 
 router.post('/message', configController.message);
