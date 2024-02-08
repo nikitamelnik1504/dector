@@ -39,11 +39,17 @@ async function setWhatsappChatMessage(req, res, next) {
   })
 }
 
+async function logoutFromWhatsapp(req, res, next) {
+  await coreService.logoutFromWhatsapp();
+  res.end();
+}
+
 module.exports = {
   getWhatsappAuthStatus,
   loadInterestedStatusOfParsedClientsFromAutoria,
   loadConfig,
   runWhatsappAuthByQr,
   getWhatsappAuthQrImage,
-  setWhatsappChatMessage
+  setWhatsappChatMessage,
+  logoutFromWhatsapp
 }

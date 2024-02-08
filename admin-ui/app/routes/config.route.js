@@ -4,6 +4,4 @@ const configController = require('../controllers/config.controller');
 
 router.get('/', configController.index);
 
-router.get('/logout', configController.logout);
-
 module.exports = router

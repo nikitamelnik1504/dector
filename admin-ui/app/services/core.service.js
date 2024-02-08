@@ -1,6 +1,7 @@
 const {getFileData, setFileData} = require("../utils/file.util");
 
 const SPAMMER_HOST = 'http://spammer:3000';
+const ANDROID_SERVER_HOST = 'http://android-server:3000';
 const CLIENTS_FILE = require.main.path + '/db/clients.json';
 const CONFIG_FILE = require.main.path + '/db/config.json';
 const WHATSAPP_MESSAGE_FILE = require.main.path + '/db/message.json';
@@ -86,6 +87,18 @@ class CoreService {
 
   setWhatsappChatMessage(message) {
     setFileData(WHATSAPP_MESSAGE_FILE, message);
+  }
+
+  async logoutFromWhatsapp() {
+    await fetch(ANDROID_SERVER_HOST + '/whatsapp/resetData')
+      .then(result => result.json())
+      .then(data => console.log(data));
+
+    const data = {
+      'auth': false
+    }
+
+    setFileData(CONFIG_FILE, data);
   }
 }
 
