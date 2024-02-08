@@ -125,7 +125,7 @@
       })
 
 
-      fetch('/config/get')
+      fetch('/api/config/get')
         .then(response => response.json())
         .then(data => {
           if (data.auth) {

@@ -8,12 +8,6 @@ async function index(req, res, next) {
   // @todo Insert /api/getWhatsappAuthStatus call to template.
 }
 
-async function get(req, res, next) {
-  getFileData(require.main.path + '/db/config.json', (json) => {
-    res.end(json)
-  });
-}
-
 async function authQr(req, res, next) {
   const authQrCode = await fetch(SPAMMER_HOST + '/whatsapp/auth', {
     method: 'POST',

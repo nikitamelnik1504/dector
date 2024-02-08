@@ -7,6 +7,16 @@ async function getWhatsappAuthStatus(req, res, next) {
   res.end(status);
 }
 
+async function loadInterestedStatusOfParsedClientsFromAutoria(req, res, next) {
+  res.end(await coreService.loadInterestedStatusOfParsedClientsFromAutoria());
+}
+
+async function loadConfig(req, res, next){
+  res.end(coreService.loadConfig())
+}
+
 module.exports = {
-  getWhatsappAuthStatus
+  getWhatsappAuthStatus,
+  loadInterestedStatusOfParsedClientsFromAutoria,
+  loadConfig
 }

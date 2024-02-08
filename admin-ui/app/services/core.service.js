@@ -27,6 +27,16 @@ class CoreService {
     return status;
   }
 
+  async loadConfig() {
+    let config;
+
+    getFileData(CONFIG_FILE, (json) => {
+      config = json;
+    });
+
+    return config;
+  }
+
   async loadInterestedStatusOfParsedClientsFromAutoria() {
     let interested_clients;
 
