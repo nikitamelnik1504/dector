@@ -1,32 +1,15 @@
 const {setFileData, getFileData} = require("../utils/file.util");
-const {spawn} = require("child_process");
 
 const SPAMMER_HOST = 'http://spammer:3000';
 const ANDROID_SERVER_HOST = 'http://android-server:3000';
 
-let configMessage;
-let isProcessing = false;
-
 async function index(req, res, next) {
   res.render('config');
-
-  if (!isProcessing) {
-      isProcessing = true;
-      const check = await fetch(SPAMMER_HOST + '/whatsapp/checkAuth').then(
-        result => result.json()
-      );
-      isProcessing = false;
-
-      const data = {
-          'auth': check
-      }
-
-      setFileData(require.main.path + '/db/config.json', data);
-  }
+  // @todo Insert /api/getWhatsappAuthStatus call to template.
 }
 
 async function get(req, res, next) {
-  getFileData(require.main.path + '/db/config.json',  (json) => {
+  getFileData(require.main.path + '/db/config.json', (json) => {
     res.end(json)
   });
 }

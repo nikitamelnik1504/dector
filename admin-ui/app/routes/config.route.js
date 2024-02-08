@@ -1,7 +1,5 @@
 const express = require('express');
 const router = express.Router();
-const {setFileData} = require('../utils/file.util');
-const {spawn} = require("child_process");
 const configController = require('../controllers/config.controller');
 
 router.get('/', configController.index);
