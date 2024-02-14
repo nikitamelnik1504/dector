@@ -41,14 +41,8 @@ class CoreService {
     return status;
   }
 
-  loadConfig() {
-    let config;
-
-    getFileData(CONFIG_FILE, (json) => {
-      config = json;
-    });
-
-    return config;
+  async loadConfig() {
+    return fs.readFile(CONFIG_FILE, {encoding: 'utf8'});
   }
 
   async loadInterestedStatusOfParsedClientsFromAutoria() {

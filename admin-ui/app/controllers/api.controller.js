@@ -12,7 +12,7 @@ async function loadInterestedStatusOfParsedClientsFromAutoria(req, res, next) {
 }
 
 async function loadConfig(req, res, next) {
-  res.end(coreService.loadConfig())
+  res.end(await coreService.loadConfig())
 }
 
 async function runWhatsappAuthByQr(req, res, next) {
