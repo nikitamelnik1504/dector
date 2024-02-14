@@ -126,7 +126,7 @@ document.querySelector('.button.small').addEventListener('click', (btn_evt) => {
     });
     const json = JSON.stringify(data);
 
-    fetch('/processing/add', {
+    fetch('/api/processing/add', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
