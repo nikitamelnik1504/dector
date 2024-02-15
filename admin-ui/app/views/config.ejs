@@ -124,7 +124,6 @@
         })
       })
 
-
       fetch('/api/config/get')
         .then(response => response.json())
         .then(data => {
@@ -188,53 +187,7 @@
               }
             });
         }
-
-
-        //   if (step === 1) {
-        //     index1.classList.add('d-none');
-        //     index2.classList.remove('d-none');
-        //     document.querySelector('#btn').setAttribute('disabled', 'disabled');
-        //     document.querySelector('#code').addEventListener('input', () => {
-        //       document.querySelector('#btn').removeAttribute('disabled');
-        //     });
-        //   }
-
-        //   if (step === 2) {
-        //     index2.classList.add('d-none');
-        //     index3.classList.remove('d-none');
-        //   }
-
-        //   if (step === 3) {
-        //     index2.classList.add('d-none');
-        //     index0.classList.remove('d-none');
-        //     index3.classList.add('d-none');
-        //     document.querySelector('#btn').innerText = 'Logout';
-        //   }
-
-        //   const botName = document.querySelector('#bot_name').value;
-        //   const number = document.querySelector('#number').value;
-        //   const code = document.querySelector('#code').value;
-        //   const message = document.querySelector('#message').value;
-
-        //   const data = {
-        //     'bot_name': botName !== '' ? botName : null,
-        //     'number': number !== '' ? number : null,
-        //     'code': code !== '' ? code : null,
-        //     'message': message !== '' ? message : null
-        //   }
-
-        //   fetch('/api/config/auth', {
-        //     method: 'POST',
-        //     headers: {
-        //       'Content-Type': 'application/json'
-        //     },
-        //     body: JSON.stringify(data)
-        //   }).then(response => response.json())
-        //     .then(responseData => {
-        //       console.log(responseData);
-        //     })
       });
-
     </script>
   </body>
 </html>
