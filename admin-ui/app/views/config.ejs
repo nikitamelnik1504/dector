@@ -1,193 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <%- include('partials/head', {title: 'Black Dashboard by Creative Tim'}); %>
-  </head>
+</head>
 
-  <body class=" ">
-    <div class="wrapper ">
-      <%- include('partials/sidebar', {current_page: 'config'}); %>
+<body class=" ">
+<div class="wrapper ">
+    <%- include('partials/sidebar', {current_page: 'config'}); %>
 
-      <div class="main-panel">
+    <div class="main-panel">
         <%- include('partials/navbar', {title: 'User Profile'}); %>
         <div class="content">
-          <div class="row">
-            <div class="col-md-10">
-              <div class="card p-4">
-                <div class="card-header">
-                  <h5 class="title">Auth whatsapp <a id="edit_message" style="margin-left: 10px;" href="#">Edit
-                      message</a></h5>
+            <div class="row">
+                <div class="col-md-10">
+                    <div class="card p-4">
+                        <div class="card-header p-0">
+                            <h4 class="title">Settings</h4>
+                        </div>
+                        <div class="card-body">
+                            <form>
+                                <div class="row">
+                                    <div class="col-md px-md-1">
+                                        <div class="form-group">
+                                            <h4 style="font-size: 14px;">WhatsApp Spam Service</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" id="index1">
+                                    <div class="col-md-6 px-md-1">
+                                        <div class="form-group d-flex">
+                                            <div><label>Auth status</label>
+                                                <input type="button" class="form-control m-0"
+                                                       placeholder="Whatsapp Auth Status" value="Authenticated" style="color: rgba(255, 255, 255, 0.6);"></div>
+                                            <div class="ml-3 d-flex align-items-end">
+                                                <input id="number" name="number" type="button" class="form-control"
+                                                       placeholder="Whatsapp Auth Action" value="Deauthenticate"
+                                                       style="background: #ac6c3a;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" id="index3">
+                                    <div class="col-md-6 px-md-1">
+                                        <div class="form-group d-flex">
+                                            <div><label>Spam message</label>
+                                                <textarea id="message" rows="4" cols="80" class="form-control"
+                                                          placeholder="Message"
+                                                          value=""></textarea>
+                                            </div>
+                                            <div class="ml-3 d-flex align-items-end">
+                                                <button id="message_btn" type="button" class="btn btn-fill btn-primary form-control">
+                                                    Save
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row d-none" id="qr_preview">
+                                    <div class="col-md px-md-1">
+                                        <div class="form-group">
+                                            <h2>Moment please...</h2>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card-footer">
+                        </div>
+                    </div>
                 </div>
-                <div class="card-body">
-                  <form>
-                    <div class="row d-none" id="index0">
-                      <div class="col-md px-md-1">
-                        <div class="form-group">
-                          <h3>You are already logged in</h3>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="row d-none" id="index1">
-                      <div class="col-md px-md-1">
-                        <div class="form-group">
-                          <label>Bot name</label>
-                          <input id="bot_name" name="bot_name" type="text" class="form-control" placeholder="Client name"
-                            value="">
-                        </div>
-                      </div>
-
-                      <div class="col-md px-md-1">
-                        <div class="form-group">
-                          <label>Bot phone number</label>
-                          <input id="number" name="number" type="text" class="form-control" placeholder="Phone number"
-                            value="+380">
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="row d-none" id="index2">
-                      <div class="col-md px-md-1">
-                        <div class="form-group">
-                          <label>Code</label>
-                          <input id="code" name="code" type="text" class="form-control" placeholder="Code" value="">
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="row d-none" id="index3">
-                      <div class="col-md px-md-1">
-                        <div class="form-group">
-                          <label>Message</label>
-                          <textarea id="message" rows="4" cols="80" class="form-control" placeholder="Message"
-                            value=""></textarea>
-                          <button id="message_btn" type="button" class="btn btn-fill btn-primary">Save</button>
-                        </div>
-                      </div>
-                    </div>
-
-
-                    <div class="row d-none" id="qr_preview">
-                      <div class="col-md px-md-1">
-                        <div class="form-group">
-                          <h2>Moment please...</h2>
-
-                        </div>
-                      </div>
-                    </div>
-
-
-
-                  </form>
-                </div>
-                <div class="card-footer">
-                  <button id="btn" type="button" class="btn btn-fill btn-primary">Next</button>
-                </div>
-              </div>
             </div>
-          </div>
         </div>
-      </div>
     </div>
+</div>
 
-    <%- include('partials/scripts'); %>
-    <script>
-      let step = 0;
+<%- include('partials/scripts'); %>
+<script>
+  let step = 0;
 
-      const btn = document.querySelector('#btn');
-      const index0 = document.querySelector('#index0');
-      const index1 = document.querySelector('#index1');
-      const index2 = document.querySelector('#index2');
-      const index3 = document.querySelector('#index3');
-      const qr_preview = document.querySelector('#qr_preview');
-      const edit_message = document.querySelector('#edit_message');
-      const message_field = document.querySelector('#message');
+  const btn = document.querySelector('#btn');
+  const index0 = document.querySelector('#index0');
+  const index1 = document.querySelector('#index1');
+  const index2 = document.querySelector('#index2');
+  const index3 = document.querySelector('#index3');
+  const qr_preview = document.querySelector('#qr_preview');
+  const edit_message = document.querySelector('#edit_message');
+  const message_field = document.querySelector('#message');
 
-      edit_message.addEventListener('click', () => {
+  edit_message.addEventListener('click', () => {
+    index0.classList.add('d-none');
+    index3.classList.remove('d-none');
+    btn.classList.add('d-none');
+
+    document.querySelector('#message_btn').addEventListener('click', () => {
+      const message = {
+        'message': message_field.value
+      };
+
+      fetch('/api/config/message', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(message)
+      }).then(response => response.json())
+      window.location.href = '/';
+    })
+  })
+
+  fetch('/api/config/get')
+    .then(response => response.json())
+    .then(data => {
+      if (data.auth) {
+        index0.classList.remove('d-none');
+        document.querySelector('#btn').innerText = 'Logout';
+        step = -1;
+      } else {
         index0.classList.add('d-none');
-        index3.classList.remove('d-none');
-        btn.classList.add('d-none');
+        qr_preview.classList.remove('d-none');
+        document.querySelector('#btn').classList.add('d-none');
+        message_field.classList.add('d-none');
 
-        document.querySelector('#message_btn').addEventListener('click', () => {
-          const message = {
-            'message': message_field.value
-          };
+        fetch('/api/config/auth/qr')
+          .then(response => response.json())
+          .then(auth => {
 
-          fetch('/api/config/message', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(message)
-          }).then(response => response.json())
-          window.location.href = '/';
-        })
-      })
-
-      fetch('/api/config/get')
-        .then(response => response.json())
-        .then(data => {
-          if (data.auth) {
-            index0.classList.remove('d-none');
-            document.querySelector('#btn').innerText = 'Logout';
-            step = -1;
-          } else {
-            index0.classList.add('d-none');
-            qr_preview.classList.remove('d-none');
-            document.querySelector('#btn').classList.add('d-none');
-            message_field.classList.add('d-none');
-
-            fetch('/api/config/auth/qr')
-              .then(response => response.json())
-              .then(auth => {
-
-                if (auth === true) {
-                  qr_preview.innerHTML = `
+            if (auth === true) {
+              qr_preview.innerHTML = `
                   <img src="/api/config/auth/qr/image">
                 `
-                } else {
-                  qr_preview.innerText = 'Error auth'
-                }
-              });
-          }
-        });
-
-      document.querySelector('#btn').addEventListener('click', () => {
-        step++;
-
-        if (step === -1) {
-          document.querySelector('#btn').classList.remove('d-none');
-          index0.classList.remove('d-none');
-          qr_preview.classList.add('d-none');
-        }
-
-
-        if (step === 0) {
-          fetch('/api/config/logout', {
-            method: 'GET'
+            } else {
+              qr_preview.innerText = 'Error auth'
+            }
           });
-          document.querySelector('#btn').classList.add('d-none');
-          index0.classList.add('d-none');
-          index2.classList.add('d-none');
+      }
+    });
 
-          qr_preview.classList.remove('d-none');
+  document.querySelector('#btn').addEventListener('click', () => {
+    step++;
+
+    if (step === -1) {
+      document.querySelector('#btn').classList.remove('d-none');
+      index0.classList.remove('d-none');
+      qr_preview.classList.add('d-none');
+    }
 
 
-          fetch('/api/config/auth/qr')
-            .then(response => response.json())
-            .then(data => {
-              console.log(data);
+    if (step === 0) {
+      fetch('/api/config/logout', {
+        method: 'GET'
+      });
+      document.querySelector('#btn').classList.add('d-none');
+      index0.classList.add('d-none');
+      index2.classList.add('d-none');
 
-              if (data === true) {
-                qr_preview.innerHTML = `
+      qr_preview.classList.remove('d-none');
+
+
+      fetch('/api/config/auth/qr')
+        .then(response => response.json())
+        .then(data => {
+          console.log(data);
+
+          if (data === true) {
+            qr_preview.innerHTML = `
                     <img src="/api/config/auth/qr/image">
                 `
-              } else {
-                qr_preview.innerText = 'Error auth'
-              }
-            });
-        }
-      });
-    </script>
-  </body>
+          } else {
+            qr_preview.innerText = 'Error auth'
+          }
+        });
+    }
+  });
+</script>
+</body>
 </html>
