@@ -18,55 +18,48 @@
                             <h4 class="title">Settings</h4>
                         </div>
                         <div class="card-body">
-                            <form>
-                                <div class="row">
-                                    <div class="col-md px-md-1">
-                                        <div class="form-group">
-                                            <h4 style="font-size: 14px;">WhatsApp Spam Service</h4>
-                                        </div>
+                          <div class="row">
+                              <div class="col-md px-md-1">
+                                  <div class="form-group">
+                                      <h4 style="font-size: 14px;">WhatsApp Spam Service</h4>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="row" id="index1">
+                              <div class="col-md-6 px-md-1">
+                                  <div class="form-group d-flex">
+                                      <div><label>Auth status</label>
+                                          <input type="button" class="form-control m-0"
+                                                  placeholder="Whatsapp Auth Status" value="Authenticated" style="color: rgba(255, 255, 255, 0.6);"></div>
+                                      <div class="ml-3 d-flex align-items-end">
+                                          <input id="" name="" type="button" class="form-control"
+                                                  placeholder="Whatsapp Auth Action" value="Deauthenticate"
+                                                  style="background: #ac6c3a;">
+                                          <input id="" name="" type="button" class="form-control"
+                                                  placeholder="Whatsapp Auth Action" value="Authenticate"
+                                                  style="background: #9e9ef0;">
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                          <form class="row" id="updateSpamMessageForm">
+                            <div class="col-md-6 px-md-1 d-flex">
+                              <div class="form-group">
+                                <label for="message">Spam message</label>
+                                <textarea class="form-control" id="message" cols="80" rows="4" placeholder="Message" required></textarea>
+                              </div>
+                              <div class="form-group ml-2 d-flex align-items-end">
+                                <input class="btn btn-fill btn-primary form-control" type="submit" value="Save" />
+                              </div>
+                            </div>
+                          </form>
+                          <div class="row d-none" id="qr_preview">
+                                <div class="col-md px-md-1">
+                                    <div class="form-group">
+                                        <h2>Moment please...</h2>
                                     </div>
                                 </div>
-                                <div class="row" id="index1">
-                                    <div class="col-md-6 px-md-1">
-                                        <div class="form-group d-flex">
-                                            <div><label>Auth status</label>
-                                                <input type="button" class="form-control m-0"
-                                                       placeholder="Whatsapp Auth Status" value="Authenticated" style="color: rgba(255, 255, 255, 0.6);"></div>
-                                            <div class="ml-3 d-flex align-items-end">
-                                                <input id="" name="" type="button" class="form-control"
-                                                       placeholder="Whatsapp Auth Action" value="Deauthenticate"
-                                                       style="background: #ac6c3a;">
-                                                <input id="" name="" type="button" class="form-control"
-                                                       placeholder="Whatsapp Auth Action" value="Authenticate"
-                                                       style="background: #9e9ef0;">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row" id="index3">
-                                    <div class="col-md-6 px-md-1">
-                                        <div class="form-group d-flex">
-                                            <div><label>Spam message</label>
-                                                <textarea id="message" rows="4" cols="80" class="form-control"
-                                                          placeholder="Message"
-                                                          value=""></textarea>
-                                            </div>
-                                            <div class="ml-3 d-flex align-items-end">
-                                                <button id="message_btn" type="button" class="btn btn-fill btn-primary form-control">
-                                                    Save
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row d-none" id="qr_preview">
-                                    <div class="col-md px-md-1">
-                                        <div class="form-group">
-                                            <h2>Moment please...</h2>
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
+                          </div>
                         </div>
                         <div class="card-footer">
                         </div>
@@ -85,31 +78,27 @@
   const index0 = document.querySelector('#index0');
   const index1 = document.querySelector('#index1');
   const index2 = document.querySelector('#index2');
-  const index3 = document.querySelector('#index3');
   const qr_preview = document.querySelector('#qr_preview');
-  const edit_message = document.querySelector('#edit_message');
-  const message_field = document.querySelector('#message');
+  const updateSpamMessageForm = document.querySelector('#updateSpamMessageForm');
+  const messageField = document.querySelector('#message');
 
-  edit_message.addEventListener('click', () => {
-    index0.classList.add('d-none');
-    index3.classList.remove('d-none');
-    btn.classList.add('d-none');
+  updateSpamMessageForm.addEventListener('submit', (event) => {
+    event.preventDefault();
 
-    document.querySelector('#message_btn').addEventListener('click', () => {
-      const message = {
-        'message': message_field.value
-      };
+    const newMessage = {
+      'message': messageField.value,
+    };
 
-      fetch('/api/config/message', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(message)
-      }).then(response => response.json())
-      window.location.href = '/';
+    fetch('/api/config/message', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(newMessage)
     })
-  })
+    .then(response => response.json())
+    .then(() => messageField.value = '');
+  });
 
   fetch('/api/config/get')
     .then(response => response.json())
@@ -122,7 +111,7 @@
         index0.classList.add('d-none');
         qr_preview.classList.remove('d-none');
         document.querySelector('#btn').classList.add('d-none');
-        message_field.classList.add('d-none');
+        messageField.classList.add('d-none');
 
         fetch('/api/config/auth/qr')
           .then(response => response.json())
