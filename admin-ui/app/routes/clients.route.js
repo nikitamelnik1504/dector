@@ -1,9 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const { getFileData, setFileData } = require('../utils/file.util');
-const clientsController = require('../controllers/clients.controller');
+const coreController = require('../controllers/core.controller');
 
-router.get('/', clientsController.index);
+router.get('/', coreController.clientsController);
 
 router.get('/delete', async (req, res) => {
   getFileData(require.main.path + '/db/clients.json', async (json) => {

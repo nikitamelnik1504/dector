@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const createJobController = require('../controllers/create-job.controller');
+const coreController = require('../controllers/core.controller');
 
-router.get('/', createJobController.index);
+router.get('/', coreController.createJobController);
 
 module.exports = router
