@@ -17,7 +17,7 @@ async function loadConfig(req, res, next) {
 
 async function runWhatsappAuthByQr(req, res, next) {
   const result = await coreService.runWhatsappAuthByQr();
-  res.statusCode(result ? 200 : 500);
+  res.statusCode = result ? 200 : 500;
   res.end(JSON.stringify(result));
 }
 
