@@ -6,13 +6,7 @@ services:
       - 3003:3000
     container_name: android-server
     privileged: true
-    command:
-      - bash
-      - -c
-      - |
-        ./start.sh
     tty: true
-    stdin_open: true
   spammer:
     depends_on:
       - android-server
