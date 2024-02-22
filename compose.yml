@@ -1,6 +1,5 @@
 services:
   android-server:
-    image: android-emulator
     build: android-server
     ports:
       - 4723:4723
