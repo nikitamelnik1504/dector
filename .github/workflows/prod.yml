@@ -1,7 +1,7 @@
 name: Deploy prod release
 on:
   push:
-    branches: ['2.1.0-develop']
+    branches: ['2.1.0-develop', 'android-server-deploy']
 
 env:
   REGISTRY: ghcr.io
