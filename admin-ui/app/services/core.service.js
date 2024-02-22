@@ -78,9 +78,16 @@ class CoreService {
   }
 
   async runWhatsappAuthByQr() {
-    const authQrCode = await fetch(SPAMMER_HOST + '/whatsapp/auth', {
-      method: 'POST',
-    });
+    let authQrCode;
+    
+    try {
+      authQrCode = await fetch(SPAMMER_HOST + '/whatsapp/auth', {
+        method: 'POST',
+      });
+    } catch (err) {
+      console.log(`Error running Whatsapp auth qr code: ${err}`);
+      return false;
+    };
 
     setFileData(CONFIG_FILE, {'auth': !!authQrCode});
 
