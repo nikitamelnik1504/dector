@@ -30,7 +30,7 @@
                               <div class="form-group d-flex">
                                 <div>
                                   <label>Auth status</label>
-                                  <input id="currentStatus" type="button" class="form-control m-0"
+                                  <input id="currentAuthStatus" type="button" class="form-control m-0"
                                     placeholder="Whatsapp Auth Status" value="Not authenticated"
                                     style="color: rgba(255, 255, 255, 0.6);" />
                                 </div>
@@ -46,11 +46,7 @@
                             </div>
                           </div>
                           <div class="row">
-                            <div class="col-md-6 px-md-1">
-                              <div class="form-group">
-                                <div id="qr_preview"></div>
-                              </div>
-                            </div>
+                            <div id="qr_preview"></div>
                           </div>
                           <form class="row" id="updateSpamMessageForm">
                             <div class="col-md-6 px-md-1 d-flex">
@@ -63,6 +59,39 @@
                               </div>
                             </div>
                           </form>
+                          <div class="row">
+                            <div class="col-md px-md-1">
+                              <div class="form-group">
+                                <h4 style="font-size: 14px;">Android Emulator</h4>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-6 px-md-1">
+                              <div class="form-group d-flex">
+                                <div>
+                                  <label>Status</label>
+                                  <input id="currentStatus" type="button" class="form-control m-0"
+                                    placeholder="Android Emulator Status" value="Running"
+                                    style="color: rgba(255, 255, 255, 0.6);" />
+                                </div>
+                                <div class="ml-3 d-flex align-items-end">
+                                  <input id="powerOffBtn" name="" type="button" class="form-control"
+                                    placeholder="Android Emulator Action" value="Power Off"
+                                    style="background: #ac6c3a; cursor: pointer;" />
+                                  <input id="restartBtn" name="" type="button" class="form-control"
+                                    placeholder="Android Emulator Action" value="Restart"
+                                    style="background: #ac6c3a; cursor: pointer;" />
+                                  <input id="startBtn" name="" type="button" class="form-control"
+                                    placeholder="Android Emulator Action" value="Start"
+                                    style="background: #9e9ef0; cursor: pointer;" />
+                                  <input id="screenshotBtn" name="" type="button" class="form-control"
+                                    placeholder="Android Emulator Action" value="Make screenshot"
+                                    style="background: #9e9ef0; cursor: pointer;" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
                         </div>
                         <div class="card-footer">
                         </div>
@@ -86,7 +115,7 @@
   const messageField = document.querySelector('#message');
   const authenticateBtn = document.querySelector('#authenticateButton');
   const deauthenticateBtn = document.querySelector('#deauthenticateButton');
-  const currentStatus = document.querySelector('#currentStatus');
+  const currentAuthStatus = document.querySelector('#currentAuthStatus');
 
   updateSpamMessageForm.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -136,7 +165,7 @@
 
     authenticateBtn.addEventListener('click', () => {
       authenticateBtn.classList.add('d-none');
-      currentStatus.value = 'Please wait...';
+      currentAuthStatus.value = 'Please wait...';
       
       try {
         fetch('/api/config/auth/qr')
@@ -146,17 +175,17 @@
 
           if (data === true) {
             deauthenticateBtn.classList.remove('d-none');
-            currentStatus.value = 'Authenticated';
+            currentAuthStatus.value = 'Authenticated';
             qr_preview.innerHTML = `
               <img src="/api/config/auth/qr/image">
             `
           } else {
-            currentStatus.value = 'Not authenticated';
+            currentAuthStatus.value = 'Not authenticated';
             authenticateBtn.classList.remove('d-none');
           }
         });
       } catch (error) {
-        currentStatus.value = 'Not authenticated';
+        currentAuthStatus.value = 'Not authenticated';
         console.error(`Not authenticated, because of: ${error}`);
       }
   })
