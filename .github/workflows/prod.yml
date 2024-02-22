@@ -48,8 +48,10 @@ jobs:
           tags: ${{ env.REGISTRY }}/${{ github.repository }}:${{ env.ANDROID_SERVER_IMAGE_NAME }}
   run-compose-remote-host:
     name: 'Docker Compose command run on the remote host'
+    if: ${{ always() }}
     needs:
       - admin-ui-docker-image
+      - android-server-docker-image
     runs-on: ubuntu-latest
     permissions:
       contents: read
