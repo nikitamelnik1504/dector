@@ -1,0 +1,49 @@
+name: Deploy prod release
+on:
+  push:
+    branches: ['2.1.0-develop']
+
+env:
+  REGISTRY: ghcr.io
+  ADMIN_UI_IMAGE_NAME: admin-ui-latest
+
+jobs:
+  admin-ui-docker-image:
+    name: Admin UI | Docker image build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v3
+      - uses: docker/login-action@v2
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v3
+        with:
+          context: ./admin-ui
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ github.repository }}:${{ env.ADMIN_UI_IMAGE_NAME }}
+#  run-compose:
+#    name: 'Docker Compose build command run'
+#    needs: build-and-push-image
+#    runs-on: ubuntu-latest
+#    permissions:
+#      contents: read
+#      packages: read
+#    steps:
+#      - name: 'Deploy changes to remote'
+#        uses: appleboy/ssh-action@v1.0.0
+#        with:
+#          host: ${{ secrets.REMOTE_HOST }}
+#          username: ${{ secrets.REMOTE_USERNAME }}
+#          key: ${{ secrets.REMOTE_KEY }}
+#          port: ${{ secrets.REMOTE_PORT }}
+#          script: |
+#            cd ${{ secrets.REMOTE_ROOT }}
+#            docker login ghcr.io -u ${{ github.actor }} -p ${{ secrets.GITHUB_TOKEN }}
+#            docker compose up --build -d scfw-site-server scfw-site-static
+#            docker compose restart nginx
+#            docker logout
