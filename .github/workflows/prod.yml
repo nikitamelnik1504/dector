@@ -65,6 +65,7 @@ jobs:
           script: |
             cd ${{ secrets.REMOTE_ROOT }}
             docker login ghcr.io -u ${{ github.actor }} -p ${{ secrets.GITHUB_TOKEN }}
+            docker system prune -f
             docker compose up --build -d dector-admin-ui dector-android-server
             docker compose restart nginx
             docker logout
