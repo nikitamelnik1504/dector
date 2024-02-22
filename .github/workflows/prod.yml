@@ -6,6 +6,7 @@ on:
 env:
   REGISTRY: ghcr.io
   ADMIN_UI_IMAGE_NAME: admin-ui-latest
+  ANDROID_SERVER_IMAGE_NAME: android-server-latest
 
 jobs:
   admin-ui-docker-image:
@@ -26,6 +27,24 @@ jobs:
           context: ./admin-ui
           push: true
           tags: ${{ env.REGISTRY }}/${{ github.repository }}:${{ env.ADMIN_UI_IMAGE_NAME }}
+  android-server-docker-image:
+    name: Android Server | Docker image build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v3
+      - uses: docker/login-action@v2
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v3
+        with:
+          context: ./android-server
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ github.repository }}:${{ env.ANDROID_SERVER_IMAGE_NAME }}
 #  run-compose:
 #    name: 'Docker Compose build command run'
 #    needs: build-and-push-image
