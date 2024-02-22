@@ -27,7 +27,7 @@ hw_accel_flag=$(check_hardware_acceleration)
 
 function emulator_launch() {
   adb devices | grep emulator | cut -f1 | xargs -I {} adb -s "{}" emu kill
-  options="@${emulator_name} -no-window -no-snapshot -noaudio -no-boot-anim -memory 648 ${hw_accel_flag} -gpu swiftshader_indirect -camera-back none -cores 4"
+  options="@${emulator_name} -no-window -no-snapshot -noaudio -no-boot-anim -memory 2048 ${hw_accel_flag} -gpu swiftshader_indirect -camera-back none -cores 4"
   echo "${OSTYPE}: emulator ${options}"
   nohup emulator $options &
 }
