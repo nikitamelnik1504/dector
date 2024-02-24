@@ -10,6 +10,7 @@ env:
 
 jobs:
   admin-ui-docker-image:
+    if: ${{ github.ref_name == 'deploy-admin-ui' }}
     name: Admin UI | Docker image build
     runs-on: ubuntu-latest
     permissions:
@@ -28,7 +29,7 @@ jobs:
           push: true
           tags: ${{ env.REGISTRY }}/${{ github.repository }}:${{ env.ADMIN_UI_IMAGE_NAME }}
   android-server-docker-image:
-    if: ${{ github.ref_name == 'android-server-deploy' }}
+    if: ${{ github.ref_name == 'deploy-android-server' }}
     name: Android Server | Docker image build
     runs-on: ubuntu-latest
     permissions:
