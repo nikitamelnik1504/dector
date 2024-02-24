@@ -1,11 +1,14 @@
 services:
   android-server:
     build: android-server
+    container_name: android-server
+    env_file:
+      - path: android-server/.env
+        required: true
     ports:
       - 4723:4723
       - 3003:3000
-    container_name: android-server
-    privileged: true
+    privileged: true # @todo Pass only required devices to run emulator.
     tty: true
   spammer:
     depends_on:
