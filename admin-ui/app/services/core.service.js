@@ -1,9 +1,9 @@
 const {getFileData, setFileData} = require("../utils/file.util");
 const fs = require("fs").promises;
 
-const SPAMMER_HOST = 'http://spammer:3000';
-const PARSER_HOST = 'http://parser:3000';
-const ANDROID_SERVER_HOST = 'http://android-server:3000';
+const SPAMMER_HOST = process.env.SPAMMER_HOST;
+const PARSER_HOST = process.env.PARSER_HOST;
+const ANDROID_SERVER_HOST = process.env.ANDROID_SERVER_HOST;
 
 const CLIENTS_FILE = require.main.path + '/db/clients.json';
 const CONFIG_FILE = require.main.path + '/db/config.json';

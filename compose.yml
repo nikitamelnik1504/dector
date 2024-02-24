@@ -11,25 +11,28 @@ services:
     privileged: true # @todo Pass only required devices to run emulator.
     tty: true
   spammer:
-    depends_on:
-      - android-server
-    build: ./spammer
+    build: spammer
+    container_name: spammer
     ports:
       - 3001:3000
-    container_name: spammer
     volumes:
       - ./db:/app/db
+    depends_on:
+      - android-server
   parser:
-    build: ./parser
+    build: parser
+    container_name: parser
     ports:
       - 3000:3000
-    container_name: parser
     volumes:
       - ./db:/app/db
   admin-ui:
-    build: ./admin-ui
+    build: admin-ui
+    container_name: admin-ui
+    env_file:
+      - path: admin-ui/.env
+        required: true
     ports:
       - 3002:3000
-    container_name: admin-ui
     volumes:
       - ./db:/app/db
