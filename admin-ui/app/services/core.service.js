@@ -1,9 +1,9 @@
 const {getFileData, setFileData} = require("../utils/file.util");
 const fs = require("fs").promises;
 
-const SPAMMER_HOST = process.env.SPAMMER_HOST;
-const PARSER_HOST = process.env.PARSER_HOST;
-const ANDROID_SERVER_HOST = process.env.ANDROID_SERVER_HOST;
+const SPAMMER_ADDRESS = process.env.SPAMMER_ADDRESS;
+const PARSER_ADDRESS = process.env.PARSER_ADDRESS;
+const ANDROID_SERVER_ADDRESS = process.env.ANDROID_SERVER_ADDRESS;
 
 const CLIENTS_FILE = require.main.path + '/db/clients.json';
 const CONFIG_FILE = require.main.path + '/db/config.json';
@@ -24,7 +24,7 @@ class CoreService {
     let status = false;
 
     try {
-      status = await fetch(SPAMMER_HOST + '/whatsapp/checkAuth').then(
+      status = await fetch(SPAMMER_ADDRESS + '/whatsapp/checkAuth').then(
         result => result.json()
       );
     } catch (err) {
@@ -49,7 +49,7 @@ class CoreService {
     let interested_clients;
 
     try {
-      interested_clients = await fetch(SPAMMER_HOST + '/whatsapp/checkInterestedStatus').then(
+      interested_clients = await fetch(SPAMMER_ADDRESS + '/whatsapp/checkInterestedStatus').then(
         result => result.json()
       );
     } catch (err) {
@@ -81,7 +81,7 @@ class CoreService {
     let authQrCode;
     
     try {
-      authQrCode = await fetch(SPAMMER_HOST + '/whatsapp/auth', {
+      authQrCode = await fetch(SPAMMER_ADDRESS + '/whatsapp/auth', {
         method: 'POST',
       });
     } catch (err) {
@@ -103,7 +103,7 @@ class CoreService {
   }
 
   async logoutFromWhatsapp() {
-    await fetch(ANDROID_SERVER_HOST + '/whatsapp/resetData')
+    await fetch(ANDROID_SERVER_ADDRESS + '/whatsapp/resetData')
       .then(result => result.json())
       .then(data => console.log(data));
 
@@ -165,7 +165,7 @@ class CoreService {
         for (const element of data) {
           if (element.status === 'parsing') {
             try {
-              await fetch(PARSER_HOST + '/autoria/parseSearch', {
+              await fetch(PARSER_ADDRESS + '/autoria/parseSearch', {
                 method: 'POST',
                 headers: {
                   'Accept': 'application/json',
@@ -189,7 +189,7 @@ class CoreService {
             const data = JSON.parse(json);
             const filteredData = data.filter(process => process.status === 'sending');
             isAppiumStarted = true;
-            await fetch(SPAMMER_HOST + '/whatsapp/runWhatsappSpammer', {
+            await fetch(SPAMMER_ADDRESS + '/whatsapp/runWhatsappSpammer', {
               method: 'POST',
               headers: {
                 'Accept': 'application/json',
