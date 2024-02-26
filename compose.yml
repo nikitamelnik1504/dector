@@ -13,6 +13,9 @@ services:
   spammer:
     build: spammer
     container_name: spammer
+    env_file:
+      - path: spammer/.env
+        required: true
     ports:
       - 3001:3000
     volumes:
