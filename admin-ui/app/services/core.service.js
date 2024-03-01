@@ -213,6 +213,20 @@ class CoreService {
       }
     });
   }
+
+  async getEmulatorStatus() {
+    let status;
+
+    try {
+      const response = await fetch(ANDROID_SERVER_ADDRESS + '/status')
+        .then(result => result.json());
+      status = response.status;
+    } catch (error) {
+      status = 'not found';
+    }
+
+    return status;
+  }
 }
 
 module.exports = CoreService;

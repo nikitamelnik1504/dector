@@ -2,6 +2,11 @@ const CoreService = require("../services/core.service");
 
 const coreService = new CoreService();
 
+async function getEmulatorStatus(req, res, next) {
+  const status = await coreService.getEmulatorStatus();
+  res.end(JSON.stringify({status}))
+}
+
 async function getWhatsappAuthStatus(req, res, next) {
   const status = await coreService.getWhatsappAuthStatus();
   res.end(status);
@@ -63,6 +68,7 @@ async function addParseJobToProcessQueue(req, res, next) {
 }
 
 module.exports = {
+  getEmulatorStatus,
   getWhatsappAuthStatus,
   loadInterestedStatusOfParsedClientsFromAutoria,
   loadConfig,

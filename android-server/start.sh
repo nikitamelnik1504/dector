@@ -93,8 +93,6 @@ sleep 1
 emulator_install_whatsapp
 sleep 1
 
-printf "\e[K${G}==> \u2713 Emulator is working!${NC}\n"
-
 function api_start() {
   printf "${BL}==> Starting API...\n"
   source /root/.bashrc
