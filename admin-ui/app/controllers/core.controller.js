@@ -1,10 +1,13 @@
+const CoreService = require("../services/core.service");
+const coreService = new CoreService();
+
 async function clientsController(req, res, next) {
   res.render('clients');
   // @todo Insert /api/loadInterestedStatusOfParsedClientsFromAutoria call to template.
 }
 
 async function configController(req, res, next) {
-  res.render('config');
+  res.render('config', {'spam_message': await coreService.getWhatsappSpamMessage()});
   // @todo Insert /api/getWhatsappAuthStatus call to template.
 }
 

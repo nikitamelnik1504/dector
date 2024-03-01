@@ -8,7 +8,7 @@ router.get('/loadInterestedStatusOfParsedClientsFromAutoria', apiController.load
 router.get('/config/get', apiController.loadConfig);
 router.get('/config/auth/qr', apiController.runWhatsappAuthByQr);
 router.get('/config/auth/qr/image', apiController.getWhatsappAuthQrImage);
-router.post('/config/message', apiController.setWhatsappChatMessage);
+router.post('/config/message', apiController.setWhatsappSpamMessage);
 router.get('/config/logout', apiController.logoutFromWhatsapp);
 router.get('/processing/get', apiController.loadProcessQueueList);
 router.post('/processing/add', apiController.addParseJobToProcessQueue);

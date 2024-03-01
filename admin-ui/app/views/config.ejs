@@ -18,80 +18,83 @@
                             <h4 class="title">Settings</h4>
                         </div>
                         <div class="card-body">
-                          <div class="row">
-                              <div class="col-md px-md-1">
-                                  <div class="form-group">
-                                      <h4 style="font-size: 14px;">WhatsApp Spam Service</h4>
-                                  </div>
-                              </div>
-                          </div>
-                          <div class="row" id="index1">
-                            <div class="col-md-6 px-md-1">
-                              <div class="form-group d-flex">
-                                <div>
-                                  <label>Auth status</label>
-                                  <input id="currentAuthStatus" type="button" class="form-control m-0"
-                                    placeholder="Whatsapp Auth Status" value="Not authenticated"
-                                    style="color: rgba(255, 255, 255, 0.6);" />
+                            <div class="row">
+                                <div class="col-md px-md-1">
+                                    <div class="form-group">
+                                        <h4 style="font-size: 14px;">WhatsApp Spam Service</h4>
+                                    </div>
                                 </div>
-                                <div class="ml-3 d-flex align-items-end">
-                                  <input id="deauthenticateButton" name="" type="button" class="form-control d-none"
-                                    placeholder="Whatsapp Auth Action" value="Deauthenticate"
-                                    style="background: #ac6c3a; cursor: pointer;" />
-                                  <input id="authenticateButton" name="" type="button" class="form-control"
-                                    placeholder="Whatsapp Auth Action" value="Authenticate"
-                                    style="background: #9e9ef0; cursor: pointer;" />
+                            </div>
+                            <div class="row" id="index1">
+                                <div class="col-md-6 px-md-1">
+                                    <div class="form-group d-flex">
+                                        <div>
+                                            <label>Auth status</label>
+                                            <input id="currentAuthStatus" type="button" class="form-control m-0"
+                                                   placeholder="Whatsapp Auth Status" value="Not authenticated"
+                                                   style="color: rgba(255, 255, 255, 0.6);"/>
+                                        </div>
+                                        <div class="ml-3 d-flex align-items-end">
+                                            <input id="deauthenticateButton" name="" type="button"
+                                                   class="form-control d-none"
+                                                   placeholder="Whatsapp Auth Action" value="Deauthenticate"
+                                                   style="background: #ac6c3a; cursor: pointer;"/>
+                                            <input id="authenticateButton" name="" type="button" class="form-control"
+                                                   placeholder="Whatsapp Auth Action" value="Authenticate"
+                                                   style="background: #9e9ef0; cursor: pointer;"/>
+                                        </div>
+                                    </div>
                                 </div>
-                              </div>
                             </div>
-                          </div>
-                          <div class="row">
-                            <div id="qr_preview"></div>
-                          </div>
-                          <form class="row" id="updateSpamMessageForm">
-                            <div class="col-md-6 px-md-1 d-flex">
-                              <div class="form-group">
-                                <label for="message">Spam message</label>
-                                <textarea class="form-control" id="message" cols="80" rows="4" placeholder="Message" required></textarea>
-                              </div>
-                              <div class="form-group ml-2 d-flex align-items-end">
-                                <input class="btn btn-fill btn-primary form-control" type="submit" value="Save" />
-                              </div>
+                            <div class="row">
+                                <div id="qr_preview"></div>
                             </div>
-                          </form>
-                          <div class="row">
-                            <div class="col-md px-md-1">
-                              <div class="form-group">
-                                <h4 style="font-size: 14px;">Android Emulator</h4>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="row">
-                            <div class="col-md-6 px-md-1">
-                              <div class="form-group d-flex">
-                                <div>
-                                  <label>Status</label>
-                                  <input id="currentStatus" type="button" class="form-control m-0"
-                                    placeholder="Android Emulator Status" value="Running"
-                                    style="color: rgba(255, 255, 255, 0.6);" />
+                            <form class="row" id="updateSpamMessageForm">
+                                <div class="col-md-6 px-md-1 d-flex">
+                                    <div class="form-group">
+                                        <label for="message">Spam message</label>
+                                        <textarea class="form-control" id="message" cols="80" rows="4"
+                                                  placeholder="Message" required><%= spam_message %></textarea>
+                                    </div>
+                                    <div class="form-group ml-2 d-flex align-items-end">
+                                        <input class="btn btn-fill btn-primary form-control" type="submit"
+                                               value="Save"/>
+                                    </div>
                                 </div>
-                                <div class="ml-3 d-flex align-items-end">
-                                  <input id="powerOffBtn" name="" type="button" class="form-control"
-                                    placeholder="Android Emulator Action" value="Power Off"
-                                    style="background: #ac6c3a; cursor: pointer;" />
-                                  <input id="restartBtn" name="" type="button" class="form-control"
-                                    placeholder="Android Emulator Action" value="Restart"
-                                    style="background: #ac6c3a; cursor: pointer;" />
-                                  <input id="startBtn" name="" type="button" class="form-control"
-                                    placeholder="Android Emulator Action" value="Start"
-                                    style="background: #9e9ef0; cursor: pointer;" />
-                                  <input id="screenshotBtn" name="" type="button" class="form-control"
-                                    placeholder="Android Emulator Action" value="Make screenshot"
-                                    style="background: #9e9ef0; cursor: pointer;" />
+                            </form>
+                            <div class="row">
+                                <div class="col-md px-md-1 pt-3">
+                                    <div class="form-group">
+                                        <h4 style="font-size: 14px;">Android Emulator</h4>
+                                    </div>
                                 </div>
-                              </div>
                             </div>
-                          </div>
+                            <div class="row">
+                                <div class="col-md-6 px-md-1">
+                                    <div class="form-group d-flex">
+                                        <div>
+                                            <label>Status</label>
+                                            <input id="currentStatus" type="button" class="form-control m-0"
+                                                   placeholder="Android Emulator Status" value="Running"
+                                                   style="color: rgba(255, 255, 255, 0.6);"/>
+                                        </div>
+                                        <div class="ml-3 d-flex align-items-end">
+                                            <input id="powerOffBtn" name="" type="button" class="form-control"
+                                                   placeholder="Android Emulator Action" value="Power Off"
+                                                   style="background: #ac6c3a; cursor: pointer;"/>
+                                            <input id="restartBtn" name="" type="button" class="form-control"
+                                                   placeholder="Android Emulator Action" value="Restart"
+                                                   style="background: #ac6c3a; cursor: pointer;"/>
+                                            <input id="startBtn" name="" type="button" class="form-control"
+                                                   placeholder="Android Emulator Action" value="Start"
+                                                   style="background: #9e9ef0; cursor: pointer;"/>
+                                            <input id="screenshotBtn" name="" type="button" class="form-control"
+                                                   placeholder="Android Emulator Action" value="Make screenshot"
+                                                   style="background: #9e9ef0; cursor: pointer;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="card-footer">
                         </div>
@@ -107,9 +110,7 @@
   let step = 0;
 
   const btn = document.querySelector('#btn');
-  const index0 = document.querySelector('#index0');
   const index1 = document.querySelector('#index1');
-  const index2 = document.querySelector('#index2');
   const qr_preview = document.querySelector('#qr_preview');
   const updateSpamMessageForm = document.querySelector('#updateSpamMessageForm');
   const messageField = document.querySelector('#message');
@@ -131,19 +132,17 @@
       },
       body: JSON.stringify(newMessage)
     })
-    .then(response => response.json())
-    .then(() => messageField.value = '');
+      .then(response => response.json())
+      .then(() => messageField.value = newMessage.message);
   });
 
   fetch('/api/config/get')
     .then(response => response.json())
     .then(data => {
       if (data.auth) {
-        index0.classList.remove('d-none');
         document.querySelector('#btn').innerText = 'Logout';
         step = -1;
       } else {
-        index0.classList.add('d-none');
         qr_preview.classList.remove('d-none');
         document.querySelector('#btn').classList.add('d-none');
         messageField.classList.add('d-none');
@@ -163,12 +162,12 @@
       }
     });
 
-    authenticateBtn.addEventListener('click', () => {
-      authenticateBtn.classList.add('d-none');
-      currentAuthStatus.value = 'Please wait...';
-      
-      try {
-        fetch('/api/config/auth/qr')
+  authenticateBtn.addEventListener('click', () => {
+    authenticateBtn.classList.add('d-none');
+    currentAuthStatus.value = 'Please wait...';
+
+    try {
+      fetch('/api/config/auth/qr')
         .then(response => response.json())
         .then(data => {
           console.log(data);
@@ -184,10 +183,10 @@
             authenticateBtn.classList.remove('d-none');
           }
         });
-      } catch (error) {
-        currentAuthStatus.value = 'Not authenticated';
-        console.error(`Not authenticated, because of: ${error}`);
-      }
+    } catch (error) {
+      currentAuthStatus.value = 'Not authenticated';
+      console.error(`Not authenticated, because of: ${error}`);
+    }
   })
 </script>
 </body>

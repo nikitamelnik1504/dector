@@ -25,7 +25,7 @@ async function getWhatsappAuthQrImage(req, res, next) {
   res.sendFile(coreService.getWhatsappAuthQrImagePath());
 }
 
-async function setWhatsappChatMessage(req, res, next) {
+async function setWhatsappSpamMessage(req, res, next) {
   let json = '';
   req.on('data', (chunk) => {
     json += chunk;
@@ -33,7 +33,7 @@ async function setWhatsappChatMessage(req, res, next) {
 
   req.on('end', () => {
     const data = JSON.parse(json);
-    coreService.setWhatsappChatMessage(data.message);
+    coreService.setWhatsappSpamMessage(data.message);
     res.statusCode = 200;
     res.end(JSON.stringify(true));
   })
@@ -68,7 +68,7 @@ module.exports = {
   loadConfig,
   runWhatsappAuthByQr,
   getWhatsappAuthQrImage,
-  setWhatsappChatMessage,
+  setWhatsappSpamMessage,
   logoutFromWhatsapp,
   loadProcessQueueList,
   addParseJobToProcessQueue

@@ -8,15 +8,9 @@ const ANDROID_SERVER_ADDRESS = process.env.ANDROID_SERVER_ADDRESS;
 const CLIENTS_FILE = require.main.path + '/db/clients.json';
 const CONFIG_FILE = require.main.path + '/db/config.json';
 const PROCESS_FILE = require.main.path + '/db/processing.json';
-const WHATSAPP_MESSAGE_FILE = require.main.path + '/db/message.json';
 
 let isProcessing = false;
 let isAppiumStarted = false;
-
-let message;
-getFileData(WHATSAPP_MESSAGE_FILE, (json) => {
-  message = JSON.parse(json);
-});
 
 class CoreService {
 
@@ -32,17 +26,18 @@ class CoreService {
       return false;
     }
 
-    const data = {
-      'auth': status
-    }
-
-    setFileData(CONFIG_FILE, data);
+    let config = await this.loadConfig();
+    await this.updateConfig(JSON.stringify({...config, auth: status}));
 
     return status;
   }
 
   async loadConfig() {
     return fs.readFile(CONFIG_FILE, {encoding: 'utf8'});
+  }
+
+  async updateConfig(config) {
+    return fs.writeFile(CONFIG_FILE, config);
   }
 
   async loadInterestedStatusOfParsedClientsFromAutoria() {
@@ -79,7 +74,7 @@ class CoreService {
 
   async runWhatsappAuthByQr() {
     let authQrCode;
-    
+
     try {
       authQrCode = await fetch(SPAMMER_ADDRESS + '/whatsapp/auth', {
         method: 'POST',
@@ -87,9 +82,10 @@ class CoreService {
     } catch (err) {
       console.log(`Error running Whatsapp auth qr code: ${err}`);
       return false;
-    };
+    }
 
-    setFileData(CONFIG_FILE, {'auth': !!authQrCode});
+    let config = JSON.parse(await this.loadConfig());
+    await this.updateConfig(JSON.stringify({...config, auth: !!authQrCode}));
 
     return !!authQrCode;
   }
@@ -98,8 +94,15 @@ class CoreService {
     return require.main.path + '/db/qr.png';
   }
 
-  setWhatsappChatMessage(message) {
-    setFileData(WHATSAPP_MESSAGE_FILE, message);
+  async getWhatsappSpamMessage() {
+    let config_file = JSON.parse(await this.loadConfig());
+    return config_file.spam_message;
+  }
+
+  async setWhatsappSpamMessage(message) {
+    let config_file = JSON.parse(await this.loadConfig());
+    config_file.spam_message = message;
+    await this.updateConfig(JSON.stringify(config_file));
   }
 
   async logoutFromWhatsapp() {
@@ -197,7 +200,7 @@ class CoreService {
               },
               body: JSON.stringify({
                 clients: JSON.stringify(filteredData),
-                message
+                message: await this.getWhatsappSpamMessage()
               })
             });
             isAppiumStarted = false;
