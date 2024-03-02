@@ -7,8 +7,7 @@ async function clientsController(req, res, next) {
 }
 
 async function configController(req, res, next) {
-  res.render('config', {'spam_message': await coreService.getWhatsappSpamMessage()});
-  // @todo Insert /api/getWhatsappAuthStatus call to template.
+  res.render('config');
 }
 
 async function createJobController(req, res, next) {

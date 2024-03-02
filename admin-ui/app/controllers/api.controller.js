@@ -44,6 +44,10 @@ async function setWhatsappSpamMessage(req, res, next) {
   })
 }
 
+async function getWhatsappSpamMessage(req, res, next) {
+  res.end(JSON.stringify({spam_message: await coreService.getWhatsappSpamMessage()}));
+}
+
 async function logoutFromWhatsapp(req, res, next) {
   await coreService.logoutFromWhatsapp();
   res.end();
@@ -69,6 +73,7 @@ async function addParseJobToProcessQueue(req, res, next) {
 
 module.exports = {
   getEmulatorStatus,
+  getWhatsappSpamMessage,
   getWhatsappAuthStatus,
   loadInterestedStatusOfParsedClientsFromAutoria,
   loadConfig,

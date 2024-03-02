@@ -147,12 +147,14 @@
     whatsappAuthStatus.setAttribute('value', status ? 'Authenticated' : 'Not Authenticated')
   }
 
-  function loadSpamMessage() {
-    // @todo Implement message load.
+  async function loadSpamMessage() {
+    const { spam_message } = await fetch('/api/getWhatsappSpamMessage').then(response => response.json())
+    whatsappSpamMessage.value = spam_message;
   }
 
   loadWhatsappAuthStatus();
   loadEmulatorStatus();
+  loadSpamMessage();
 
   updateSpamMessageForm.addEventListener('submit', (event) => {
     event.preventDefault();
