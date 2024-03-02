@@ -32,6 +32,19 @@ class Core {
     }
   }
 
+  async emulatorScreenshot() {
+    let file_path = false;
+
+    try {
+      await exec('adb exec-out screencap -p > /app/db/screenshot.png');
+      file_path = '/app/db/screenshot.png';
+    } catch (error) {
+      console.error(error);
+    }
+
+    return file_path;
+  }
+
 }
 
 const CoreService = new Core();
@@ -43,6 +56,16 @@ app.get('/whatsapp/resetData', async (req, res) => {
 
 app.get('/status', async (req, res) => {
   res.send(JSON.stringify({status: await CoreService.emulatorStatus()}));
+})
+
+app.get('/screenshot', async (req, res) => {
+  const screenshot_path = await CoreService.emulatorScreenshot();
+
+  if (screenshot_path) {
+    res.sendFile(screenshot_path);
+  } else {
+    res.end(JSON.stringify({error: 'The screenshot couldn\'t be taken due to some issues.'}));
+  }
 })
 
 app.listen(port, () => {

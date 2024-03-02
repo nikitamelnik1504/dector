@@ -18,15 +18,15 @@ class CoreService {
     let status = false;
 
     try {
-      status = await fetch(SPAMMER_ADDRESS + '/whatsapp/checkAuth').then(
-        result => result.json()
-      );
+      const response = await fetch(SPAMMER_ADDRESS + '/whatsapp/checkAuth').then(result => result.json());
+      status = response.auth;
     } catch (err) {
       console.error('Error checking whatsapp auth status: ', err);
       return false;
     }
 
-    let config = await this.loadConfig();
+    let config = JSON.parse(await this.loadConfig());
+
     await this.updateConfig(JSON.stringify({...config, auth: status}));
 
     return status;

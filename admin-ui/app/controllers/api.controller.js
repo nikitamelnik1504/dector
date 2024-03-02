@@ -9,7 +9,7 @@ async function getEmulatorStatus(req, res, next) {
 
 async function getWhatsappAuthStatus(req, res, next) {
   const status = await coreService.getWhatsappAuthStatus();
-  res.end(status);
+  res.end(JSON.stringify({status}));
 }
 
 async function loadInterestedStatusOfParsedClientsFromAutoria(req, res, next) {

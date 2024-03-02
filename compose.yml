@@ -10,6 +10,8 @@ services:
       - 3003:3000
     privileged: true # @todo Pass only required devices to run emulator.
     tty: true
+    volumes:
+      - ./db:/app/db
   spammer:
     build: spammer
     container_name: spammer

@@ -35,16 +35,17 @@
                                                    style="color: rgba(255, 255, 255, 0.6);"/>
                                         </div>
                                         <div class="ml-3 d-flex align-items-end">
-                                            <input id="powerOffBtn" name="" type="button" class="form-control"
-                                                   placeholder="Android Emulator Action" value="Power Off"
-                                                   style="background: #ac6c3a; cursor: pointer;"/>
-                                            <input id="restartBtn" name="" type="button" class="form-control"
-                                                   placeholder="Android Emulator Action" value="Restart"
-                                                   style="background: #ac6c3a; cursor: pointer;"/>
-                                            <input id="startBtn" name="" type="button" class="form-control"
-                                                   placeholder="Android Emulator Action" value="Start"
-                                                   style="background: #9e9ef0; cursor: pointer;"/>
-                                            <input id="screenshotBtn" name="" type="button" class="form-control"
+                                            <!--                                            <input id="powerOffBtn" name="" type="button" class="form-control"-->
+                                            <!--                                                   placeholder="Android Emulator Action" value="Power Off"-->
+                                            <!--                                                   style="background: #ac6c3a; cursor: pointer;"/>-->
+                                            <!--                                            <input id="restartBtn" name="" type="button" class="form-control"-->
+                                            <!--                                                   placeholder="Android Emulator Action" value="Restart"-->
+                                            <!--                                                   style="background: #ac6c3a; cursor: pointer;"/>-->
+                                            <!--                                            <input id="startBtn" name="" type="button" class="form-control"-->
+                                            <!--                                                   placeholder="Android Emulator Action" value="Start"-->
+                                            <!--                                                   style="background: #9e9ef0; cursor: pointer;"/>-->
+                                            <input id="androidEmulatorScreenshotBtn" name="" type="button"
+                                                   class="form-control"
                                                    placeholder="Android Emulator Action" value="Make screenshot"
                                                    style="background: #9e9ef0; cursor: pointer;"/>
                                         </div>
@@ -63,8 +64,8 @@
                                     <div class="form-group d-flex">
                                         <div>
                                             <label>Auth status</label>
-                                            <input id="currentAuthStatus" type="button" class="form-control m-0"
-                                                   placeholder="Whatsapp Auth Status" value="Not authenticated"
+                                            <input id="whatsappAuthStatus" type="button" class="form-control m-0"
+                                                   placeholder="Whatsapp Auth Status" value="..."
                                                    style="color: rgba(255, 255, 255, 0.6);"/>
                                         </div>
                                         <div class="ml-3 d-flex align-items-end">
@@ -72,7 +73,7 @@
                                                    class="form-control d-none"
                                                    placeholder="Whatsapp Auth Action" value="Deauthenticate"
                                                    style="background: #ac6c3a; cursor: pointer;"/>
-                                            <input id="authenticateButton" name="" type="button" class="form-control"
+                                            <input id="authenticateButton" name="" type="button" class="form-control d-none"
                                                    placeholder="Whatsapp Auth Action" value="Authenticate"
                                                    style="background: #9e9ef0; cursor: pointer;"/>
                                         </div>
@@ -86,8 +87,8 @@
                                 <div class="col-md-6 px-md-1 d-flex">
                                     <div class="form-group">
                                         <label for="message">Spam message</label>
-                                        <textarea class="form-control" id="message" cols="80" rows="4"
-                                                  placeholder="Message" required><%= spam_message %></textarea>
+                                        <textarea class="form-control" id="whatsappSpamMessage" cols="80" rows="4"
+                                                  placeholder="Message" required></textarea>
                                     </div>
                                     <div class="form-group ml-2 d-flex align-items-end">
                                         <input class="btn btn-fill btn-primary form-control" type="submit"
@@ -110,17 +111,54 @@
   const index1 = document.querySelector('#index1');
   const qr_preview = document.querySelector('#qr_preview');
   const updateSpamMessageForm = document.querySelector('#updateSpamMessageForm');
-  const messageField = document.querySelector('#message');
+  const whatsappSpamMessage = document.querySelector('#whatsappSpamMessage');
   const authenticateBtn = document.querySelector('#authenticateButton');
   const deauthenticateBtn = document.querySelector('#deauthenticateButton');
   const currentAuthStatus = document.querySelector('#currentAuthStatus');
   const androidEmulatorStatus = document.querySelector('#androidEmulatorStatus');
+  const androidEmulatorScreenshot = document.querySelector('#androidEmulatorScreenshotBtn');
+  const whatsappAuthStatus = document.querySelector('#whatsappAuthStatus');
+
+  async function loadEmulatorStatus() {
+    const {status} = await fetch('/api/getEmulatorStatus').then(response => response.json());
+    let statusLabel;
+
+    switch (status) {
+      case 'starting':
+        statusLabel = 'Starting...';
+        break;
+      case 'running':
+        statusLabel = 'Running';
+        break;
+      case 'off':
+        statusLabel = 'Powered Off';
+        break;
+      case 'not found':
+        statusLabel = 'Error';
+        break;
+    }
+
+    androidEmulatorStatus.setAttribute('value', statusLabel);
+  }
+
+  async function loadWhatsappAuthStatus() {
+    const { status } = await fetch('/api/getWhatsappAuthStatus').then(response => response.json())
+    // @todo Implement buttons.
+    whatsappAuthStatus.setAttribute('value', status ? 'Authenticated' : 'Not Authenticated')
+  }
+
+  function loadSpamMessage() {
+    // @todo Implement message load.
+  }
+
+  loadWhatsappAuthStatus();
+  loadEmulatorStatus();
 
   updateSpamMessageForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const newMessage = {
-      'message': messageField.value,
+      'message': whatsappSpamMessage.value,
     };
 
     fetch('/api/config/message', {
@@ -131,31 +169,8 @@
       body: JSON.stringify(newMessage)
     })
       .then(response => response.json())
-      .then(() => messageField.value = newMessage.message);
+      .then(() => whatsappSpamMessage.value = newMessage.message);
   });
-
-  fetch('/api/config/get')
-    .then(response => response.json())
-    .then(data => {
-      if (!data.auth) {
-        qr_preview.classList.remove('d-none');
-        document.querySelector('#btn').classList.add('d-none');
-        messageField.classList.add('d-none');
-
-        fetch('/api/config/auth/qr')
-          .then(response => response.json())
-          .then(auth => {
-
-            if (auth === true) {
-              qr_preview.innerHTML = `
-                <img src="/api/config/auth/qr/image">
-              `
-            } else {
-              qr_preview.innerText = 'Error auth'
-            }
-          });
-      }
-    });
 
   authenticateBtn.addEventListener('click', () => {
     authenticateBtn.classList.add('d-none');
@@ -184,28 +199,7 @@
     }
   })
 
-  setInterval(async () => {
-    const {status} = await fetch('/api/getEmulatorStatus').then(response => response.json());
-    let statusLabel;
-
-    switch (status) {
-      case 'starting':
-        statusLabel = 'Starting...';
-        break;
-      case 'running':
-        statusLabel = 'Running';
-        break;
-      case 'off':
-        statusLabel = 'Powered Off';
-        break;
-      case 'not found':
-        statusLabel = 'Error';
-        break;
-    }
-
-    androidEmulatorStatus.setAttribute('value', statusLabel);
-  }, 5000);
-
+  setInterval(loadEmulatorStatus, 5000);
 </script>
 </body>
 </html>

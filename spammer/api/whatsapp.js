@@ -2,8 +2,6 @@ const express = require('express');
 const WhatsappService = require("../services/whatsappService");
 const router = express.Router();
 
-// checkAuth
-
 const service = new WhatsappService();
 
 router.post('/auth', async (req, res) => {
@@ -12,9 +10,7 @@ router.post('/auth', async (req, res) => {
 });
 
 router.get('/checkAuth', async (req, res) => {
-  await service.checkAuth().then(
-    result => res.send(result)
-  );
+  res.send(JSON.stringify({auth: await service.checkAuth()}));
 });
 
 router.post('/runWhatsappSpammer', async (req, res) => {

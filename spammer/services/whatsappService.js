@@ -203,7 +203,7 @@ class WhatsappService {
     }
 
     return true;
-}
+  }
 
   async findElement(element, timeout) {
     try {
@@ -258,7 +258,8 @@ function getFileData(path, callback) {
 }
 
 function setFileData(path, data) {
-  fs.writeFileSync(path, JSON.stringify(data), 'utf8', (error) => {});
+  fs.writeFileSync(path, JSON.stringify(data), 'utf8', (error) => {
+  });
 }
 
 module.exports = WhatsappService;
