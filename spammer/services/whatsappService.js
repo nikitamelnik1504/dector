@@ -2,8 +2,8 @@ const {remote} = require('webdriverio');
 const {clearInterval} = require('timers');
 const fs = require('fs');
 
-const APPIUM_ANDROID_HOST = 'android-server';
-const APPIUM_ANDROID_PORT = 4723;
+const APPIUM_ANDROID_HOST = process.env.ANDROID_SERVER_APPIUM_HOST;
+const APPIUM_ANDROID_PORT = process.env.ANDROID_SERVER_APPIUM_PORT;
 
 class WhatsappService {
   driver;
@@ -16,7 +16,7 @@ class WhatsappService {
     return await remote({
       path: '/',
       hostname: APPIUM_ANDROID_HOST,
-      port: APPIUM_ANDROID_PORT,
+      port: +APPIUM_ANDROID_PORT,
       capabilities: {
         platformName: 'Android',
         'appium:deviceName': 'Nexus 6',
@@ -203,7 +203,7 @@ class WhatsappService {
     }
 
     return true;
-}
+  }
 
   async findElement(element, timeout) {
     try {
@@ -258,7 +258,8 @@ function getFileData(path, callback) {
 }
 
 function setFileData(path, data) {
-  fs.writeFileSync(path, JSON.stringify(data), 'utf8', (error) => {});
+  fs.writeFileSync(path, JSON.stringify(data), 'utf8', (error) => {
+  });
 }
 
 module.exports = WhatsappService;

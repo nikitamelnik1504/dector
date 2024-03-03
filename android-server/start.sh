@@ -27,7 +27,7 @@ hw_accel_flag=$(check_hardware_acceleration)
 
 function emulator_launch() {
   adb devices | grep emulator | cut -f1 | xargs -I {} adb -s "{}" emu kill
-  options="@${emulator_name} -no-window -no-snapshot -noaudio -no-boot-anim -memory 648 ${hw_accel_flag} -gpu swiftshader_indirect -camera-back none -cores 4"
+  options="@${emulator_name} -no-window -no-snapshot -noaudio -no-boot-anim -memory ${ANDROID_EMULATOR_RAM_SIZE} ${hw_accel_flag} -gpu ${ANDROID_EMULATOR_GPU} -camera-back none -cores ${ANDROID_EMULATOR_CPU_CORES}"
   echo "${OSTYPE}: emulator ${options}"
   nohup emulator $options &
 }
@@ -92,8 +92,6 @@ emulator_hidden_policy
 sleep 1
 emulator_install_whatsapp
 sleep 1
-
-printf "\e[K${G}==> \u2713 Emulator is working!${NC}\n"
 
 function api_start() {
   printf "${BL}==> Starting API...\n"

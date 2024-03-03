@@ -75,7 +75,4 @@ RUN source ~/.bashrc && \
 
 RUN chmod a+x start.sh
 
-#=======================
-# framework entry point
-#=======================
-CMD [ "/bin/bash" ]
+CMD [ "./start.sh" ]

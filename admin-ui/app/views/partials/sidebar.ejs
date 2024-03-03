@@ -1,0 +1,24 @@
+<div class="sidebar">
+  <div class="sidebar-wrapper">
+    <ul class="nav">
+      <li class="<% if (current_page === 'create-job') { %>active<% } %>">
+        <a href="/">
+          <i class="tim-icons icon-chart-pie-36"></i>
+          <p>Create Job</p>
+        </a>
+      </li>
+      <li class="<% if (current_page === 'processing') { %>active<% } %>">
+        <a href="/processing">
+          <i class="tim-icons icon-puzzle-10"></i>
+          <p>Processing</p>
+        </a>
+      </li>
+      <li class="<% if (current_page === 'config') { %>active<% } %>">
+        <a href="/config">
+          <i class="tim-icons icon-settings-gear-63"></i>
+          <p>Settings</p>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
