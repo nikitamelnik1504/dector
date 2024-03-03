@@ -35,17 +35,17 @@
                                                    style="color: rgba(255, 255, 255, 0.6);"/>
                                         </div>
                                         <div class="ml-3 d-flex align-items-end">
-                                            <!--                                            <input id="powerOffBtn" name="" type="button" class="form-control"-->
-                                            <!--                                                   placeholder="Android Emulator Action" value="Power Off"-->
-                                            <!--                                                   style="background: #ac6c3a; cursor: pointer;"/>-->
-                                            <!--                                            <input id="restartBtn" name="" type="button" class="form-control"-->
-                                            <!--                                                   placeholder="Android Emulator Action" value="Restart"-->
-                                            <!--                                                   style="background: #ac6c3a; cursor: pointer;"/>-->
-                                            <!--                                            <input id="startBtn" name="" type="button" class="form-control"-->
-                                            <!--                                                   placeholder="Android Emulator Action" value="Start"-->
-                                            <!--                                                   style="background: #9e9ef0; cursor: pointer;"/>-->
+                                            <input id="powerOffBtn" name="" type="button" class="form-control d-none"
+                                                   placeholder="Android Emulator Action" value="Power Off"
+                                                   style="background: #ac6c3a; cursor: pointer;"/>
+                                            <input id="restartBtn" name="" type="button" class="form-control d-none"
+                                                   placeholder="Android Emulator Action" value="Restart"
+                                                   style="background: #ac6c3a; cursor: pointer;"/>
+                                            <input id="startBtn" name="" type="button" class="form-control d-none"
+                                                   placeholder="Android Emulator Action" value="Start"
+                                                   style="background: #9e9ef0; cursor: pointer;"/>
                                             <input id="androidEmulatorScreenshotBtn" name="" type="button"
-                                                   class="form-control"
+                                                   class="form-control d-none"
                                                    placeholder="Android Emulator Action" value="Make screenshot"
                                                    style="background: #9e9ef0; cursor: pointer;"/>
                                         </div>
@@ -126,15 +126,19 @@
     switch (status) {
       case 'starting':
         statusLabel = 'Starting...';
+        androidEmulatorScreenshot.classList.add('d-none');
         break;
       case 'running':
         statusLabel = 'Running';
+        androidEmulatorScreenshot.classList.remove('d-none');
         break;
       case 'off':
         statusLabel = 'Powered Off';
+        androidEmulatorScreenshot.classList.add('d-none');
         break;
       case 'not found':
         statusLabel = 'Error';
+        androidEmulatorScreenshot.classList.add('d-none');
         break;
     }
 
@@ -228,6 +232,14 @@
     } catch (error) {
       whatsappAuthStatus.value = 'Authenticated';
       console.error(`Still authenticated, because of: ${error}`);
+    }
+  })
+
+  androidEmulatorScreenshot.addEventListener('click', () => {
+    try {
+      fetch('/api/getEmulatorScreenshot').then(result => window.open(result.url));
+    } catch (error) {
+      console.error(error);
     }
   })
 

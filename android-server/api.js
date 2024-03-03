@@ -62,7 +62,7 @@ app.get('/screenshot', async (req, res) => {
   const screenshot_path = await CoreService.emulatorScreenshot();
 
   if (screenshot_path) {
-    res.sendFile(screenshot_path);
+    res.end(JSON.stringify({screenshot_path}));
   } else {
     res.end(JSON.stringify({error: 'The screenshot couldn\'t be taken due to some issues.'}));
   }

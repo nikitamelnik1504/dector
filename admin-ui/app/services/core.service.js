@@ -224,6 +224,10 @@ class CoreService {
 
     return status;
   }
+
+  async getEmulatorScreenshot() {
+    return (await fetch(ANDROID_SERVER_ADDRESS + '/screenshot').then(result => result.json())).screenshot_path;
+  }
 }
 
 module.exports = CoreService;

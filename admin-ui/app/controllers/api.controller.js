@@ -71,8 +71,13 @@ async function addParseJobToProcessQueue(req, res, next) {
   })
 }
 
+async function getEmulatorScreenshot(req, res, next) {
+  res.sendFile(await coreService.getEmulatorScreenshot());
+}
+
 module.exports = {
   getEmulatorStatus,
+  getEmulatorScreenshot,
   getWhatsappSpamMessage,
   getWhatsappAuthStatus,
   loadInterestedStatusOfParsedClientsFromAutoria,
