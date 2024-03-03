@@ -110,11 +110,8 @@ class CoreService {
       .then(result => result.json())
       .then(data => console.log(data));
 
-    const data = {
-      'auth': false
-    }
-
-    setFileData(CONFIG_FILE, data);
+    const config = JSON.parse(await this.loadConfig());
+    await this.updateConfig(JSON.stringify({...config, auth: false}));
   }
 
   async loadProcessQueueList() {

@@ -69,11 +69,12 @@
                                                    style="color: rgba(255, 255, 255, 0.6);"/>
                                         </div>
                                         <div class="ml-3 d-flex align-items-end">
-                                            <input id="deauthenticateButton" name="" type="button"
+                                            <input id="whatsappDeauthenticateButton" name="" type="button"
                                                    class="form-control d-none"
                                                    placeholder="Whatsapp Auth Action" value="Deauthenticate"
                                                    style="background: #ac6c3a; cursor: pointer;"/>
-                                            <input id="authenticateButton" name="" type="button" class="form-control d-none"
+                                            <input id="whatsappAuthenticateButton" name="" type="button"
+                                                   class="form-control d-none"
                                                    placeholder="Whatsapp Auth Action" value="Authenticate"
                                                    style="background: #9e9ef0; cursor: pointer;"/>
                                         </div>
@@ -112,9 +113,8 @@
   const qr_preview = document.querySelector('#qr_preview');
   const updateSpamMessageForm = document.querySelector('#updateSpamMessageForm');
   const whatsappSpamMessage = document.querySelector('#whatsappSpamMessage');
-  const authenticateBtn = document.querySelector('#authenticateButton');
-  const deauthenticateBtn = document.querySelector('#deauthenticateButton');
-  const currentAuthStatus = document.querySelector('#currentAuthStatus');
+  const whatsappAuthenticateBtn = document.querySelector('#whatsappAuthenticateButton');
+  const whatsappDeauthenticateBtn = document.querySelector('#whatsappDeauthenticateButton');
   const androidEmulatorStatus = document.querySelector('#androidEmulatorStatus');
   const androidEmulatorScreenshot = document.querySelector('#androidEmulatorScreenshotBtn');
   const whatsappAuthStatus = document.querySelector('#whatsappAuthStatus');
@@ -142,13 +142,21 @@
   }
 
   async function loadWhatsappAuthStatus() {
-    const { status } = await fetch('/api/getWhatsappAuthStatus').then(response => response.json())
-    // @todo Implement buttons.
-    whatsappAuthStatus.setAttribute('value', status ? 'Authenticated' : 'Not Authenticated')
+    const {status} = await fetch('/api/getWhatsappAuthStatus').then(response => response.json())
+
+    if (status) {
+      whatsappAuthStatus.setAttribute('value', 'Authenticated');
+      whatsappDeauthenticateBtn.classList.remove('d-none')
+      whatsappAuthenticateBtn.classList.add('d-none')
+    } else {
+      whatsappAuthStatus.setAttribute('value', 'Not Authenticated');
+      whatsappDeauthenticateBtn.classList.add('d-none')
+      whatsappAuthenticateBtn.classList.remove('d-none')
+    }
   }
 
   async function loadSpamMessage() {
-    const { spam_message } = await fetch('/api/getWhatsappSpamMessage').then(response => response.json())
+    const {spam_message} = await fetch('/api/getWhatsappSpamMessage').then(response => response.json())
     whatsappSpamMessage.value = spam_message;
   }
 
@@ -174,9 +182,9 @@
       .then(() => whatsappSpamMessage.value = newMessage.message);
   });
 
-  authenticateBtn.addEventListener('click', () => {
-    authenticateBtn.classList.add('d-none');
-    currentAuthStatus.value = 'Please wait...';
+  whatsappAuthenticateBtn.addEventListener('click', () => {
+    whatsappAuthenticateBtn.classList.add('d-none');
+    whatsappAuthStatus.value = 'Please wait...';
 
     try {
       fetch('/api/config/auth/qr')
@@ -185,19 +193,41 @@
           console.log(data);
 
           if (data === true) {
-            deauthenticateBtn.classList.remove('d-none');
-            currentAuthStatus.value = 'Authenticated';
+            whatsappDeauthenticateBtn.classList.remove('d-none');
+            whatsappAuthStatus.value = 'Authenticated';
             qr_preview.innerHTML = `
               <img src="/api/config/auth/qr/image">
             `
           } else {
-            currentAuthStatus.value = 'Not authenticated';
-            authenticateBtn.classList.remove('d-none');
+            whatsappAuthStatus.value = 'Not authenticated';
+            whatsappAuthenticateBtn.classList.remove('d-none');
           }
         });
     } catch (error) {
-      currentAuthStatus.value = 'Not authenticated';
+      whatsappAuthStatus.value = 'Not authenticated';
       console.error(`Not authenticated, because of: ${error}`);
+    }
+  })
+
+  whatsappDeauthenticateBtn.addEventListener('click', () => {
+    whatsappDeauthenticateBtn.classList.add('d-none');
+    whatsappAuthStatus.value = 'Please wait...';
+
+    try {
+      fetch('/api/config/logout')
+        .then(response => response.json())
+        .then(data => {
+          if (data.auth === false) {
+            whatsappAuthenticateBtn.classList.remove('d-none');
+            whatsappAuthStatus.value = 'Not Authenticated';
+          } else {
+            whatsappAuthStatus.value = 'Authenticated';
+            whatsappDeauthenticateBtn.classList.remove('d-none');
+          }
+        });
+    } catch (error) {
+      whatsappAuthStatus.value = 'Authenticated';
+      console.error(`Still authenticated, because of: ${error}`);
     }
   })
 
