@@ -44,9 +44,11 @@
 
     <%- include('partials/scripts'); %>
     <script>
+      const API_ADDRESS = '<%= process.env.CORE_ADDRESS %>';
+
       const table = document.querySelector('.table tbody');
-      
-      fetch('/api/processing/get')
+
+      fetch(API_ADDRESS + '/api/processing/get')
       .then(response => response.json())
       .then(json => {
         if (json) {
@@ -60,7 +62,7 @@
       });
 
       document.querySelector('#clear').addEventListener('click', () => {
-        fetch('/processings/delete');
+        fetch(API_ADDRESS + '/processings/delete');
         window.location.reload();
       });
     </script>

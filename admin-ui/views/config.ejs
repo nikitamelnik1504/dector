@@ -109,6 +109,8 @@
 
 <%- include('partials/scripts'); %>
 <script>
+  const API_ADDRESS = '<%= process.env.CORE_ADDRESS %>';
+
   const index1 = document.querySelector('#index1');
   const qr_preview = document.querySelector('#qr_preview');
   const updateSpamMessageForm = document.querySelector('#updateSpamMessageForm');
@@ -120,7 +122,7 @@
   const whatsappAuthStatus = document.querySelector('#whatsappAuthStatus');
 
   async function loadEmulatorStatus() {
-    const {status} = await fetch('/api/getEmulatorStatus').then(response => response.json());
+    const {status} = await fetch(API_ADDRESS + '/api/getEmulatorStatus').then(response => response.json());
     let statusLabel;
 
     switch (status) {
@@ -146,7 +148,7 @@
   }
 
   async function loadWhatsappAuthStatus() {
-    const {status} = await fetch('/api/getWhatsappAuthStatus').then(response => response.json())
+    const {status} = await fetch(API_ADDRESS + '/api/getWhatsappAuthStatus').then(response => response.json())
 
     if (status) {
       whatsappAuthStatus.setAttribute('value', 'Authenticated');
@@ -160,7 +162,7 @@
   }
 
   async function loadSpamMessage() {
-    const {spam_message} = await fetch('/api/getWhatsappSpamMessage').then(response => response.json())
+    const {spam_message} = await fetch(API_ADDRESS + '/api/getWhatsappSpamMessage').then(response => response.json())
     whatsappSpamMessage.value = spam_message;
   }
 
@@ -175,7 +177,7 @@
       'message': whatsappSpamMessage.value,
     };
 
-    fetch('/api/config/message', {
+    fetch(API_ADDRESS + '/api/config/message', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -191,7 +193,7 @@
     whatsappAuthStatus.value = 'Please wait...';
 
     try {
-      fetch('/api/config/auth/qr')
+      fetch(API_ADDRESS + '/api/config/auth/qr')
         .then(response => response.json())
         .then(data => {
           console.log(data);
@@ -200,7 +202,7 @@
             whatsappDeauthenticateBtn.classList.remove('d-none');
             whatsappAuthStatus.value = 'Authenticated';
             qr_preview.innerHTML = `
-              <img src="/api/config/auth/qr/image">
+              <img src="${API_ADDRESS}/api/config/auth/qr/image">
             `
           } else {
             whatsappAuthStatus.value = 'Not authenticated';
@@ -218,7 +220,7 @@
     whatsappAuthStatus.value = 'Please wait...';
 
     try {
-      fetch('/api/config/logout')
+      fetch(API_ADDRESS + '/api/config/logout')
         .then(response => response.json())
         .then(data => {
           if (data.auth === false) {
@@ -237,7 +239,7 @@
 
   androidEmulatorScreenshot.addEventListener('click', () => {
     try {
-      fetch('/api/getEmulatorScreenshot').then(result => window.open(result.url));
+      fetch(API_ADDRESS + '/api/getEmulatorScreenshot').then(result => window.open(result.url));
     } catch (error) {
       console.error(error);
     }
