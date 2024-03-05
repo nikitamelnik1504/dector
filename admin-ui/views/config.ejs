@@ -122,7 +122,14 @@
   const whatsappAuthStatus = document.querySelector('#whatsappAuthStatus');
 
   async function loadEmulatorStatus() {
-    const {status} = await fetch(API_ADDRESS + '/api/getEmulatorStatus').then(response => response.json());
+    let status;
+
+    try {
+      status = await fetch(API_ADDRESS + '/api/getEmulatorStatus').then(response => response.json()).then(result => result.status);
+    } catch (error) {
+      status = 'api error';
+    }
+
     let statusLabel;
 
     switch (status) {
@@ -138,8 +145,12 @@
         statusLabel = 'Powered Off';
         androidEmulatorScreenshot.classList.add('d-none');
         break;
-      case 'not found':
-        statusLabel = 'Error';
+      case 'emulator error':
+        statusLabel = 'Emulator Error';
+        androidEmulatorScreenshot.classList.add('d-none');
+        break;
+      case 'api error':
+        statusLabel = 'API Error';
         androidEmulatorScreenshot.classList.add('d-none');
         break;
     }

@@ -219,7 +219,7 @@ class CoreService {
         .then(result => result.json());
       status = response.status;
     } catch (error) {
-      status = 'not found';
+      status = 'emulator error';
     }
 
     return status;
