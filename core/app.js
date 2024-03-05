@@ -3,7 +3,7 @@ const cors = require('cors')
 
 const app = express();
 
-app.use(cors());
+// app.use(cors()); // Please use it only for development purposes.
 
 const routes = require('./app/routes');
 app.use('/', routes)
