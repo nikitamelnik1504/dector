@@ -112,6 +112,7 @@ jobs:
     if: ${{ always() }}
     needs:
       - admin-ui-docker-image
+      - core-docker-image
       - android-server-docker-image
       - spammer-docker-image
       - parser-docker-image
