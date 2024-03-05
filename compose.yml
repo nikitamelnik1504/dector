@@ -7,8 +7,6 @@ services:
         required: true
     ports:
       - 3002:3000
-    volumes:
-      - ./db:/app/db
   core:
     build: core
     container_name: core
