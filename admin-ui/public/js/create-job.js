@@ -44,10 +44,9 @@ function enumElements(el) {
 }
 
 let auth = true;
-    fetch('/config.json')
+    fetch(API_ADDRESS + '/api/config/get')
         .then(response => response.json())
         .then(data => {
-            console.log(data);
             if (data.auth === false) {
                 // auth = false;
                 const alert_wrapper = document.querySelector('.alerts');
@@ -69,8 +68,6 @@ let auth = true;
                 auth = true;
             }
         });
-
-        console.log(auth);
 
     if (auth === false) {
         const alert_wrapper = document.querySelector('.alerts');
@@ -126,7 +123,7 @@ document.querySelector('.button.small').addEventListener('click', (btn_evt) => {
     });
     const json = JSON.stringify(data);
 
-    fetch('/api/processing/add', {
+    fetch(API_ADDRESS + '/api/processing/add', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'

@@ -1,4 +1,22 @@
 services:
+  admin-ui:
+    build: admin-ui
+    container_name: admin-ui
+    env_file:
+      - path: admin-ui/.env
+        required: true
+    ports:
+      - 3002:3000
+  core:
+    build: core
+    container_name: core
+    env_file:
+      - path: core/.env
+        required: true
+    ports:
+      - 3004:3000
+    volumes:
+      - ./db:/app/db
   android-server:
     build: android-server
     container_name: android-server
@@ -29,15 +47,5 @@ services:
     container_name: parser
     ports:
       - 3000:3000
-    volumes:
-      - ./db:/app/db
-  admin-ui:
-    build: admin-ui
-    container_name: admin-ui
-    env_file:
-      - path: admin-ui/.env
-        required: true
-    ports:
-      - 3002:3000
     volumes:
       - ./db:/app/db

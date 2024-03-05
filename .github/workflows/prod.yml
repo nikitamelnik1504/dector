@@ -1,11 +1,12 @@
 name: Deploy prod release
 on:
   push:
-    branches: [ 'deploy-admin-ui', 'deploy-android-server', 'deploy-spammer', 'deploy-parser' ]
+    branches: [ 'deploy-admin-ui', 'deploy-core', 'deploy-android-server', 'deploy-spammer', 'deploy-parser' ]
 
 env:
   REGISTRY: ghcr.io
   ADMIN_UI_IMAGE_NAME: admin-ui-latest
+  CORE_IMAGE_NAME: core-latest
   ANDROID_SERVER_IMAGE_NAME: android-server-latest
   SPAMMER_IMAGE_NAME: spammer-latest
   PARSER_IMAGE_NAME: parser-latest
@@ -30,6 +31,25 @@ jobs:
           context: ./admin-ui
           push: true
           tags: ${{ env.REGISTRY }}/${{ github.repository }}:${{ env.ADMIN_UI_IMAGE_NAME }}
+  core-docker-image:
+    if: ${{ github.ref_name == 'deploy-core' }}
+    name: Core | Docker image build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v3
+      - uses: docker/login-action@v2
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v3
+        with:
+          context: ./core
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ github.repository }}:${{ env.CORE_IMAGE_NAME }}
   android-server-docker-image:
     if: ${{ github.ref_name == 'deploy-android-server' }}
     name: Android Server | Docker image build
@@ -92,6 +112,7 @@ jobs:
     if: ${{ always() }}
     needs:
       - admin-ui-docker-image
+      - core-docker-image
       - android-server-docker-image
       - spammer-docker-image
       - parser-docker-image
@@ -114,6 +135,6 @@ jobs:
               docker kill dector-android-server
             fi
             docker system prune -f
-            docker compose up --build -d dector-admin-ui dector-android-server dector-spammer dector-parser
+            docker compose up --build -d dector-admin-ui dector-core dector-android-server dector-spammer dector-parser
             docker compose restart nginx
             docker logout

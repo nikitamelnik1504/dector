@@ -12226,6 +12226,9 @@
 <!--  Google Maps Plugin    -->
 <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_KEY_HERE"></script>
 <%- include('partials/scripts'); %>
+<script>
+  const API_ADDRESS = '<%= process.env.CORE_ADDRESS %>';
+</script>
 <script src="/js/create-job.js"></script>
 </body>
 </html>
