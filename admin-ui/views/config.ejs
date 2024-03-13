@@ -125,7 +125,7 @@
     let status;
 
     try {
-      status = await fetch(API_ADDRESS + '/api/getEmulatorStatus').then(response => response.json()).then(result => result.status);
+      status = await fetch(API_ADDRESS + '/api/emulator/status').then(response => response.json()).then(result => result.status);
     } catch (error) {
       status = 'api error';
     }
