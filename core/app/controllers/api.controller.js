@@ -49,8 +49,7 @@ async function getWhatsappSpamMessage(req, res, next) {
 }
 
 async function logoutFromWhatsapp(req, res, next) {
-  await coreService.logoutFromWhatsapp();
-  res.end(JSON.stringify({auth: false}));
+  res.end(JSON.stringify({auth: await coreService.logoutFromWhatsapp()}));
 }
 
 async function loadProcessQueueList(req, res, next) {

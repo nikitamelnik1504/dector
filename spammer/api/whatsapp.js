@@ -10,7 +10,7 @@ router.post('/auth', async (req, res) => {
 });
 
 router.get('/checkAuth', async (req, res) => {
-  res.send(JSON.stringify({auth: await service.checkAuth()}));
+  res.send(JSON.stringify({auth: await service.checkAuth() ? 'authenticated' : 'not authenticated'}));
 });
 
 router.post('/runWhatsappSpammer', async (req, res) => {

@@ -159,16 +159,31 @@
   }
 
   async function loadWhatsappAuthStatus() {
-    const {status} = await fetch(API_ADDRESS + '/api/getWhatsappAuthStatus').then(response => response.json())
+    let status;
 
-    if (status) {
-      whatsappAuthStatus.setAttribute('value', 'Authenticated');
-      whatsappDeauthenticateBtn.classList.remove('d-none')
-      whatsappAuthenticateBtn.classList.add('d-none')
-    } else {
-      whatsappAuthStatus.setAttribute('value', 'Not Authenticated');
-      whatsappDeauthenticateBtn.classList.add('d-none')
-      whatsappAuthenticateBtn.classList.remove('d-none')
+    try {
+      status = await fetch(API_ADDRESS + '/api/getWhatsappAuthStatus').then(response => response.json()).then(result => result.status)
+    } catch (error) {
+      status = 'api error';
+    }
+
+    switch (status) {
+      case 'api error':
+        whatsappAuthStatus.setAttribute('value', 'API Error');
+        break;
+      case 'spammer error':
+        whatsappAuthStatus.setAttribute('value', 'Spammer Error');
+        break;
+      case 'not authenticated':
+        whatsappAuthStatus.setAttribute('value', 'Not Authenticated');
+        whatsappDeauthenticateBtn.classList.add('d-none')
+        whatsappAuthenticateBtn.classList.remove('d-none')
+        break;
+      case 'authenticated':
+        whatsappAuthStatus.setAttribute('value', 'Authenticated');
+        whatsappDeauthenticateBtn.classList.remove('d-none')
+        whatsappAuthenticateBtn.classList.add('d-none')
+        break;
     }
   }
 
@@ -209,19 +224,22 @@
         .then(data => {
           console.log(data);
 
-          if (data === true) {
+          if (data === 'authenticated') {
             whatsappDeauthenticateBtn.classList.remove('d-none');
             whatsappAuthStatus.value = 'Authenticated';
             qr_preview.innerHTML = `
               <img src="${API_ADDRESS}/api/config/auth/qr/image">
             `
-          } else {
+          } else if (data === 'not authenticated') {
             whatsappAuthStatus.value = 'Not authenticated';
+            whatsappAuthenticateBtn.classList.remove('d-none');
+          } else if (data === 'spammer error') {
+            whatsappAuthStatus.value = 'Spammer Error';
             whatsappAuthenticateBtn.classList.remove('d-none');
           }
         });
     } catch (error) {
-      whatsappAuthStatus.value = 'Not authenticated';
+      whatsappAuthStatus.value = 'API Error';
       console.error(`Not authenticated, because of: ${error}`);
     }
   })
@@ -234,7 +252,7 @@
       fetch(API_ADDRESS + '/api/config/logout')
         .then(response => response.json())
         .then(data => {
-          if (data.auth === false) {
+          if (data.auth === 'not authenticated') {
             whatsappAuthenticateBtn.classList.remove('d-none');
             whatsappAuthStatus.value = 'Not Authenticated';
           } else {

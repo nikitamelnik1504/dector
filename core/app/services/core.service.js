@@ -15,14 +15,14 @@ let isAppiumStarted = false;
 class CoreService {
 
   async getWhatsappAuthStatus() {
-    let status = false;
+    let status;
 
     try {
       const response = await fetch(SPAMMER_ADDRESS + '/whatsapp/checkAuth').then(result => result.json());
       status = response.auth;
     } catch (err) {
       console.error('Error checking whatsapp auth status: ', err);
-      return false;
+      return 'spammer error';
     }
 
     let config = JSON.parse(await this.loadConfig());
@@ -81,13 +81,13 @@ class CoreService {
       });
     } catch (err) {
       console.log(`Error running Whatsapp auth qr code: ${err}`);
-      return false;
+      return 'spammer error';
     }
 
     let config = JSON.parse(await this.loadConfig());
-    await this.updateConfig(JSON.stringify({...config, auth: !!authQrCode}));
+    await this.updateConfig(JSON.stringify({...config, auth: !!authQrCode ? 'authenticated' : 'not authenticated'}));
 
-    return !!authQrCode;
+    return !!authQrCode ? 'authenticated' : 'not authenticated';
   }
 
   getWhatsappAuthQrImagePath() {
@@ -111,7 +111,9 @@ class CoreService {
       .then(data => console.log(data));
 
     const config = JSON.parse(await this.loadConfig());
-    await this.updateConfig(JSON.stringify({...config, auth: false}));
+    await this.updateConfig(JSON.stringify({...config, auth: 'not authenticated'}));
+
+    return 'not authenticated';
   }
 
   async loadProcessQueueList() {
