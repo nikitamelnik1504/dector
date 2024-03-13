@@ -3,6 +3,18 @@ const router = express.Router();
 
 const apiController = require('../controllers/api.controller')
 
+// @todo Implement in 2.2.1 version.
+// /api/chatter/whatsapp/authStatus [ GET ]
+// /api/chatter/whatsapp/auth [ POST ]
+// /api/chatter/whatsapp/authQrImage [ GET ]
+// /api/chatter/whatsapp/deauth [ POST ]
+// /api/chatter/whatsapp/spamMessage [ GET, POST ]
+// /api/emulator/status [ GET ]
+// /api/emulator/screenshot [ GET ]
+// /api/job/loadInterestedStatusOfParsedClientsFromAutoria [ GET ]
+// /api/job/add [ POST ]
+// /api/job/get [ GET ]
+
 router.get('/getWhatsappAuthStatus', apiController.getWhatsappAuthStatus);
 router.get('/getWhatsappSpamMessage', apiController.getWhatsappSpamMessage);
 router.get('/getEmulatorStatus', apiController.getEmulatorStatus);
