@@ -9,7 +9,13 @@ async function status(req, res, next) {
 
 async function screenshot(req, res, next){
   const emulator = emulatorService.getAndroidEmulator();
-  res.sendFile(await emulator.getScreenshot());
+  const screenshot = await emulator.getScreenshot();
+
+  if (!screenshot) {
+    res.end(JSON.stringify({error: 'Emulator error'}))
+  } else {
+    res.sendFile(screenshot);
+  }
 }
 
-module.exports = {status};
+module.exports = {status, screenshot};

@@ -18,9 +18,9 @@ class AndroidEmulator {
     let status;
 
     try {
-      const response = await fetch(this.address + '/status')
+      const responseBody = await fetch(this.address + '/status')
         .then(result => result.json());
-      status = response.status;
+      status = responseBody.status;
     } catch (error) {
       status = 'emulator error';
     }
@@ -28,7 +28,17 @@ class AndroidEmulator {
     return status;
   }
 
-  getScreenshot() {
+  async getScreenshot() {
+    let screenshot_path;
+
+    try {
+      const responseBody = await fetch(this.address + '/screenshot').then(result => result.json());
+      screenshot_path = responseBody.screenshot_path;
+    } catch (error) {
+      screenshot_path = false;
+    }
+
+    return screenshot_path;
   }
 
 }

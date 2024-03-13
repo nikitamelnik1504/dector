@@ -268,7 +268,7 @@
 
   androidEmulatorScreenshot.addEventListener('click', () => {
     try {
-      fetch(API_ADDRESS + '/api/getEmulatorScreenshot').then(result => window.open(result.url));
+      fetch(API_ADDRESS + '/api/emulator/screenshot').then(result => window.open(result.url));
     } catch (error) {
       console.error(error);
     }
