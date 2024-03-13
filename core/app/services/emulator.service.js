@@ -1,7 +1,7 @@
 const ANDROID_SERVER_ADDRESS = process.env.ANDROID_SERVER_ADDRESS;
 
 class EmulatorService {
-  getAndroidEmulator() {
+  getEmulator() {
     return new AndroidEmulator(ANDROID_SERVER_ADDRESS);
   }
 }

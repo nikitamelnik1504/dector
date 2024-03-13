@@ -190,21 +190,6 @@ class WhatsappService {
     return true;
   }
 
-  async checkAuth() {
-    await this.driver.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
-    await this.driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
-
-    if (await this.findElement('resourceId("com.whatsapp:id/next_button")', 6000)) {
-      return false;
-    }
-
-    if (await this.findElement('resourceId("com.whatsapp:id/eula_accept")', 6000)) {
-      return false;
-    }
-
-    return true;
-  }
-
   async findElement(element, timeout) {
     try {
       const selector = `android=new UiSelector().${element}`;

@@ -1,14 +1,14 @@
 const EmulatorService = require('../services/emulator.service');
 
-const emulatorService = new EmulatorService();
-
 async function status(req, res, next) {
-  const emulator = emulatorService.getAndroidEmulator();
+  const emulatorService = new EmulatorService();
+  const emulator = emulatorService.getEmulator();
   res.end(JSON.stringify({status: await emulator.getBootStatus()}));
 }
 
 async function screenshot(req, res, next){
-  const emulator = emulatorService.getAndroidEmulator();
+  const emulatorService = new EmulatorService();
+  const emulator = emulatorService.getEmulator();
   const screenshot = await emulator.getScreenshot();
 
   if (!screenshot) {

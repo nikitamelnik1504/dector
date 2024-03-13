@@ -162,7 +162,7 @@
     let status;
 
     try {
-      status = await fetch(API_ADDRESS + '/api/getWhatsappAuthStatus').then(response => response.json()).then(result => result.status)
+      status = await fetch(API_ADDRESS + '/api/chatter/whatsapp/authStatus').then(response => response.json()).then(result => result.status)
     } catch (error) {
       status = 'api error';
     }
@@ -194,7 +194,7 @@
 
   loadWhatsappAuthStatus();
   loadEmulatorStatus();
-  loadSpamMessage();
+  // loadSpamMessage();
 
   updateSpamMessageForm.addEventListener('submit', (event) => {
     event.preventDefault();
