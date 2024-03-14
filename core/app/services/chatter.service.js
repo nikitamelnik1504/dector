@@ -1,4 +1,5 @@
 const {remote} = require('webdriverio');
+const fs = require("fs").promises;
 
 const APPIUM_ANDROID_HOST = process.env.ANDROID_SERVER_APPIUM_HOST;
 const APPIUM_ANDROID_PORT = process.env.ANDROID_SERVER_APPIUM_PORT;
@@ -49,6 +50,8 @@ class AndroidWhatsappChatter {
     await this.whatsapp.pressEulaAcceptButtonOnTheWelcomeEulaScreen();
     await this.whatsapp.pressDotsButtonOnThePhoneNumberScreen();
     await this.whatsapp.pressLinkAsCompanionDeviceButtonOnThePhoneNumberScreen();
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+    return await this.whatsapp.screenshot(require.main.path + '/db', 'qr.png');
   }
 
   deauthenticate() {
@@ -133,6 +136,12 @@ class AndroidWhatsapp {
 
   async pressLinkAsCompanionDeviceButtonOnThePhoneNumberScreen() {
     return await this.elementClick('text("Link as companion device")', 5000);
+  }
+
+  async screenshot(path, name) {
+    let screenshotBuffer = Buffer.from(await this.appiumConnection.takeScreenshot(), 'base64');
+    await fs.writeFile(path + '/' + name, screenshotBuffer);
+    return path + '/' + name;
   }
 
   async getWelcomeEulaScreen() {

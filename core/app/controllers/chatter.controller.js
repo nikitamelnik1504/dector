@@ -10,8 +10,7 @@ async function authStatus(req, res, next) {
 async function auth(req, res, next) {
   const chatterService = new ChatterService();
   const chatter = await chatterService.getWhatsappChatter();
-  await chatter.authenticate();
-  res.end();
+  res.sendFile(await chatter.authenticate());
 }
 
 module.exports = {authStatus, auth};

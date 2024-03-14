@@ -220,23 +220,14 @@
 
     try {
       fetch(API_ADDRESS + '/api/chatter/whatsapp/auth', {method: 'POST'})
-        .then(response => response.json())
-        .then(data => {
-          console.log(data);
-
-          if (data === 'authenticated') {
-            whatsappDeauthenticateBtn.classList.remove('d-none');
-            whatsappAuthStatus.value = 'Authenticated';
-            qr_preview.innerHTML = `
-              <img src="${API_ADDRESS}/api/config/auth/qr/image">
-            `
-          } else if (data === 'not authenticated') {
-            whatsappAuthStatus.value = 'Not authenticated';
-            whatsappAuthenticateBtn.classList.remove('d-none');
-          } else if (data === 'spammer error') {
-            whatsappAuthStatus.value = 'Spammer Error';
-            whatsappAuthenticateBtn.classList.remove('d-none');
-          }
+        .then(response => response.blob())
+        .then(blob => {
+          let img = URL.createObjectURL(blob);
+          whatsappDeauthenticateBtn.classList.remove('d-none');
+          whatsappAuthStatus.value = 'Authenticated';
+          qr_preview.innerHTML = `
+              <img src="${img}">
+            `;
         });
     } catch (error) {
       whatsappAuthStatus.value = 'API Error';
