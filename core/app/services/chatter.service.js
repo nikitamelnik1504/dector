@@ -35,13 +35,20 @@ class AndroidWhatsappChatter {
   }
 
   async getAuthenticationStatus() {
+    // @todo Fix bug on active jobs running.
     await this.whatsapp.closeApp();
     await this.whatsapp.openApp();
 
     return !(await this.whatsapp.getWelcomeEulaScreen() || await this.whatsapp.getWelcomeLanguageScreen());
   }
 
-  authenticate() {
+  async authenticate() {
+    await this.whatsapp.closeApp();
+    await this.whatsapp.openApp();
+    await this.whatsapp.pressNextButtonOnTheWelcomeLanguageScreen();
+    await this.whatsapp.pressEulaAcceptButtonOnTheWelcomeEulaScreen();
+    await this.whatsapp.pressDotsButtonOnThePhoneNumberScreen();
+    await this.whatsapp.pressLinkAsCompanionDeviceButtonOnThePhoneNumberScreen();
   }
 
   deauthenticate() {
@@ -102,14 +109,46 @@ class AndroidWhatsapp {
 
   async openApp() {
     await this.appiumConnection.execute('mobile: activateApp', {appId: 'com.whatsapp'});
+
+    if (await this.getRomAlert()) {
+      await this.closeRomAlert();
+    }
   }
 
   async getWelcomeLanguageScreen() {
     return await this.findElement('resourceId("com.whatsapp:id/next_button")', 5000);
   }
 
+  async pressNextButtonOnTheWelcomeLanguageScreen() {
+    return await this.elementClick('resourceId("com.whatsapp:id/next_button")', 5000);
+  }
+
+  async pressEulaAcceptButtonOnTheWelcomeEulaScreen() {
+    return await this.elementClick('resourceId("com.whatsapp:id/eula_accept")', 5000);
+  }
+
+  async pressDotsButtonOnThePhoneNumberScreen() {
+    return await this.elementClick('resourceId("com.whatsapp:id/menuitem_overflow")', 5000);
+  }
+
+  async pressLinkAsCompanionDeviceButtonOnThePhoneNumberScreen() {
+    return await this.elementClick('text("Link as companion device")', 5000);
+  }
+
   async getWelcomeEulaScreen() {
     return await this.findElement('resourceId("com.whatsapp:id/eula_accept")', 5000);
+  }
+
+  async debugPageSource() {
+    console.log(await this.appiumConnection.getPageSource());
+  }
+
+  async getRomAlert() {
+    return await this.findElement('resourceId("com.whatsapp:id/alertTitle")', 5000);
+  }
+
+  async closeRomAlert() {
+    return await this.elementClick('resourceId("android:id/button2")', 5000);
   }
 
   async findElement(element, timeout) {
@@ -119,6 +158,17 @@ class AndroidWhatsapp {
       return await this.appiumConnection.$(selector);
     } catch {
       return false;
+    }
+  }
+
+  async elementClick(element, timeout) {
+    try {
+      const el = await this.findElement(element, timeout);
+      if (el !== null) {
+        await el.click();
+      }
+    } catch (err) {
+      console.log(`element ${element} undefined` + '' + err);
     }
   }
 

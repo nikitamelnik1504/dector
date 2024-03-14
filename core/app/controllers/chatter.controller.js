@@ -7,4 +7,11 @@ async function authStatus(req, res, next) {
   res.end(JSON.stringify({status}));
 }
 
-module.exports = {authStatus};
+async function auth(req, res, next) {
+  const chatterService = new ChatterService();
+  const chatter = await chatterService.getWhatsappChatter();
+  await chatter.authenticate();
+  res.end();
+}
+
+module.exports = {authStatus, auth};
