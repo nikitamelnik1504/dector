@@ -2,8 +2,6 @@ const express = require('express');
 const router = express.Router();
 
 // @todo Implement in 2.2.1 version.
-// /api/chatter/whatsapp/deauth [ POST ]
-// /api/chatter/whatsapp/spamMessage [ GET, POST ]
 // /api/job/loadInterestedStatusOfParsedClientsFromAutoria [ GET ]
 // /api/job/add [ POST ]
 // /api/job/get [ GET ]
