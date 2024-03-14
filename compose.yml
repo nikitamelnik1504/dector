@@ -30,18 +30,6 @@ services:
     tty: true
     volumes:
       - ./db:/app/db
-  spammer:
-    build: spammer
-    container_name: spammer
-    env_file:
-      - path: spammer/.env
-        required: true
-    ports:
-      - 3001:3000
-    volumes:
-      - ./db:/app/db
-    depends_on:
-      - android-server
   parser:
     build: parser
     container_name: parser
