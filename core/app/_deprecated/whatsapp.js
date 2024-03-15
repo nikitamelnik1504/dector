@@ -4,11 +4,6 @@ const router = express.Router();
 
 const service = new WhatsappService();
 
-router.post('/auth', async (req, res) => {
-  await service.auth();
-  res.send(true);
-});
-
 router.post('/runWhatsappSpammer', async (req, res) => {
   await service.runWhatsappSpammer(JSON.parse(req.body.clients), req.body.message).then(
     result => res.send(result)

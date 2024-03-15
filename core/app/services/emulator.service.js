@@ -41,6 +41,16 @@ class AndroidEmulator {
     return screenshot_path;
   }
 
+  async resetAppData(app_id) {
+    // @todo Implement app_id arg in 3.0.0 version.
+    try {
+      await fetch(this.address + '/whatsapp/resetData');
+    } catch (error) {
+      return false;
+    }
+    return true;
+  }
+
 }
 
 module.exports = EmulatorService;

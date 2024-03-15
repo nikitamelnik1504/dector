@@ -1,54 +1,7 @@
-const {remote} = require('webdriverio');
-const {clearInterval} = require('timers');
 const fs = require('fs');
-
-const APPIUM_ANDROID_HOST = process.env.ANDROID_SERVER_APPIUM_HOST;
-const APPIUM_ANDROID_PORT = process.env.ANDROID_SERVER_APPIUM_PORT;
 
 class WhatsappService {
   driver;
-
-  constructor() {
-    this.init();
-  }
-
-  async createSession() {
-    return await remote({
-      path: '/',
-      hostname: APPIUM_ANDROID_HOST,
-      port: +APPIUM_ANDROID_PORT,
-      capabilities: {
-        platformName: 'Android',
-        'appium:deviceName': 'Nexus 6',
-        'appium:appPackage': 'com.whatsapp',
-        'appium:appActivity': 'com.whatsapp.Main',
-        "appium:automationName": 'uiautomator2',
-        'appium:noReset': true,
-        'appium:fullReset': false,
-        'appium:newCommandTimeout': 0,
-        'appium:adbExecTimeout': 2147483647,
-        'appium:appWaitDuration': 0,
-        'appium:uiautomator2ServerLaunchTimeout': 6000000,
-        'appium:uiautomator2ServerInstallTimeout': 6000000
-      }
-    });
-  }
-
-  async init() {
-    // @todo Optimize self call.
-    try {
-      this.driver = await this.createSession();
-    } catch {
-      const interval = setInterval(async () => {
-        try {
-          this.driver = await this.createSession();
-          clearInterval(interval);
-        } catch {
-          console.error('Appium is not available from emulator container. Please wait...')
-        }
-      }, 30000);
-    }
-  }
 
   /**
    * @returns {Promise<[]>}
@@ -169,48 +122,6 @@ class WhatsappService {
     }
   }
 
-  async auth() {
-    await this.driver.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
-    await this.driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
-
-    if (await this.findElement('resourceId("com.whatsapp:id/next_button")', 10000)) {
-      await this.elClick('resourceId("com.whatsapp:id/next_button")');
-    }
-
-    if (await this.findElement('resourceId("com.whatsapp:id/eula_accept")', 10000)) {
-      await this.elClick('resourceId("com.whatsapp:id/eula_accept")');
-    }
-
-    await this.elClick('resourceId("com.whatsapp:id/menuitem_overflow")', 10000);
-    await this.elClick('text("Link as companion device")', 10000);
-
-    await new Promise((resolve) => setTimeout(resolve, 15000));
-    await this.screenshot(require.main.path + '/db', 'qr.png');
-
-    return true;
-  }
-
-  async findElement(element, timeout) {
-    try {
-      const selector = `android=new UiSelector().${element}`;
-      await this.driver.$(selector).waitForDisplayed({timeout: timeout});
-      return await this.driver.$(selector);
-    } catch {
-      return null;
-    }
-  }
-
-  async elClick(element, timeout) {
-    try {
-      const el = await this.findElement(element, timeout);
-      if (el !== null) {
-        await el.click();
-      }
-    } catch (err) {
-      console.log(`element ${element} undefined` + '' + err);
-    }
-  }
-
   async elSetValue(element, value, timeout) {
     try {
       const el = await this.findElement(element, timeout);
@@ -222,16 +133,6 @@ class WhatsappService {
     }
   }
 
-  async reloadApp() {
-    await this.driver.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
-    await this.driver.execute('mobile: activateApp', {appId: 'com.whatsapp'});
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-  }
-
-  async screenshot(path, name) {
-    let screenshotBuffer = Buffer.from(await this.driver.takeScreenshot(), 'base64');
-    fs.writeFileSync(path + '/' + name, screenshotBuffer);
-  }
 }
 
 function getFileData(path, callback) {

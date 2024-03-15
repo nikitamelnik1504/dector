@@ -14,24 +14,6 @@ let isAppiumStarted = false;
 
 class CoreService {
 
-  async getWhatsappAuthStatus() {
-    let status;
-
-    try {
-      const response = await fetch(SPAMMER_ADDRESS + '/whatsapp/checkAuth').then(result => result.json());
-      status = response.auth;
-    } catch (err) {
-      console.error('Error checking whatsapp auth status: ', err);
-      return 'spammer error';
-    }
-
-    let config = JSON.parse(await this.loadConfig());
-
-    await this.updateConfig(JSON.stringify({...config, auth: status}));
-
-    return status;
-  }
-
   async loadConfig() {
     return fs.readFile(CONFIG_FILE, {encoding: 'utf8'});
   }
@@ -72,28 +54,6 @@ class CoreService {
     }
   }
 
-  async runWhatsappAuthByQr() {
-    let authQrCode;
-
-    try {
-      authQrCode = await fetch(SPAMMER_ADDRESS + '/whatsapp/auth', {
-        method: 'POST',
-      });
-    } catch (err) {
-      console.log(`Error running Whatsapp auth qr code: ${err}`);
-      return 'spammer error';
-    }
-
-    let config = JSON.parse(await this.loadConfig());
-    await this.updateConfig(JSON.stringify({...config, auth: !!authQrCode ? 'authenticated' : 'not authenticated'}));
-
-    return !!authQrCode ? 'authenticated' : 'not authenticated';
-  }
-
-  getWhatsappAuthQrImagePath() {
-    return require.main.path + '/db/qr.png';
-  }
-
   async getWhatsappSpamMessage() {
     let config_file = JSON.parse(await this.loadConfig());
     return config_file.spam_message;
@@ -103,17 +63,6 @@ class CoreService {
     let config_file = JSON.parse(await this.loadConfig());
     config_file.spam_message = message;
     await this.updateConfig(JSON.stringify(config_file));
-  }
-
-  async logoutFromWhatsapp() {
-    await fetch(ANDROID_SERVER_ADDRESS + '/whatsapp/resetData')
-      .then(result => result.json())
-      .then(data => console.log(data));
-
-    const config = JSON.parse(await this.loadConfig());
-    await this.updateConfig(JSON.stringify({...config, auth: 'not authenticated'}));
-
-    return 'not authenticated';
   }
 
   async loadProcessQueueList() {
@@ -211,24 +160,6 @@ class CoreService {
         }, 60000)
       }
     });
-  }
-
-  async getEmulatorStatus() {
-    let status;
-
-    try {
-      const response = await fetch(ANDROID_SERVER_ADDRESS + '/status')
-        .then(result => result.json());
-      status = response.status;
-    } catch (error) {
-      status = 'emulator error';
-    }
-
-    return status;
-  }
-
-  async getEmulatorScreenshot() {
-    return (await fetch(ANDROID_SERVER_ADDRESS + '/screenshot').then(result => result.json())).screenshot_path;
   }
 }
 

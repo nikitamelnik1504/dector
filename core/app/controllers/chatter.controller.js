@@ -13,4 +13,11 @@ async function auth(req, res, next) {
   res.sendFile(await chatter.authenticate());
 }
 
-module.exports = {authStatus, auth};
+async function deauth(req, res, next) {
+  const chatterService = new ChatterService();
+  const chatter = await chatterService.getWhatsappChatter();
+  await chatter.deauthenticate();
+  res.end();
+}
+
+module.exports = {authStatus, auth, deauth};

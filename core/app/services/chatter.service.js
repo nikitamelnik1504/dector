@@ -1,17 +1,26 @@
 const {remote} = require('webdriverio');
 const fs = require("fs").promises;
 
+const EmulatorService = require("./emulator.service");
+
 const APPIUM_ANDROID_HOST = process.env.ANDROID_SERVER_APPIUM_HOST;
 const APPIUM_ANDROID_PORT = process.env.ANDROID_SERVER_APPIUM_PORT;
 
 class ChatterService {
+
+  emulatorService;
+
+  constructor() {
+    this.emulatorService = new EmulatorService();
+  }
+
   async getWhatsappChatter() {
     return AndroidWhatsappChatter.initialize({
       appium: {
         host: APPIUM_ANDROID_HOST,
         port: +APPIUM_ANDROID_PORT
       }
-    });
+    }, this.emulatorService.getEmulator());
   }
 }
 
@@ -19,11 +28,14 @@ class AndroidWhatsappChatter {
 
   whatsapp;
 
-  constructor(androidWhatsapp) {
+  androidEmulator;
+
+  constructor(androidWhatsapp, androidEmulator) {
     this.whatsapp = androidWhatsapp;
+    this.androidEmulator = androidEmulator;
   }
 
-  static async initialize(options = {appium: {host: '', port: 0}}) {
+  static async initialize(options = {appium: {host: '', port: 0}}, androidEmulator) {
     let androidWhatsapp;
 
     try {
@@ -32,7 +44,7 @@ class AndroidWhatsappChatter {
       return;
     }
 
-    return new AndroidWhatsappChatter(androidWhatsapp);
+    return new AndroidWhatsappChatter(androidWhatsapp, androidEmulator);
   }
 
   async getAuthenticationStatus() {
@@ -54,7 +66,9 @@ class AndroidWhatsappChatter {
     return await this.whatsapp.screenshot(require.main.path + '/db', 'qr.png');
   }
 
-  deauthenticate() {
+  async deauthenticate() {
+    await this.whatsapp.closeApp();
+    return await this.androidEmulator.resetAppData('com.whatsapp');
   }
 
   setChatMessage(message) {

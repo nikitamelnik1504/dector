@@ -235,22 +235,14 @@
     }
   })
 
-  whatsappDeauthenticateBtn.addEventListener('click', () => {
+  whatsappDeauthenticateBtn.addEventListener('click', async () => {
     whatsappDeauthenticateBtn.classList.add('d-none');
     whatsappAuthStatus.value = 'Please wait...';
 
     try {
-      fetch(API_ADDRESS + '/api/config/logout')
-        .then(response => response.json())
-        .then(data => {
-          if (data.auth === 'not authenticated') {
-            whatsappAuthenticateBtn.classList.remove('d-none');
-            whatsappAuthStatus.value = 'Not Authenticated';
-          } else {
-            whatsappAuthStatus.value = 'Authenticated';
-            whatsappDeauthenticateBtn.classList.remove('d-none');
-          }
-        });
+      await fetch(API_ADDRESS + '/api/chatter/whatsapp/deauth', {method: 'POST'});
+      whatsappAuthenticateBtn.classList.remove('d-none');
+      whatsappAuthStatus.value = 'Not Authenticated';
     } catch (error) {
       whatsappAuthStatus.value = 'Authenticated';
       console.error(`Still authenticated, because of: ${error}`);
