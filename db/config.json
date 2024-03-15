@@ -1,4 +1,7 @@
 {
-  "auth": false,
-  "spam_message": ""
+  "chatter": {
+    "whatsapp": {
+      "message": ""
+    }
+  }
 }

@@ -9,7 +9,6 @@ const router = express.Router();
 // router.get('/getWhatsappSpamMessage', apiController.getWhatsappSpamMessage);
 // router.get('/loadInterestedStatusOfParsedClientsFromAutoria', apiController.loadInterestedStatusOfParsedClientsFromAutoria); // @todo Convert to POST.
 // router.get('/config/get', apiController.loadConfig);
-// router.post('/config/message', apiController.setWhatsappSpamMessage);
 // router.get('/processing/get', apiController.loadProcessQueueList);
 // router.post('/processing/add', apiController.addParseJobToProcessQueue);
 

@@ -5,6 +5,7 @@ const EmulatorService = require("./emulator.service");
 
 const APPIUM_ANDROID_HOST = process.env.ANDROID_SERVER_APPIUM_HOST;
 const APPIUM_ANDROID_PORT = process.env.ANDROID_SERVER_APPIUM_PORT;
+const CONFIG_FILE = require.main.path + '/db/config.json';
 
 class ChatterService {
 
@@ -20,22 +21,23 @@ class ChatterService {
         host: APPIUM_ANDROID_HOST,
         port: +APPIUM_ANDROID_PORT
       }
-    }, this.emulatorService.getEmulator());
+    }, this.emulatorService.getEmulator(), CONFIG_FILE);
   }
 }
 
 class AndroidWhatsappChatter {
 
   whatsapp;
-
   androidEmulator;
+  configurationFilePath;
 
-  constructor(androidWhatsapp, androidEmulator) {
+  constructor(androidWhatsapp, androidEmulator, configurationFilePath) {
     this.whatsapp = androidWhatsapp;
     this.androidEmulator = androidEmulator;
+    this.configurationFilePath = configurationFilePath;
   }
 
-  static async initialize(options = {appium: {host: '', port: 0}}, androidEmulator) {
+  static async initialize(options = {appium: {host: '', port: 0}}, androidEmulator, configurationFilePath) {
     let androidWhatsapp;
 
     try {
@@ -44,7 +46,7 @@ class AndroidWhatsappChatter {
       return;
     }
 
-    return new AndroidWhatsappChatter(androidWhatsapp, androidEmulator);
+    return new AndroidWhatsappChatter(androidWhatsapp, androidEmulator, configurationFilePath);
   }
 
   async getAuthenticationStatus() {
@@ -71,7 +73,10 @@ class AndroidWhatsappChatter {
     return await this.androidEmulator.resetAppData('com.whatsapp');
   }
 
-  setChatMessage(message) {
+  async setChatMessage(message) {
+    const configJSON = JSON.parse(await fs.readFile(this.configurationFilePath, {encoding: 'utf8'}));
+    configJSON.chatter.whatsapp.message = message;
+    await fs.writeFile(this.configurationFilePath, JSON.stringify(configJSON), {encoding: 'utf8'});
   }
 
   getChatMessage() {

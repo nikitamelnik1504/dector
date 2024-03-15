@@ -203,15 +203,15 @@
       'message': whatsappSpamMessage.value,
     };
 
-    fetch(API_ADDRESS + '/api/config/message', {
+    fetch(API_ADDRESS + '/api/chatter/whatsapp/chatMessage', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(newMessage)
     })
-      .then(response => response.json())
-      .then(() => whatsappSpamMessage.value = newMessage.message);
+      // .then(response => response.json())
+      // .then(() => whatsappSpamMessage.value = newMessage.message);
   });
 
   whatsappAuthenticateBtn.addEventListener('click', () => {

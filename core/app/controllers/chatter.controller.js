@@ -20,4 +20,19 @@ async function deauth(req, res, next) {
   res.end();
 }
 
-module.exports = {authStatus, auth, deauth};
+async function chatMessage(req, res, next) {
+  const chatterService = new ChatterService();
+  const chatter = await chatterService.getWhatsappChatter();
+
+  if (req.method === 'POST') {
+    // @todo Implement middleware in 3.0.0 version.
+    await chatter.setChatMessage(req.body.message);
+    res.end();
+  }
+
+  if (req.method === 'GET') {
+    // chatter.getChatMessage();
+  }
+}
+
+module.exports = {authStatus, auth, deauth, chatMessage};

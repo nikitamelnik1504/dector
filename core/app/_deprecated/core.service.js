@@ -3,7 +3,6 @@ const fs = require("fs").promises;
 
 const SPAMMER_ADDRESS = process.env.SPAMMER_ADDRESS;
 const PARSER_ADDRESS = process.env.PARSER_ADDRESS;
-const ANDROID_SERVER_ADDRESS = process.env.ANDROID_SERVER_ADDRESS;
 
 const CLIENTS_FILE = require.main.path + '/db/clients.json';
 const CONFIG_FILE = require.main.path + '/db/config.json';
@@ -16,10 +15,6 @@ class CoreService {
 
   async loadConfig() {
     return fs.readFile(CONFIG_FILE, {encoding: 'utf8'});
-  }
-
-  async updateConfig(config) {
-    return fs.writeFile(CONFIG_FILE, config);
   }
 
   async loadInterestedStatusOfParsedClientsFromAutoria() {
@@ -57,12 +52,6 @@ class CoreService {
   async getWhatsappSpamMessage() {
     let config_file = JSON.parse(await this.loadConfig());
     return config_file.spam_message;
-  }
-
-  async setWhatsappSpamMessage(message) {
-    let config_file = JSON.parse(await this.loadConfig());
-    config_file.spam_message = message;
-    await this.updateConfig(JSON.stringify(config_file));
   }
 
   async loadProcessQueueList() {
