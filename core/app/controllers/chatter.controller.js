@@ -26,12 +26,11 @@ async function chatMessage(req, res, next) {
 
   if (req.method === 'POST') {
     // @todo Implement middleware in 3.0.0 version.
-    await chatter.setChatMessage(req.body.message);
-    res.end();
+    res.end(JSON.stringify({message: await chatter.setChatMessage(req.body.message)}));
   }
 
   if (req.method === 'GET') {
-    // chatter.getChatMessage();
+    res.end(JSON.stringify({message: await chatter.getChatMessage()}));
   }
 }
 

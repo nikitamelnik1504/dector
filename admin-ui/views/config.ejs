@@ -188,13 +188,13 @@
   }
 
   async function loadSpamMessage() {
-    const {spam_message} = await fetch(API_ADDRESS + '/api/getWhatsappSpamMessage').then(response => response.json())
-    whatsappSpamMessage.value = spam_message;
+    const {message} = await fetch(API_ADDRESS + '/api/chatter/whatsapp/chatMessage').then(response => response.json())
+    whatsappSpamMessage.value = message;
   }
 
   loadWhatsappAuthStatus();
   loadEmulatorStatus();
-  // loadSpamMessage();
+  loadSpamMessage();
 
   updateSpamMessageForm.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -210,8 +210,8 @@
       },
       body: JSON.stringify(newMessage)
     })
-      // .then(response => response.json())
-      // .then(() => whatsappSpamMessage.value = newMessage.message);
+      .then(response => response.json())
+      .then(() => whatsappSpamMessage.value = newMessage.message);
   });
 
   whatsappAuthenticateBtn.addEventListener('click', () => {

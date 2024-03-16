@@ -19,7 +19,7 @@ class ChatterService {
     return AndroidWhatsappChatter.initialize({
       appium: {
         host: APPIUM_ANDROID_HOST,
-        port: +APPIUM_ANDROID_PORT
+        port: APPIUM_ANDROID_PORT
       }
     }, this.emulatorService.getEmulator(), CONFIG_FILE);
   }
@@ -38,26 +38,24 @@ class AndroidWhatsappChatter {
   }
 
   static async initialize(options = {appium: {host: '', port: 0}}, androidEmulator, configurationFilePath) {
-    let androidWhatsapp;
-
-    try {
-      androidWhatsapp = await AndroidWhatsapp.initialize(options.appium.host, options.appium.port);
-    } catch (error) {
-      return;
-    }
-
-    return new AndroidWhatsappChatter(androidWhatsapp, androidEmulator, configurationFilePath);
+    return new AndroidWhatsappChatter(new AndroidWhatsapp(options.appium.host, options.appium.port), androidEmulator, configurationFilePath);
   }
 
   async getAuthenticationStatus() {
-    // @todo Fix bug on active jobs running.
+    await this.whatsapp.createAppiumSession();
+
     await this.whatsapp.closeApp();
     await this.whatsapp.openApp();
+    const status = !(await this.whatsapp.getWelcomeEulaScreen() || await this.whatsapp.getWelcomeLanguageScreen());
 
-    return !(await this.whatsapp.getWelcomeEulaScreen() || await this.whatsapp.getWelcomeLanguageScreen());
+    await this.whatsapp.closeAppiumSession();
+
+    return status;
   }
 
   async authenticate() {
+    await this.whatsapp.createAppiumSession();
+
     await this.whatsapp.closeApp();
     await this.whatsapp.openApp();
     await this.whatsapp.pressNextButtonOnTheWelcomeLanguageScreen();
@@ -65,11 +63,20 @@ class AndroidWhatsappChatter {
     await this.whatsapp.pressDotsButtonOnThePhoneNumberScreen();
     await this.whatsapp.pressLinkAsCompanionDeviceButtonOnThePhoneNumberScreen();
     await new Promise((resolve) => setTimeout(resolve, 10000));
-    return await this.whatsapp.screenshot(require.main.path + '/db', 'qr.png');
+    const screenshot_path = await this.whatsapp.screenshot(require.main.path + '/db', 'qr.png');
+
+    await this.whatsapp.closeAppiumSession();
+
+    return screenshot_path;
   }
 
   async deauthenticate() {
+    await this.whatsapp.createAppiumSession();
+
     await this.whatsapp.closeApp();
+
+    await this.whatsapp.closeAppiumSession();
+
     return await this.androidEmulator.resetAppData('com.whatsapp');
   }
 
@@ -77,9 +84,12 @@ class AndroidWhatsappChatter {
     const configJSON = JSON.parse(await fs.readFile(this.configurationFilePath, {encoding: 'utf8'}));
     configJSON.chatter.whatsapp.message = message;
     await fs.writeFile(this.configurationFilePath, JSON.stringify(configJSON), {encoding: 'utf8'});
+    return message;
   }
 
-  getChatMessage() {
+  async getChatMessage() {
+    const configJSON = JSON.parse(await fs.readFile(this.configurationFilePath, {encoding: 'utf8'}));
+    return configJSON.chatter.whatsapp.message;
   }
 
   sendMessage(phone_number) {
@@ -89,20 +99,23 @@ class AndroidWhatsappChatter {
 
 class AndroidWhatsapp {
 
-  appiumConnection;
+  appiumSession;
+  appiumSettings = {
+    hostname: null,
+    port: null
+  };
 
-  constructor(appiumConnection) {
-    this.appiumConnection = appiumConnection;
+  constructor(appium_hostname, appium_port) {
+    this.appiumSettings.hostname = appium_hostname;
+    this.appiumSettings.port = +appium_port;
   }
 
-  static async initialize(appium_hostname, appium_port) {
-    let appiumConnection;
-
+  async createAppiumSession() {
     try {
-      appiumConnection = await remote({
+      this.appiumSession = await remote({
         path: '/',
-        hostname: appium_hostname,
-        port: appium_port,
+        hostname: this.appiumSettings.hostname,
+        port: this.appiumSettings.port,
         capabilities: {
           platformName: 'Android',
           'appium:deviceName': 'Nexus 6',
@@ -118,19 +131,21 @@ class AndroidWhatsapp {
           'appium:uiautomator2ServerInstallTimeout': 6000000
         }
       });
+      // @todo Check for active session running by using AppiumDriver.getSessions().
     } catch (error) {
-      return;
     }
+  }
 
-    return new AndroidWhatsapp(appiumConnection);
+  async closeAppiumSession() {
+    return await this.appiumSession.deleteSession();
   }
 
   async closeApp() {
-    await this.appiumConnection.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
+    await this.appiumSession.execute('mobile: terminateApp', {appId: 'com.whatsapp'});
   }
 
   async openApp() {
-    await this.appiumConnection.execute('mobile: activateApp', {appId: 'com.whatsapp'});
+    await this.appiumSession.execute('mobile: activateApp', {appId: 'com.whatsapp'});
 
     if (await this.getRomAlert()) {
       await this.closeRomAlert();
@@ -158,7 +173,7 @@ class AndroidWhatsapp {
   }
 
   async screenshot(path, name) {
-    let screenshotBuffer = Buffer.from(await this.appiumConnection.takeScreenshot(), 'base64');
+    let screenshotBuffer = Buffer.from(await this.appiumSession.takeScreenshot(), 'base64');
     await fs.writeFile(path + '/' + name, screenshotBuffer);
     return path + '/' + name;
   }
@@ -168,7 +183,7 @@ class AndroidWhatsapp {
   }
 
   async debugPageSource() {
-    console.log(await this.appiumConnection.getPageSource());
+    console.log(await this.appiumSession.getPageSource());
   }
 
   async getRomAlert() {
@@ -182,8 +197,8 @@ class AndroidWhatsapp {
   async findElement(element, timeout) {
     try {
       const selector = `android=new UiSelector().${element}`;
-      await this.appiumConnection.$(selector).waitForDisplayed({timeout: timeout});
-      return await this.appiumConnection.$(selector);
+      await this.appiumSession.$(selector).waitForDisplayed({timeout: timeout});
+      return await this.appiumSession.$(selector);
     } catch {
       return false;
     }
