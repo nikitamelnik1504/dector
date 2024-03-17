@@ -49,11 +49,6 @@ class CoreService {
     }
   }
 
-  async getWhatsappSpamMessage() {
-    let config_file = JSON.parse(await this.loadConfig());
-    return config_file.spam_message;
-  }
-
   async loadProcessQueueList() {
     return await fs.readFile(PROCESS_FILE, 'utf8');
   }

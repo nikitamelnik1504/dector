@@ -6,7 +6,6 @@ const router = express.Router();
 // /api/job/add [ POST ]
 // /api/job/get [ GET ]
 
-// router.get('/getWhatsappSpamMessage', apiController.getWhatsappSpamMessage);
 // router.get('/loadInterestedStatusOfParsedClientsFromAutoria', apiController.loadInterestedStatusOfParsedClientsFromAutoria); // @todo Convert to POST.
 // router.get('/config/get', apiController.loadConfig);
 // router.get('/processing/get', apiController.loadProcessQueueList);

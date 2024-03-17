@@ -6,10 +6,6 @@ async function loadConfig(req, res, next) {
   res.end(await coreService.loadConfig())
 }
 
-async function getWhatsappSpamMessage(req, res, next) {
-  res.end(JSON.stringify({spam_message: await coreService.getWhatsappSpamMessage()}));
-}
-
 async function loadProcessQueueList(req, res, next) {
   res.json(await coreService.loadProcessQueueList());
 }
@@ -29,7 +25,6 @@ async function addParseJobToProcessQueue(req, res, next) {
 }
 
 module.exports = {
-  getWhatsappSpamMessage,
   loadInterestedStatusOfParsedClientsFromAutoria,
   loadConfig,
   loadProcessQueueList,
