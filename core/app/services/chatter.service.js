@@ -42,7 +42,11 @@ class AndroidWhatsappChatter {
   }
 
   async getAuthenticationStatus() {
-    await this.whatsapp.createAppiumSession();
+    try {
+      await this.whatsapp.createAppiumSession();
+    } catch (error) {
+      return;
+    }
 
     await this.whatsapp.closeApp();
     await this.whatsapp.openApp();
@@ -54,7 +58,11 @@ class AndroidWhatsappChatter {
   }
 
   async authenticate() {
-    await this.whatsapp.createAppiumSession();
+    try {
+      await this.whatsapp.createAppiumSession();
+    } catch (error) {
+      return;
+    }
 
     await this.whatsapp.closeApp();
     await this.whatsapp.openApp();
@@ -71,7 +79,11 @@ class AndroidWhatsappChatter {
   }
 
   async deauthenticate() {
-    await this.whatsapp.createAppiumSession();
+    try {
+      await this.whatsapp.createAppiumSession();
+    } catch (error) {
+      return;
+    }
 
     await this.whatsapp.closeApp();
 
@@ -111,6 +123,12 @@ class AndroidWhatsapp {
   }
 
   async createAppiumSession() {
+    if (this.isAnyAppiumSessionActive()) {
+      throw 'Error. Multiple sessions do not allowed!';
+    }
+
+    process.env.APPIUM_SESSION = 'active';
+
     try {
       this.appiumSession = await remote({
         path: '/',
@@ -131,13 +149,19 @@ class AndroidWhatsapp {
           'appium:uiautomator2ServerInstallTimeout': 6000000
         }
       });
-      // @todo Check for active session running by using AppiumDriver.getSessions().
     } catch (error) {
+      process.env.APPIUM_SESSION = '';
+      // @todo Throw error in 3.0.0 version.
     }
   }
 
+  isAnyAppiumSessionActive() {
+    return process.env.APPIUM_SESSION === 'active';
+  }
+
   async closeAppiumSession() {
-    return await this.appiumSession.deleteSession();
+    await this.appiumSession.deleteSession();
+    process.env.APPIUM_SESSION = '';
   }
 
   async closeApp() {
