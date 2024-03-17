@@ -45,7 +45,7 @@ class AndroidWhatsappChatter {
     try {
       await this.whatsapp.createAppiumSession();
     } catch (error) {
-      return;
+      return; // @todo Throw error in 3.0.0 version.
     }
 
     await this.whatsapp.closeApp();
@@ -61,7 +61,7 @@ class AndroidWhatsappChatter {
     try {
       await this.whatsapp.createAppiumSession();
     } catch (error) {
-      return;
+      return; // @todo Throw error in 3.0.0 version.
     }
 
     await this.whatsapp.closeApp();
@@ -82,7 +82,7 @@ class AndroidWhatsappChatter {
     try {
       await this.whatsapp.createAppiumSession();
     } catch (error) {
-      return;
+      return; // @todo Throw error in 3.0.0 version.
     }
 
     await this.whatsapp.closeApp();
