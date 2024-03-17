@@ -94,45 +94,6 @@ class WhatsappService {
     }
     // await driver.getPageSource(); # Get All Xml on the page
   }
-
-  async sendMessage(client_phone, message) {
-    if (await this.findElement('resourceId("com.whatsapp:id/fab")', 30000)) {
-      await this.elClick('resourceId("com.whatsapp:id/fab")', 30000);
-    } else {
-      await this.elClick('text("Send message")', 30000);
-    }
-
-    await this.elClick('resourceId("com.whatsapp:id/menuitem_search")', 30000);
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    await this.elClick('resourceId("com.whatsapp:id/search_src_text")', 30000);
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    await this.elSetValue('resourceId("com.whatsapp:id/search_src_text")', client_phone, 30000);
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    if (await this.findElement(`text("No results found for '${client_phone}'")`, 30000)) {
-      return false;
-    }
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    await this.elClick('resourceId("com.whatsapp:id/contactpicker_text_container")', 30000);
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    await this.elSetValue('resourceId("com.whatsapp:id/entry")', message, 30000);
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    if (await this.findElement('resourceId("com.whatsapp:id/send")', 30000)) {
-      await this.elClick('resourceId("com.whatsapp:id/send")', 30000);
-      return true;
-    }
-  }
-
-  async elSetValue(element, value, timeout) {
-    try {
-      const el = await this.findElement(element, timeout);
-      if (el !== null) {
-        await el.setValue(value);
-      }
-    } catch (err) {
-      console.log(`element ${element} undefined` + '' + err);
-    }
-  }
-
 }
 
 function getFileData(path, callback) {

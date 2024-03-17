@@ -104,7 +104,32 @@ class AndroidWhatsappChatter {
     return configJSON.chatter.whatsapp.message;
   }
 
-  sendMessage(phone_number) {
+  async sendMessage(phone_number) {
+    try {
+      await this.whatsapp.createAppiumSession();
+    } catch (error) {
+      return; // @todo Throw error in 3.0.0 version.
+    }
+
+    await this.whatsapp.openApp();
+
+    // @todo Implement auth status check in 3.0.0 version.
+
+    if (!await this.whatsapp.getChatsScreen()) {
+      return await this.whatsapp.closeAppiumSession();
+    }
+    await this.whatsapp.pressMessageButtonOnTheChatsScreen();
+    await this.whatsapp.pressSearchButtonOnTheSelectContactScreen();
+    await this.whatsapp.pressSearchFieldOnTheSelectContactScreen();
+    await this.whatsapp.setSearchFieldValueOnTheSelectContactScreen(phone_number);
+    if (!(await this.whatsapp.checkSearchResultOnTheSelectContactScreen(phone_number))) {
+      return await this.whatsapp.closeAppiumSession();
+    }
+    await this.whatsapp.pressSearchResultOnTheSelectContactScreen();
+    await this.whatsapp.setMessageFieldValueOnTheContactChatScreen(await this.getChatMessage());
+    await this.whatsapp.pressSendMessageButtonOnTheContactChatScreen();
+
+    await this.whatsapp.closeAppiumSession();
   }
 
 }
@@ -177,7 +202,13 @@ class AndroidWhatsapp {
   }
 
   async getWelcomeLanguageScreen() {
+    // @todo Implement screen open in 3.0.0 version.
     return await this.findElement('resourceId("com.whatsapp:id/next_button")', 5000);
+  }
+
+  async getChatsScreen() {
+    // @todo Implement screen open in 3.0.0 version.
+    return await this.findElement('resourceId("com.whatsapp:id/fab")', 5000);
   }
 
   async pressNextButtonOnTheWelcomeLanguageScreen() {
@@ -196,6 +227,38 @@ class AndroidWhatsapp {
     return await this.elementClick('text("Link as companion device")', 5000);
   }
 
+  async pressMessageButtonOnTheChatsScreen() {
+    return await this.elementClick('resourceId("com.whatsapp:id/fab")', 5000);
+  }
+
+  async pressSearchButtonOnTheSelectContactScreen() {
+    return await this.elementClick('resourceId("com.whatsapp:id/menuitem_search")', 5000);
+  }
+
+  async pressSearchFieldOnTheSelectContactScreen() {
+    return await this.elementClick('resourceId("com.whatsapp:id/search_src_text")', 5000);
+  }
+
+  async setSearchFieldValueOnTheSelectContactScreen(value) {
+    return await this.elementSetValue('resourceId("com.whatsapp:id/search_src_text")', value, 5000);
+  }
+
+  async checkSearchResultOnTheSelectContactScreen(value) {
+    return !(await this.findElement(`text("No results found for '${value}'")`, 5000));
+  }
+
+  async pressSearchResultOnTheSelectContactScreen() {
+    return await this.elementClick('resourceId("com.whatsapp:id/contactpicker_text_container")', 5000);
+  }
+
+  async setMessageFieldValueOnTheContactChatScreen(value) {
+    return await this.elementSetValue('resourceId("com.whatsapp:id/entry")', value, 5000);
+  }
+
+  async pressSendMessageButtonOnTheContactChatScreen() {
+    return await this.elementClick('resourceId("com.whatsapp:id/send")', 5000);
+  }
+
   async screenshot(path, name) {
     let screenshotBuffer = Buffer.from(await this.appiumSession.takeScreenshot(), 'base64');
     await fs.writeFile(path + '/' + name, screenshotBuffer);
@@ -203,6 +266,7 @@ class AndroidWhatsapp {
   }
 
   async getWelcomeEulaScreen() {
+    // @todo Implement screen open in 3.0.0 version.
     return await this.findElement('resourceId("com.whatsapp:id/eula_accept")', 5000);
   }
 
@@ -233,6 +297,17 @@ class AndroidWhatsapp {
       const el = await this.findElement(element, timeout);
       if (el !== null) {
         await el.click();
+      }
+    } catch (err) {
+      console.log(`element ${element} undefined` + '' + err);
+    }
+  }
+
+  async elementSetValue(element, value, timeout) {
+    try {
+      const el = await this.findElement(element, timeout);
+      if (el !== null) {
+        await el.setValue(value);
       }
     } catch (err) {
       console.log(`element ${element} undefined` + '' + err);
