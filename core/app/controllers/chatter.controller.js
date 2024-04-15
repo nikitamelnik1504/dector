@@ -34,4 +34,12 @@ async function chatMessage(req, res, next) {
   }
 }
 
-module.exports = {authStatus, auth, deauth, chatMessage};
+async function sendMessage(req, res, next) {
+  const chatterService = new ChatterService();
+  const chatter = await chatterService.getWhatsappChatter();
+
+  await chatter.sendMessage('0687726842');
+  res.end();
+}
+
+module.exports = {authStatus, auth, deauth, chatMessage, sendMessage};
