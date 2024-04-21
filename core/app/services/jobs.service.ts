@@ -1,0 +1,145 @@
+const fs = require("fs").promises;
+const USERS_FILE = require.main.path + '/db/users.json';
+const JOBS_FILE = require.main.path + '/db/jobs.json';
+
+const ChatterService = require('chatter.service');
+
+class JobsService {
+
+  static async initialize() {
+    const service = new JobsService();
+    await service.loadJobsForAllUsers();
+    return service;
+  }
+
+  protected async loadJobsForAllUsers(){
+    const users = JSON.parse(await fs.readFile(USERS_FILE, {encoding: 'utf8'}));
+
+    for (const user of users) {
+      (new JobsManager(user)).runJobs();
+    }
+  }
+
+  addAutoRiaWhatsappTarasJob(userId, config) {
+    const job = new AutoriaWhatsappTarasJob();
+
+    // @todo Build job here...
+
+    (new JobsManager(userId)).addJob(job);
+  }
+
+}
+
+class JobsManager {
+
+  userId;
+
+  constructor(userId) {
+    this.userId = userId;
+  }
+
+  async addJob(job: Job) {
+    const jobs = JSON.parse(await fs.readFile(JOBS_FILE, {encoding: 'utf8'}));
+    // @todo Implement job type in 3.0.0 version.
+    jobs.push({ config: job.config, user: this.userId, status: 0});
+    await fs.writeFile(JOBS_FILE, JSON.stringify(jobs), {encoding: 'utf8'})
+
+    // @todo IF JOB WITH 0 STATUS MATCHES ONLY 1 TIME - EXECUTE runJobs() (cause jobs is not running).
+    if (true) {
+      this.runJobs();
+    }
+  }
+
+  getJob(id) {
+  }
+
+  async runJobs() {
+    const jobs = JSON.parse(await fs.readFile(JOBS_FILE, {encoding: 'utf8'}));
+    // @todo Implement jobs filtering by the user id in 3.0.0 version.
+    for (const job of jobs) {
+      if (job.status === 0) {
+        // @todo Implement job type check in 3.0.0 version.
+        await (new AutoriaWhatsappTarasJob(job.config)).run();
+        // @todo Promise.then() implementation ?
+        return await this.runJobs();
+      }
+    }
+  }
+
+}
+
+interface JobInterface {
+  run();
+}
+
+abstract class Job implements JobInterface {
+
+  abstract config;
+
+  abstract run();
+}
+
+class AutoriaWhatsappTarasJob extends Job {
+
+  static schema = {
+    transport_type: null,
+    transport_brand: null,
+    transport_year_from: null,
+    transport_year_to: null,
+    offer_sort_by: null,
+    offer_date_published_before: null,
+    offer_status: null,
+    offers_count_per_page: null
+  };
+
+  config;
+
+  constructor(config?) {
+    super();
+    this.config = config ? config : AutoriaWhatsappTarasJob.schema;
+  }
+
+  setTransportType(type: string) {
+    this.config.transport_type = type;
+  }
+
+  setTransportBrand(brand: string) {
+    this.config.transport_brand = brand;
+  }
+
+  setTransportMinYear(year: number) {
+    this.config.transport_year_from = year;
+  }
+
+  setTransportMaxYear(year: number) {
+    this.config.transport_year_to = year;
+  }
+
+  setOfferSortType(sort_type: string) {
+    this.config.offer_sort_by = sort_type;
+  }
+
+  setOfferDatePublishedBefore(date_before: string) {
+    this.config.offer_date_published_before = date_before;
+  }
+
+  setOfferStatus(status: string) {
+    this.config.offer_status = status;
+  }
+
+  setOffersCountPerPage(count: number) {
+    this.config.offers_count_per_page = count;
+  }
+
+  run() {
+    const parser = '';
+
+    // @todo Replace 0 user id by real in 3.0.0 version.
+    const chatter = (new ChatterService()).getWhatsappChatter(0);
+
+    const phones = parser.ParsePhoneNumbersFromSearch();
+    chatter.sendMessage('dd', phones)
+  }
+}
+
+module.exports = {JobsService}

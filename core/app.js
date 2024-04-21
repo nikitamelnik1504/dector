@@ -9,6 +9,10 @@ app.use(express.json());
 const routes = require('./app/routes');
 app.use('/', routes)
 
+const jobsService = await JobsService.initialize();
+
 app.listen(3000, () => {
   console.log('Core node app has been started.');
 });
+
+module.exports = {jobsService}

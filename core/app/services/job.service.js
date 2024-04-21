@@ -1,9 +1,0 @@
-class JobService {
-
-  addJob() {
-  }
-
-  runJobs() {
-  }
-
-}
