@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors')
+const JobsService = require("./app/services/jobs.service");
 
 const app = express();
 

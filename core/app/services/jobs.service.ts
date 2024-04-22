@@ -89,7 +89,8 @@ class AutoriaWhatsappTarasJob extends Job {
     offer_sort_by: null,
     offer_date_published_before: null,
     offer_status: null,
-    offers_count_per_page: null
+    offers_count_per_page: null,
+    message_to_seller: null
   };
 
   config;
@@ -131,15 +132,17 @@ class AutoriaWhatsappTarasJob extends Job {
     this.config.offers_count_per_page = count;
   }
 
+  setMessageToSeller(message: string) {
+    this.config.message_to_seller = message;
+  }
+
   run() {
-    const parser = '';
+    // @todo Replace 0 user id by real in 3.0.0 version.
+    const parser = (new ParserService().getAutoriaParser(0));
 
     // @todo Replace 0 user id by real in 3.0.0 version.
     const chatter = (new ChatterService()).getWhatsappChatter(0);
-
-    const phones = parser.ParsePhoneNumbersFromSearch();
-    chatter.sendMessage('dd', phones)
   }
 }
 
-module.exports = {JobsService}
+module.exports = JobsService
