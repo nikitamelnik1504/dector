@@ -6,7 +6,7 @@ const APPIUM_ANDROID_PORT = process.env.ANDROID_SERVER_APPIUM_PORT;
 const CONFIG_FILE = require.main.path + '/db/config.json';
 
 class ChatterService {
-    async getWhatsappChatter(userId) {
+    getWhatsappChatter(userId) {
         return new WhatsappAndroidChatter(userId);
     }
 }

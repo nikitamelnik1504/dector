@@ -11,7 +11,12 @@ class ParserService {
 
 class ApiCommunicator {
 
-  static servers = [];
+  static servers = [
+    {
+      host: 'parser', // @todo Move to the env file.
+      userId: 0
+    }
+  ];
 
   userId;
 
@@ -19,14 +24,21 @@ class ApiCommunicator {
     this.userId = userId;
   }
 
-  getApiAgent() {
-    // @todo Match server from PuppeteerCommunicator.servers.
-    return new AutoriaApiAgent({host: undefined});
+  getApi() {
+    // @todo Match server from ApiCommunicator.servers.
+    return new AutoriaParserApi({host: ApiCommunicator.servers[0].host});
   }
 
 }
 
-class AutoriaApiAgent {
+class AutoriaParserApi {
+
+  host;
+
+  constructor(settings: {host: string}) {
+    this.host = settings.host;
+  }
+
 }
 
 class AutoriaParser {
@@ -37,7 +49,8 @@ class AutoriaParser {
     this.apiCommunicator = new ApiCommunicator(userId);
   }
 
-  getSellersPhoneNumbers(data) {
+  async getSellersPhoneNumbers(data) {
+    const api = this.apiCommunicator.getApi();
   }
 
 }

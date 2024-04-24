@@ -3,6 +3,7 @@ const USERS_FILE = require.main.path + '/db/users.json';
 const JOBS_FILE = require.main.path + '/db/jobs.json';
 
 const ChatterService = require('chatter.service');
+const ParserService = require('parser.service');
 
 class JobsService {
 
@@ -136,12 +137,19 @@ class AutoriaWhatsappTarasJob extends Job {
     this.config.message_to_seller = message;
   }
 
-  run() {
+  async run() {
     // @todo Replace 0 user id by real in 3.0.0 version.
     const parser = (new ParserService().getAutoriaParser(0));
-
     // @todo Replace 0 user id by real in 3.0.0 version.
     const chatter = (new ChatterService()).getWhatsappChatter(0);
+
+    const phone_numbers = parser.getSellersPhoneNumbers(this.config);
+
+    for (const phone_number of phone_numbers) {
+      // @todo Implement message arg in 3.0.0 version.
+      await chatter.sendMessage(phone_number);
+    }
+
   }
 }
 
