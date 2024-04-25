@@ -4,7 +4,7 @@
  */
 
 class ParserService {
-  getAutoriaParser(userId) {
+  getAutoriaParser(userId: number) {
     return new AutoriaParser(userId);
   }
 }
@@ -20,7 +20,7 @@ class ApiCommunicator {
 
   userId;
 
-  constructor(userId) {
+  constructor(userId: number) {
     this.userId = userId;
   }
 
@@ -39,18 +39,38 @@ class AutoriaParserApi {
     this.host = settings.host;
   }
 
+  /**
+   * @todo Replace by proper name.
+   */
+  async parseSearch(data: unknown) {
+    try {
+      await fetch('http://' + this.host + '/autoria/parseSearch', {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      })
+    } catch (error) {
+      console.log(`Error executing the request: ${error}`);
+    }
+
+  }
+
 }
 
 class AutoriaParser {
 
   apiCommunicator;
 
-  constructor(userId) {
+  constructor(userId: number) {
     this.apiCommunicator = new ApiCommunicator(userId);
   }
 
-  async getSellersPhoneNumbers(data) {
+  async getSellersPhoneNumbers(data: unknown) {
     const api = this.apiCommunicator.getApi();
+    const response =  api.parseSearch(data);
   }
 
 }

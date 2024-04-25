@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "module": "commonjs",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "./dist",
+    "moduleDetection": "force",
+    "types": ["node", "@wdio/globals/types", "webdriverio"]
+  },
+  "include": ["app.ts", "app/**/*.ts"],
+  "exclude": ["node_modules"]
+}

@@ -92,59 +92,6 @@ class CoreService {
     });
   }
 
-  async startProcessQueue() {
-    await getFileData(PROCESS_FILE, async (json) => {
-      if (json.indexOf('parsing') !== -1) {
-        const data = JSON.parse(json);
-
-        for (const element of data) {
-          if (element.status === 'parsing') {
-            try {
-              await fetch(PARSER_ADDRESS + '/autoria/parseSearch', {
-                method: 'POST',
-                headers: {
-                  'Accept': 'application/json',
-                  'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(element)
-              })
-              console.log('PARSING COMPLETED');
-              element.status = 'sending';
-            } catch (error) {
-              console.log(`Error executing the request: ${error}`);
-            }
-          }
-        }
-        setFileData(PROCESS_FILE, data);
-        console.log('puppeteer close');
-        await this.startProcessQueue();
-      } else {
-        if (!isAppiumStarted) {
-          getFileData(require.main.path + '/db/clients.json', async (json) => {
-            const data = JSON.parse(json);
-            const filteredData = data.filter(process => process.status === 'sending');
-            isAppiumStarted = true;
-            await fetch(SPAMMER_ADDRESS + '/whatsapp/runWhatsappSpammer', {
-              method: 'POST',
-              headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify({
-                clients: JSON.stringify(filteredData),
-                message: await this.getWhatsappSpamMessage()
-              })
-            });
-            isAppiumStarted = false;
-          });
-        }
-
-        setInterval(async () => {
-          this.startProcessQueue();
-        }, 60000)
-      }
-    });
-  }
 }
 
 module.exports = CoreService;

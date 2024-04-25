@@ -1,15 +1,15 @@
-const EmulatorService = require('../services/emulator.service');
+const ChatterService = require('../services/chatter.service');
 
 async function status(req, res, next) {
-  const emulatorService = new EmulatorService();
-  const emulator = emulatorService.getEmulator();
-  res.end(JSON.stringify({status: await emulator.getBootStatus()}));
+  const chatterService = new ChatterService();
+  const androidCommunicator = (await chatterService.getWhatsappChatter(req.body.userId)).androidCommunicator;
+  res.end(JSON.stringify({status: androidCommunicator.startDeviceAgent().getBootStatus()}));
 }
 
 async function screenshot(req, res, next){
-  const emulatorService = new EmulatorService();
-  const emulator = emulatorService.getEmulator();
-  const screenshot = await emulator.getScreenshot();
+  const chatterService = new ChatterService();
+  const androidCommunicator = (await chatterService.getWhatsappChatter(req.body.userId)).androidCommunicator;
+  const screenshot = await androidCommunicator.startDeviceAgent().getScreenshot();
 
   if (!screenshot) {
     res.end(JSON.stringify({error: 'Emulator error'}))

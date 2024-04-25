@@ -1,9 +1,9 @@
 const fs = require("fs").promises;
-const USERS_FILE = require.main.path + '/db/users.json';
-const JOBS_FILE = require.main.path + '/db/jobs.json';
+const USERS_FILE = require.main?.path + '/db/users.json';
+const JOBS_FILE = require.main?.path + '/db/jobs.json';
 
-const ChatterService = require('chatter.service');
-const ParserService = require('parser.service');
+const ChatterService = require('./chatter.service');
+const ParserService = require('./parser.service');
 
 class JobsService {
 
@@ -21,12 +21,12 @@ class JobsService {
     }
   }
 
-  addAutoRiaWhatsappTarasJob(userId, config) {
+  addAutoRiaWhatsappTarasJob(userId: number, config: any) {
     const job = new AutoriaWhatsappTarasJob();
-
-    // @todo Build job here...
-
-    (new JobsManager(userId)).addJob(job);
+    console.log('YEEEEEEAAAAH!');
+    // // @todo Build job here...
+    //
+    // (new JobsManager(userId)).addJob(job);
   }
 
 }
@@ -35,7 +35,7 @@ class JobsManager {
 
   userId;
 
-  constructor(userId) {
+  constructor(userId: number) {
     this.userId = userId;
   }
 
@@ -51,16 +51,21 @@ class JobsManager {
     }
   }
 
-  getJob(id) {
+  getJob(id: unknown) {
   }
 
-  async runJobs() {
+  async runJobs(): Promise<void> {
     const jobs = JSON.parse(await fs.readFile(JOBS_FILE, {encoding: 'utf8'}));
     // @todo Implement jobs filtering by the user id in 3.0.0 version.
     for (const job of jobs) {
       if (job.status === 0) {
         // @todo Implement job type check in 3.0.0 version.
         await (new AutoriaWhatsappTarasJob(job.config)).run();
+
+        job.status = 1;
+
+        await fs.writeFile(JOBS_FILE, JSON.stringify(jobs),{encoding: 'utf8'});
+
         // @todo Promise.then() implementation ?
         return await this.runJobs();
       }
@@ -70,14 +75,14 @@ class JobsManager {
 }
 
 interface JobInterface {
-  run();
+  run(): void;
 }
 
 abstract class Job implements JobInterface {
 
-  abstract config;
+  abstract config: any;
 
-  abstract run();
+  abstract run(): void;
 }
 
 class AutoriaWhatsappTarasJob extends Job {
@@ -96,7 +101,7 @@ class AutoriaWhatsappTarasJob extends Job {
 
   config;
 
-  constructor(config?) {
+  constructor(config?: any) {
     super();
     this.config = config ? config : AutoriaWhatsappTarasJob.schema;
   }
@@ -143,7 +148,7 @@ class AutoriaWhatsappTarasJob extends Job {
     // @todo Replace 0 user id by real in 3.0.0 version.
     const chatter = (new ChatterService()).getWhatsappChatter(0);
 
-    const phone_numbers = parser.getSellersPhoneNumbers(this.config);
+    const phone_numbers = await parser.getSellersPhoneNumbers(this.config);
 
     for (const phone_number of phone_numbers) {
       // @todo Implement message arg in 3.0.0 version.
