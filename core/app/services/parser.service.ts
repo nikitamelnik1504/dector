@@ -83,17 +83,6 @@ class AutoriaParser {
 module.exports = ParserService;
 
 //     document.querySelectorAll('input').forEach(el => {
-//         if (el.getAttribute('type') === 'search' && el.value !== '') {
-//             const allAttributesText = 'input' + enumElements(el);
-//             const label = 'label' + enumElements(el.nextElementSibling);
-//             const obj = {
-//                 'value': el.value,
-//                 'element': allAttributesText,
-//                 'label': label
-//             };
-//             data.search.push(obj);
-//         }
-//
 //         if (el.getAttribute('type') === 'radio') {
 //             if (el.checked) {
 //                 const idAttribute = '#' + el.getAttribute('id');
@@ -119,16 +108,3 @@ module.exports = ParserService;
 //     });
 //     const json = JSON.stringify(data);
 //
-// function enumElements(el) {
-//     let attributes = el.attributes;
-//     const attributeTexts = [];
-//     for (let i = 0; i < attributes.length; i++) {
-//         const attribute = attributes[i];
-//         const attributeName = attribute.name;
-//         const attributeValue = attribute.value;
-//
-//         const attributeText = attributeName + '="' + attributeValue + '"';
-//         attributeTexts.push(attributeText);
-//     }
-//     return '[' + attributeTexts.join('][') + ']';
-// }

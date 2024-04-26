@@ -1,4 +1,4 @@
-const ChatterService = require('../services/chatter.service');
+const { ChatterService } = require('../services/chatter.service');
 
 async function status(req, res, next) {
   const chatterService = new ChatterService();

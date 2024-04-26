@@ -7,6 +7,16 @@ const APPIUM_ANDROID_HOST = process.env.ANDROID_SERVER_APPIUM_HOST;
 const APPIUM_ANDROID_PORT = process.env.ANDROID_SERVER_APPIUM_PORT;
 const CONFIG_FILE = require.main?.path + '/db/config.json';
 
+class ChatterError extends Error {
+
+  statusCode;
+
+  constructor(message: string, statusCode: number) {
+    super(message)
+    this.statusCode = statusCode
+  }
+}
+
 class ChatterService {
   getWhatsappChatter(userId: number) {
     return new WhatsappAndroidChatter(userId);
@@ -284,6 +294,7 @@ class AndroidDeviceAgent {
         hostname,
         port,
         capabilities: {
+          platformName: 'Android',
           'appium:deviceName': 'Nexus 6',
           'appium:appPackage': appPackage,
           'appium:appActivity': appActivity,
@@ -401,7 +412,7 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
     if (!await appAgent.getChatsScreen()) {
       await deviceAgent.stopAppAgent();
       this.androidCommunicator.stopDeviceAgent();
-      return;
+      throw new ChatterError('Author is not authorized.', 0);
     }
 
     await appAgent.pressMessageButtonOnTheChatsScreen();
@@ -411,7 +422,7 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
     if (!(await appAgent.checkSearchResultOnTheSelectContactScreen(<string>this.receiver))) {
       await deviceAgent.stopAppAgent();
       this.androidCommunicator.stopDeviceAgent();
-      return;
+      throw new ChatterError('Contact: ' + this.receiver + ' is not found in Whatsapp.', 1);
     }
     await appAgent.pressSearchResultOnTheSelectContactScreen();
     await appAgent.setMessageFieldValueOnTheContactChatScreen(<string>this.message);
@@ -431,5 +442,4 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
 
 }
 
-
-module.exports = ChatterService;
+module.exports = { ChatterService, ChatterError };
