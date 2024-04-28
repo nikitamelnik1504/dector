@@ -2,7 +2,7 @@ const {ChatterService, ChatterError} = require('../services/chatter.service');
 
 async function authStatus(req, res, next) {
   if (req.query.userId === undefined) {
-    res.end(JSON.stringify({error: 'Error. Missing userId arg in the request.'}));
+    res.json({error: 'Error. Missing userId arg in the request.'});
     return;
   }
 
@@ -10,17 +10,17 @@ async function authStatus(req, res, next) {
   const chatter = chatterService.getWhatsappChatter(+req.query.userId);
 
   try {
-    res.end(JSON.stringify({status: await chatter.getAuthorAuthorizationStatus() ? 'authenticated' : 'not authenticated'}));
+    res.json({status: await chatter.getAuthorAuthorizationStatus() ? 'authenticated' : 'not authenticated'});
   } catch (error) {
     if (error instanceof ChatterError && error.statusCode === 31) {
-      res.end(JSON.stringify({status: 'device_is_busy'}));
+      res.json({status: 'device_is_busy'});
     }
   }
 }
 
 async function auth(req, res, next) {
   if (req.body.userId === undefined) {
-    res.end(JSON.stringify({error: 'Error. Missing userId arg in the request.'}));
+    res.json({error: 'Error. Missing userId arg in the request.'});
     return;
   }
 
@@ -30,13 +30,13 @@ async function auth(req, res, next) {
   try {
     res.sendFile(await chatter.authorizeAuthor());
   } catch (error) {
-    res.end(JSON.stringify({error: error.message}));
+    res.json({error: error.message});
   }
 }
 
 async function deauth(req, res, next) {
   if (req.body.userId === undefined) {
-    res.end(JSON.stringify({error: 'Error. Missing userId arg in the request.'}));
+    res.json({error: 'Error. Missing userId arg in the request.'});
     return;
   }
 
@@ -48,7 +48,7 @@ async function deauth(req, res, next) {
 
 async function sendMessage(req, res, next) {
   if (req.body.userId === undefined) {
-    res.end(JSON.stringify({error: 'Error. Missing userId arg in the request.'}));
+    res.json({error: 'Error. Missing userId arg in the request.'});
     return;
   }
 
