@@ -186,6 +186,9 @@
     try {
       fetch(API_ADDRESS + '/api/chatter/whatsapp/auth', {
         method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
         body: JSON.stringify({
           userId: 0
         })
@@ -212,6 +215,9 @@
     try {
       await fetch(API_ADDRESS + '/api/chatter/whatsapp/deauth', {
         method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
         body: JSON.stringify({
           userId: 0
         })
@@ -226,7 +232,9 @@
 
   androidEmulatorScreenshot.addEventListener('click', () => {
     try {
-      fetch(API_ADDRESS + '/api/emulator/screenshot').then(result => window.open(result.url));
+      fetch(API_ADDRESS + '/api/emulator/screenshot?' + new URLSearchParams({
+        userId: 0
+      })).then(result => window.open(result.url));
     } catch (error) {
       console.error(error);
     }
