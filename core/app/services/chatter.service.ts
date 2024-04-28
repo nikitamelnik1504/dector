@@ -5,7 +5,8 @@ const fs = require("fs").promises;
 
 const APPIUM_ANDROID_HOST = process.env.ANDROID_SERVER_APPIUM_HOST;
 const APPIUM_ANDROID_PORT = process.env.ANDROID_SERVER_APPIUM_PORT;
-const CONFIG_FILE = require.main?.path + '/db/config.json';
+
+const APPIUM_HOSTS_FILE = require.main?.path + '/files/appium.json';
 
 class ChatterError extends Error {
 
@@ -215,10 +216,42 @@ class AndroidDeviceAgent {
     'Whatsapp': WhatsappAndroidAppAgent,
   };
 
+  /**
+   * Single-thread appium connection implementation.
+   *
+   * @todo Move to the separate method in 3.0.0 version.
+   * @todo Implement port in 3.0.0 version.
+   * @todo Implement multi-users in 3.0.0 version.
+   */
+  async getAppiumAvailabilityStatus(): Promise<boolean> {
+    const appiumHosts = JSON.parse(await fs.readFile(APPIUM_HOSTS_FILE, {encoding: 'utf-8'}));
+    const currentAppiumHost = appiumHosts.filter((value: any, index: number) => {
+      return value.host === this.emulator.host ? value : false;
+    })[0];
+
+    return currentAppiumHost.status === 'inactive';
+  }
+
+  async setAppiumAvailabilityStatus(status: boolean) {
+    const appiumHosts = JSON.parse(await fs.readFile(APPIUM_HOSTS_FILE, {encoding: 'utf-8'}));
+    let currentAppiumHostIndex: number | false = false;
+    appiumHosts.filter((value: any, index: number) => {
+      currentAppiumHostIndex = value.host === this.emulator.host ? index : false;
+    })
+    appiumHosts[<number>(<unknown>currentAppiumHostIndex)].status = status ? 'inactive' : 'active'
+    await fs.writeFile(APPIUM_HOSTS_FILE, JSON.stringify(appiumHosts), {encoding: 'utf-8'});
+  }
+
   async startAppAgent(appName: string): Promise<WhatsappAndroidAppAgent> {
     if (!(appName in AndroidDeviceAgent.appAgents)) {
       throw 'Missing agent for the current app.'
     }
+
+    if (!(await this.getAppiumAvailabilityStatus())) {
+      throw new ChatterError('Error! Cannot start app agent now because it is busy.', 31);
+    }
+
+    await this.setAppiumAvailabilityStatus(false);
 
     try {
       const appiumSession = await this.createAppiumSession({
@@ -227,10 +260,9 @@ class AndroidDeviceAgent {
         appPackage: AndroidDeviceAgent.appAgents[appName].appPackage,
         appActivity: AndroidDeviceAgent.appAgents[appName].appActivity
       });
-      // @todo Please implement busy appium logic here...
 
       const appAgent = new AndroidDeviceAgent.appAgents[appName]();
-      appAgent.setAppiumSession(appiumSession);
+      appAgent.setAppiumSession(<WebdriverIO.Browser>appiumSession);
       return this.appAgent = appAgent;
     } catch (error) {
       throw error;
@@ -239,6 +271,7 @@ class AndroidDeviceAgent {
 
   async stopAppAgent() {
     await this.closeAppiumSession(<WebdriverIO.Browser>this.appAgent?.getAppiumSession());
+    await this.setAppiumAvailabilityStatus(true);
     this.appAgent = undefined;
   }
 
@@ -284,7 +317,12 @@ class AndroidDeviceAgent {
                                       port,
                                       appPackage,
                                       appActivity
-                                    }: { hostname: string, port: number, appPackage: string, appActivity: string }) {
+                                    }: {
+    hostname: string,
+    port: number,
+    appPackage: string,
+    appActivity: string
+  }): Promise<WebdriverIO.Browser | undefined> {
     let session;
 
     try {
@@ -336,9 +374,14 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
 
     try {
       deviceAgent = this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
-      appAgent = await deviceAgent.startAppAgent('Whatsapp');
-    } catch (error) {
+    } catch (error) { // @todo Implement DeviceAgent error type in 3.0.0.
       return; // @todo Throw error in 3.0.0 version.
+    }
+
+    try {
+      appAgent = await deviceAgent.startAppAgent('Whatsapp');
+    } catch (error) { // @todo Implement AppAgent error type in 3.0.0.
+      throw error;
     }
 
     await appAgent.closeApp();
@@ -442,4 +485,4 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
 
 }
 
-module.exports = { ChatterService, ChatterError };
+module.exports = {ChatterService, ChatterError};

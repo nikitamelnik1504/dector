@@ -1,4 +1,4 @@
-const { ChatterService } = require('../services/chatter.service');
+const {ChatterService, ChatterError} = require('../services/chatter.service');
 
 async function authStatus(req, res, next) {
   if (req.query.userId === undefined) {
@@ -7,8 +7,18 @@ async function authStatus(req, res, next) {
   }
 
   const chatterService = new ChatterService();
-  const chatter = await chatterService.getWhatsappChatter(+req.query.userId);
-  const status = await chatter.getAuthorAuthorizationStatus() ? 'authenticated' : 'not authenticated'; // @todo Handle throw in 3.0.0 version.
+  const chatter = chatterService.getWhatsappChatter(+req.query.userId);
+  let status;
+
+  try {
+    status = await chatter.getAuthorAuthorizationStatus() ? 'authenticated' : 'not authenticated';
+  } catch (error) {
+    if (error instanceof ChatterError && error.statusCode === 31) {
+      res.end(JSON.stringify({status: 'device_is_busy'}));
+      return;
+    }
+  }
+
   res.end(JSON.stringify({status}));
 }
 
