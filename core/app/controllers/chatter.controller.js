@@ -41,8 +41,8 @@ async function deauth(req, res, next) {
   }
 
   const chatterService = new ChatterService();
-  const chatter = await chatterService.getWhatsappChatter();
-  await chatter.deauthenticate(); // @todo Handle throw in 3.0.0 version.
+  const chatter = await chatterService.getWhatsappChatter(+req.body.userId);
+  await chatter.deauthorizeAuthor(); // @todo Handle throw in 3.0.0 version.
   res.end();
 }
 
