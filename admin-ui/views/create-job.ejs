@@ -103,12 +103,11 @@
             font-size: 15px;
             line-height: 20px;
             font-family: Arial, Helvetica, sans-serif;
-            color: #414042;
+            color: white;
             text-align: left;
             text-decoration: none;
             -o-text-overflow: ellipsis;
             text-overflow: ellipsis;
-            text-shadow: 1px 0 0 #fff;
             overflow: hidden;
             vertical-align: middle;
             border: 1px solid #e0e3e4;
@@ -4951,11 +4950,6 @@
 
         .autoria-form .search-result {
             background: #fff;
-            position: -webkit-sticky;
-            position: -moz-sticky;
-            position: -o-sticky;
-            position: -ms-sticky;
-            position: sticky;
             bottom: 0;
             padding: 15px 0;
             z-index: 1;
@@ -5383,6 +5377,13 @@
             display: -webkit-flex;
             display: -ms-flexbox;
             display: flex;
+        }
+
+        .autoria-form .message-textarea {
+            background: #27293d !important;
+            outline: none;
+            border: none;
+            width: 100%;
         }
 
         .autoria-form .subscription-search .bl-subscribe .wrap-modal:before {
@@ -12196,6 +12197,14 @@
                                                                         name="sellerType"><label for="sellerType-2"
                                                                                                  class="radio-btn">Компанія</label>
                                             </div>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div class="rows"><label class="label">Повідомлення</label>
+                                        <div class="indent">
+                                            <label>
+                                                <textarea class="message-textarea" name="message" cols="80" rows="4"></textarea>
+                                            </label>
                                         </div>
                                     </div>
                                     <hr>

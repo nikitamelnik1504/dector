@@ -169,11 +169,10 @@ class AutoriaWhatsappTarasJob extends Job {
         const chatter = (new ChatterService()).getWhatsappChatter(0);
 
         const phone_numbers = await parser.getSellersPhoneNumbers(this.config);
-        chatter.setMessage(this.config.message_to_seller);
 
+        chatter.setMessage(this.config.message_to_seller);
         for (const phone_number of phone_numbers) {
             chatter.setReceiver(phone_number);
-            // @todo Implement message arg in 3.0.0 version.
             try {
                 await chatter.sendMessage();
             } catch (error) {

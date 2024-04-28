@@ -66,7 +66,7 @@ document.querySelector('.button.small').addEventListener('click', (btn_evt) => {
     offer_status: formData.get('sold') ? formData.get('sold') : null,
     offers_count_per_page: formData.get('count') ? formData.get('count') : null,
     seller_type: formData.get('sellerType') ? formData.get('sellerType') : null,
-    message_to_seller: null
+    message_to_seller: formData.get('message') ? formData.get('message') : null
   };
 
   fetch(API_ADDRESS + '/api/jobs/add', {

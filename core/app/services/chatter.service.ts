@@ -457,7 +457,7 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
       deviceAgent = this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
       appAgent = await deviceAgent.startAppAgent('Whatsapp');
     } catch (error) {
-      return; // @todo Throw error in 3.0.0 version.
+      throw error;
     }
 
     await appAgent.closeApp();
@@ -482,7 +482,7 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
     }
     await appAgent.pressSearchResultOnTheSelectContactScreen();
     await appAgent.setMessageFieldValueOnTheContactChatScreen(<string>this.message);
-    await appAgent.pressSendMessageButtonOnTheContactChatScreen();
+    // await appAgent.pressSendMessageButtonOnTheContactChatScreen();
 
     await deviceAgent.stopAppAgent();
     this.androidCommunicator.stopDeviceAgent();
