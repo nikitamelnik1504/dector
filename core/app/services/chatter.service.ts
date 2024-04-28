@@ -125,6 +125,7 @@ class WhatsappAndroidAppAgent extends AndroidAppAgent {
 
   async screenshot(path: string, filename: string) {
     await this.appiumSession?.saveScreenshot(path + filename);
+    return path + filename;
   }
 
   async closeApp() {
@@ -396,6 +397,18 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
 
   // @todo Implement await until the user finish qr code scanning or timeout.
   async authorizeAuthor() {
+    let authorAuthorizationStatus;
+
+    try {
+      authorAuthorizationStatus = await this.getAuthorAuthorizationStatus();
+    } catch (error) {
+      throw error;
+    }
+
+    if (authorAuthorizationStatus) {
+      throw new ChatterError('Error! Some author is already authorized. Please logout first.', 600);
+    }
+
     let deviceAgent, appAgent;
 
     try {
@@ -412,7 +425,7 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
     await appAgent.pressDotsButtonOnThePhoneNumberScreen();
     await appAgent.pressLinkAsCompanionDeviceButtonOnThePhoneNumberScreen();
     await new Promise((resolve) => setTimeout(resolve, 10000));
-    const screenshot_path = await appAgent.screenshot(require.main?.path + '/db', 'qr.png');
+    const screenshot_path = await appAgent.screenshot(require.main?.path + '/db', 'qr.png'); // @todo Replace with getScreenshot(filename: string) in 3.0.0 version.
 
     await deviceAgent.stopAppAgent();
     this.androidCommunicator.stopDeviceAgent();

@@ -8,18 +8,14 @@ async function authStatus(req, res, next) {
 
   const chatterService = new ChatterService();
   const chatter = chatterService.getWhatsappChatter(+req.query.userId);
-  let status;
 
   try {
-    status = await chatter.getAuthorAuthorizationStatus() ? 'authenticated' : 'not authenticated';
+    res.end(JSON.stringify({status: await chatter.getAuthorAuthorizationStatus() ? 'authenticated' : 'not authenticated'}));
   } catch (error) {
     if (error instanceof ChatterError && error.statusCode === 31) {
       res.end(JSON.stringify({status: 'device_is_busy'}));
-      return;
     }
   }
-
-  res.end(JSON.stringify({status}));
 }
 
 async function auth(req, res, next) {
@@ -29,8 +25,13 @@ async function auth(req, res, next) {
   }
 
   const chatterService = new ChatterService();
-  const chatter = await chatterService.getWhatsappChatter();
-  res.sendFile(await chatter.authenticate()); // @todo Handle throw in 3.0.0 version.
+  const chatter = await chatterService.getWhatsappChatter(+req.body.userId);
+
+  try {
+    res.sendFile(await chatter.authorizeAuthor());
+  } catch (error) {
+    res.end(JSON.stringify({error: error.message}));
+  }
 }
 
 async function deauth(req, res, next) {
