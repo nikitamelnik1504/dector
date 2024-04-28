@@ -176,18 +176,9 @@ class AutoriaWhatsappTarasJob extends Job {
             try {
                 await chatter.sendMessage();
             } catch (error) {
-                if (error instanceof ChatterError) {
-                    // @ts-ignore
-                    if (error.statusCode === 0) { // @todo Replace unknown in 3.0.0 version.
-                        throw error;
-                    }
-                }
-
-                console.error(error);
+                throw error;
             }
         }
-
-
     }
 }
 
