@@ -67,11 +67,17 @@ class JobsManager {
         const jobs = JSON.parse(await fs.readFile(JOBS_FILE, {encoding: 'utf8'}));
         // @todo Implement jobs filtering by the user id in 3.0.0 version.
         for (const job of jobs) {
-            if (job.status === 0) {
-                // @todo Implement job type check in 3.0.0 version.
-                await (new AutoriaWhatsappTarasJob(job.config)).run();
+            if (job.status === 'pending') {
+                job.status = 'running';
 
-                job.status = 1;
+                try {
+                    // @todo Implement job type check in 3.0.0 version.
+                    await (new AutoriaWhatsappTarasJob(job.config)).run();
+                    job.status = 'completed';
+                } catch (error) {
+                    console.error(error);
+                    job.status = 'failed';
+                }
 
                 await fs.writeFile(JOBS_FILE, JSON.stringify(jobs), {encoding: 'utf8'});
 

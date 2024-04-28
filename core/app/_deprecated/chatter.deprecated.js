@@ -1,4 +1,6 @@
-const fs = require('fs');
+const express = require('express');
+const fs = require("fs");
+const router = express.Router();
 
 class WhatsappService {
   driver;
@@ -109,4 +111,18 @@ function setFileData(path, data) {
   });
 }
 
-module.exports = WhatsappService;
+const service = new WhatsappService();
+
+router.post('/runWhatsappSpammer', async (req, res) => {
+  await service.runWhatsappSpammer(JSON.parse(req.body.clients), req.body.message).then(
+    result => res.send(result)
+  );
+});
+
+router.get('/checkInterestedStatus', async (req, res) => {
+  await service.checkInterestedStatus().then(
+    result => res.send(result)
+  );
+});
+
+module.exports = router
