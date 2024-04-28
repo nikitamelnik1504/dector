@@ -1,203 +1,142 @@
-let data = {
-    'search': [],
-    'radio': [],
-    'select': []
-};
-
-document.querySelectorAll('input[type="radio"]').forEach(el => {
-    const label = el.nextSibling;
-    if (label.innerText === 'Приватна особа') {
-        el.checked = true;
-    }
-
-    // el.addEventListener('click', (evt) => {
-    //     document.querySelectorAll('input[type="radio"]').forEach(element => {
-    //         element.checked = false;
-    //     });
-    //     el.checked;
-    // });
-});
 const checkboxes = document.querySelectorAll('#countpage-10, #countpage-20, #countpage-30, #countpage-50, #countpage-100');
 checkboxes.forEach(el => {
-    el.addEventListener('click', (evt)=> {
-        checkboxes.forEach(e => {
-            e.checked = false;
-            e.removeAttribute('checked');
-        })
-        evt.target.checked = true;
-        evt.target.setAttribute('checked', 'checked');
+  el.addEventListener('click', (evt) => {
+    checkboxes.forEach(e => {
+      e.checked = false;
+      e.removeAttribute('checked');
     })
+    evt.target.checked = true;
+    evt.target.setAttribute('checked', 'checked');
+  })
 })
 
-function enumElements(el) {
-    let attributes = el.attributes;
-    const attributeTexts = [];
-    for (let i = 0; i < attributes.length; i++) {
-        const attribute = attributes[i];
-        const attributeName = attribute.name;
-        const attributeValue = attribute.value;
-
-        const attributeText = attributeName + '="' + attributeValue + '"';
-        attributeTexts.push(attributeText);
-    }
-    return '[' + attributeTexts.join('][') + ']';
-}
-
-let auth = true;
-    fetch(API_ADDRESS + '/api/config/get')
-        .then(response => response.json())
-        .then(data => {
-            if (data.auth === false) {
-                // auth = false;
-                const alert_wrapper = document.querySelector('.alerts');
-                alert_wrapper.insertAdjacentHTML(
-                    "afterbegin",
-                    `<div class="alert alert-warning">
-                        <button type="button" aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">
-                            <i class="tim-icons icon-simple-remove"></i>
-                        </button>
-                        <span>
-                            <b> Bot </b> is not auth.
-                        </span>
-                    </div>
-                `);
-                setTimeout(function() {
-                    window.location.href = '/config';
-                  }, 5000);
-            } else {
-                auth = true;
-            }
-        });
-
-    if (auth === false) {
-        const alert_wrapper = document.querySelector('.alerts');
-            alert_wrapper.insertAdjacentHTML(
-                "afterbegin",
-                `<div class="alert alert-warning">
-                    <button type="button" aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">
-                        <i class="tim-icons icon-simple-remove"></i>
-                    </button>
-                    <span>
-                        <b> Bot </b> is not auth.
-                    </span>
-                </div>
-            `);
-    }
+// let auth = true;
+//     fetch(API_ADDRESS + '/api/config/get')
+//         .then(response => response.json())
+//         .then(data => {
+//             if (data.auth === false) {
+//                 // auth = false;
+//                 const alert_wrapper = document.querySelector('.alerts');
+//                 alert_wrapper.insertAdjacentHTML(
+//                     "afterbegin",
+//                     `<div class="alert alert-warning">
+//                         <button type="button" aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">
+//                             <i class="tim-icons icon-simple-remove"></i>
+//                         </button>
+//                         <span>
+//                             <b> Bot </b> is not auth.
+//                         </span>
+//                     </div>
+//                 `);
+//                 setTimeout(function() {
+//                     window.location.href = '/config';
+//                   }, 5000);
+//             } else {
+//                 auth = true;
+//             }
+//         });
+//
+//     if (auth === false) {
+//         const alert_wrapper = document.querySelector('.alerts');
+//             alert_wrapper.insertAdjacentHTML(
+//                 "afterbegin",
+//                 `<div class="alert alert-warning">
+//                     <button type="button" aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">
+//                         <i class="tim-icons icon-simple-remove"></i>
+//                     </button>
+//                     <span>
+//                         <b> Bot </b> is not auth.
+//                     </span>
+//                 </div>
+//             `);
+//     }
 
 document.querySelector('.button.small').addEventListener('click', (btn_evt) => {
+  const formData = new FormData(document.querySelector('form'));
 
-    document.querySelectorAll('input').forEach(el => {
-        if (el.getAttribute('type') === 'search' && el.value !== '') {
-            const allAttributesText = 'input' + enumElements(el);
-            const label = 'label' + enumElements(el.nextElementSibling);
-            const obj = {
-                'value': el.value,
-                'element': allAttributesText,
-                'label': label
-            };
-            data.search.push(obj);
-        }
+  const requestBody = {};
+  requestBody.userId = 0;
+  requestBody.config = {
+    transport_type: document.getElementById('at-category').value ? document.getElementById('at-category').value : null,
+    transport_brand: document.getElementById('autocompleteInput-brand-0').value ? document.getElementById('autocompleteInput-brand-0').value : null,
+    transport_year_from: document.getElementById('at_year-from').value ? document.getElementById('at_year-from').value : null,
+    transport_year_to: document.getElementById('at_year-to').value ? document.getElementById('at_year-to').value : null,
+    offer_sort_by: formData.get('sort[0].order') ? formData.get('sort[0].order') : null,
+    offer_date_published_before: formData.get('top') ? formData.get('top') : null,
+    offer_status: formData.get('sold') ? formData.get('sold') : null,
+    offers_count_per_page: formData.get('count') ? formData.get('count') : null,
+    seller_type: formData.get('sellerType') ? formData.get('sellerType') : null,
+    message_to_seller: null
+  };
 
-        if (el.getAttribute('type') === 'radio') {
-            if (el.checked) {
-                const idAttribute = '#' + el.getAttribute('id');
-                const label = 'label' + enumElements(el.nextElementSibling);
-                const obj = {
-                    'value': el.value,
-                    'element': idAttribute,
-                    'label': label
-                };
-                data.radio.push(obj);
-            }
-        }
+  fetch(API_ADDRESS + '/api/jobs/add', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(requestBody)
+  })
+    .then(data => {
+      const alert_wrapper = document.querySelector('.alerts');
+      alert_wrapper.insertAdjacentHTML(
+        "afterbegin",
+        `<div class="alert alert-success">
+                    <button type="button" aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">
+                        <i class="tim-icons icon-simple-remove"></i>
+                    </button>
+                    <span>
+                        <b> Job </b>created
+                    </span>
+                </div>
+            `);
     })
-    document.querySelectorAll('select').forEach(el => {
-        if (el.value > 0) {
-            const allAttributesText = 'select' + enumElements(el);
-            const obj = {
-                'value': el.value,
-                'element': allAttributesText
-            };
-            data.select.push(obj);
-        }
+    .catch(error => {
+      const alert_wrapper = document.querySelector('.alerts');
+      alert_wrapper.insertAdjacentHTML(
+        "afterbegin",
+        `<div class="alert alert-danger">
+                    <button type="button" aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">
+                        <i class="tim-icons icon-simple-remove"></i>
+                    </button>
+                    <span>
+                        <b> Job </b> is not created, Error: ${error}
+                    </span>
+                </div>
+            `);
     });
-    const json = JSON.stringify(data);
-
-    fetch(API_ADDRESS + '/api/processing/add', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: json
-    })
-        .then(response => response.json())
-        .then(data => {
-            const alert_wrapper = document.querySelector('.alerts');
-            alert_wrapper.insertAdjacentHTML(
-                "afterbegin",
-                `<div class="alert alert-success">
-                    <button type="button" aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">
-                        <i class="tim-icons icon-simple-remove"></i>
-                    </button>
-                    <span>
-                        <b> Parsing </b>added to processing
-                    </span>
-                </div>
-            `);
-        })
-        .catch(error => {
-            const alert_wrapper = document.querySelector('.alerts');
-            alert_wrapper.insertAdjacentHTML(
-                "afterbegin",
-                `<div class="alert alert-danger">
-                    <button type="button" aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">
-                        <i class="tim-icons icon-simple-remove"></i>
-                    </button>
-                    <span>
-                        <b> Parsing </b> don't added to processing, Error: ${error}
-                    </span>
-                </div>
-            `);
-        });
-
-    data = {
-        'search': [],
-        'radio': [],
-        'select': []
-    };
 });
 
 const input = document.querySelector('input#autocompleteInput-brand-0');
 const list = input.parentElement.querySelector('ul');
 input.addEventListener('click', () => {
-    list.style.display = 'block';
+  list.style.display = 'block';
 
-    document.addEventListener('click', function (event) {
-        if (!event.target.closest('input#autocompleteInput-brand-0, ul')) {
-            list.style.display = 'none';
-        }
-    });
+  document.addEventListener('click', function (event) {
+    if (!event.target.closest('input#autocompleteInput-brand-0, ul')) {
+      list.style.display = 'none';
+    }
+  });
 });
 
 const search_elements = list.querySelectorAll('a');
 
 input.addEventListener('input', () => {
-    const searchValue = input.value.toLowerCase();
-    for (let i = 0; i < search_elements.length; i++) {
-        const item = search_elements[i];
-        const text = item.textContent.toLowerCase();
-        if (text.includes(searchValue)) {
-            item.parentElement.style.display = 'block';
-        } else {
-            item.parentElement.style.display = 'none';
-        }
+  const searchValue = input.value.toLowerCase();
+  for (let i = 0; i < search_elements.length; i++) {
+    const item = search_elements[i];
+    const text = item.textContent.toLowerCase();
+    if (text.includes(searchValue)) {
+      item.parentElement.style.display = 'block';
+    } else {
+      item.parentElement.style.display = 'none';
     }
+  }
 });
 
 list.querySelectorAll('li').forEach((el) => {
-    el.addEventListener('click', () => {
-        input.value = el.querySelector('a').innerText;
-        list.style.display = 'none';
-    });
+  el.addEventListener('click', () => {
+    input.value = el.querySelector('a').innerText;
+    list.style.display = 'none';
+  });
 });
 

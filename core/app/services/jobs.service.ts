@@ -51,11 +51,11 @@ class JobsManager {
     async addJob(job: Job) {
         const jobs = JSON.parse(await fs.readFile(JOBS_FILE, {encoding: 'utf8'}));
         // @todo Implement job type in 3.0.0 version.
-        jobs.push({config: job.config, user: this.userId, status: 0});
+        jobs.push({config: job.config, user: this.userId, status: "pending"});
         await fs.writeFile(JOBS_FILE, JSON.stringify(jobs), {encoding: 'utf8'})
 
-        // @todo IF JOB WITH 0 STATUS MATCHES ONLY 1 TIME - EXECUTE runJobs() (cause jobs is not running).
-        if (true) {
+        // If job with 0 status matches only 1 time - execute runJobs() (cause jobs is not running).
+        if (jobs.filter((value: Record<any, any>) => value.status === "pending").length === 1) {
             this.runJobs();
         }
     }
@@ -168,8 +168,7 @@ class AutoriaWhatsappTarasJob extends Job {
         // @todo Replace 0 user id by real in 3.0.0 version.
         const chatter = (new ChatterService()).getWhatsappChatter(0);
 
-        // const phone_numbers = await parser.getSellersPhoneNumbers(this.config);
-        const phone_numbers = ['0687726842', '0934799338'];
+        const phone_numbers = await parser.getSellersPhoneNumbers(this.config);
         chatter.setMessage(this.config.message_to_seller);
 
         for (const phone_number of phone_numbers) {

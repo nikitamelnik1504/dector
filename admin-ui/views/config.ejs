@@ -196,8 +196,7 @@
         .then(response => response.blob())
         .then(blob => {
           let img = URL.createObjectURL(blob);
-          whatsappDeauthenticateBtn.classList.remove('d-none');
-          whatsappAuthStatus.value = 'Authenticated';
+          whatsappAuthStatus.value = 'QR Code';
           qr_preview.innerHTML = `
               <img src="${img}">
             `;
