@@ -50,7 +50,7 @@ class AndroidCommunicator {
   ];
 
   public startDeviceAgent() {
-    const emulator = AndroidCommunicator.emulators.filter((value) => value.userId === this.userId)[0];
+    const emulator = AndroidCommunicator.emulators.filter((value) => +value.userId === +this.userId ? value : false)[0];
     // @todo Check potentially missing emulator.
     return this.deviceAgent = new AndroidDeviceAgent({host: emulator.host});
   }

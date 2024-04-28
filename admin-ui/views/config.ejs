@@ -84,19 +84,6 @@
                             <div class="row">
                                 <div id="qr_preview"></div>
                             </div>
-                            <form class="row" id="updateSpamMessageForm">
-                                <div class="col-md-6 px-md-1 d-flex">
-                                    <div class="form-group">
-                                        <label for="message">Spam message</label>
-                                        <textarea class="form-control" id="whatsappSpamMessage" cols="80" rows="4"
-                                                  placeholder="Message" required></textarea>
-                                    </div>
-                                    <div class="form-group ml-2 d-flex align-items-end">
-                                        <input class="btn btn-fill btn-primary form-control" type="submit"
-                                               value="Save"/>
-                                    </div>
-                                </div>
-                            </form>
                         </div>
                         <div class="card-footer">
                         </div>
@@ -113,8 +100,6 @@
 
   const index1 = document.querySelector('#index1');
   const qr_preview = document.querySelector('#qr_preview');
-  const updateSpamMessageForm = document.querySelector('#updateSpamMessageForm');
-  const whatsappSpamMessage = document.querySelector('#whatsappSpamMessage');
   const whatsappAuthenticateBtn = document.querySelector('#whatsappAuthenticateButton');
   const whatsappDeauthenticateBtn = document.querySelector('#whatsappDeauthenticateButton');
   const androidEmulatorStatus = document.querySelector('#androidEmulatorStatus');
@@ -125,7 +110,9 @@
     let status;
 
     try {
-      status = await fetch(API_ADDRESS + '/api/emulator/status').then(response => response.json()).then(result => result.status);
+      status = await fetch(API_ADDRESS + '/api/emulator/status?' + new URLSearchParams({
+        userId: 0
+      })).then(response => response.json()).then(result => result.status);
     } catch (error) {
       status = 'api error';
     }
@@ -162,7 +149,9 @@
     let status;
 
     try {
-      status = await fetch(API_ADDRESS + '/api/chatter/whatsapp/authStatus').then(response => response.json()).then(result => result.status)
+      status = await fetch(API_ADDRESS + '/api/chatter/whatsapp/authStatus?' + new URLSearchParams({
+        userId: 0
+      })).then(response => response.json()).then(result => result.status)
     } catch (error) {
       status = 'api error';
     }
@@ -187,32 +176,8 @@
     }
   }
 
-  async function loadSpamMessage() {
-    const {message} = await fetch(API_ADDRESS + '/api/chatter/whatsapp/chatMessage').then(response => response.json())
-    whatsappSpamMessage.value = message;
-  }
-
   loadWhatsappAuthStatus();
   loadEmulatorStatus();
-  loadSpamMessage();
-
-  updateSpamMessageForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    const newMessage = {
-      'message': whatsappSpamMessage.value,
-    };
-
-    fetch(API_ADDRESS + '/api/chatter/whatsapp/chatMessage', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(newMessage)
-    })
-      .then(response => response.json())
-      .then(() => whatsappSpamMessage.value = newMessage.message);
-  });
 
   whatsappAuthenticateBtn.addEventListener('click', () => {
     whatsappAuthenticateBtn.classList.add('d-none');
