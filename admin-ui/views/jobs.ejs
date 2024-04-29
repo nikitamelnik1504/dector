@@ -1,70 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <%- include('partials/head', {title: 'Jobs - Dector'}); %>
-  </head>
+</head>
 
-  <body class=" ">
-    <div class="wrapper ">
-      <%- include('partials/sidebar', {current_page: 'jobs'}); %>
+<body class=" ">
+<div class="wrapper ">
+    <%- include('partials/sidebar', {current_page: 'jobs'}); %>
 
-      <div class="main-panel">
+    <div class="main-panel">
         <%- include('partials/navbar', {title: 'Table List'}); %>
         <div class="content">
-          <div class="row">
-            <div class="col-md-12">
-              <div class="card ">
-                <style>
-                  .test {
-                    justify-content: space-between;
-                    align-items: center;
-                  }
-                </style>
-                <div class="card-header d-flex test">
-                  <h4 class="card-title"> Simple Table</h4>
-                  <button id="clear" type="button" class="btn">Clear</button>
+            <div class="row">
+                <div class="col-md-10">
+                    <div class="card p-4">
+                        <div class="card-header p-0">
+                            <h4 class="title">Jobs List</h4>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table tablesorter" id="">
+                                    <thead>
+                                    <tr class="text-primary">
+                                        <th>Job id</th>
+                                        <th>Status</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="card-body">
-                  <div class="table-responsive">
-                    <table class="table tablesorter " id="">
-                        <thead class=" text-primary">
-                          <th>Filter id</th>
-                          <th>Status</th>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
             </div>
-          </div>
         </div>
-      </div>
     </div>
+</div>
 
-    <%- include('partials/scripts'); %>
-    <script>
-      const API_ADDRESS = '<%= process.env.CORE_ADDRESS %>';
+<%- include('partials/scripts'); %>
+<script>
+  const API_ADDRESS = '<%= process.env.CORE_ADDRESS %>';
 
-      const table = document.querySelector('.table tbody');
+  const table = document.querySelector('.table tbody');
 
-      fetch(API_ADDRESS + '/api/processing/get')
-      .then(response => response.json())
-      .then(json => {
-        if (json) {
-          const data = JSON.parse(json);
-
-          data.forEach(el => {
-            const row = `<tr><td>${el.id}</td><td>${el.status}</td></tr>`
-            table.insertAdjacentHTML("beforebegin", row);
-          });
-        }
-      });
-
-      document.querySelector('#clear').addEventListener('click', () => {
-        fetch(API_ADDRESS + '/processings/delete');
-        window.location.reload();
-      });
-    </script>
-  </body>
+  fetch(API_ADDRESS + '/api/jobs/list?' + new URLSearchParams({
+    userId: 0
+  }))
+    .then(response => response.json())
+    .then(json => {
+      if (json) {
+        let index = 0;
+        json.forEach((el) => {
+          const row = `<tr><td>${index}</td><td>${el.status}</td></tr>`
+          table.insertAdjacentHTML("beforebegin", row);
+          index++;
+        });
+      }
+    });
+</script>
+</body>
 </html>

@@ -1,7 +1,8 @@
 const express = require('express');
-const {addJob} = require("../controllers/jobs.controller");
+const {addJob, jobsList} = require("../controllers/jobs.controller");
 const router = express.Router();
 
 router.post('/add', addJob);
+router.get('/list', jobsList);
 
 module.exports = router

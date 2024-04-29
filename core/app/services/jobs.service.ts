@@ -5,6 +5,9 @@ const JOBS_FILE = require.main?.path + '/db/jobs.json';
 const {ChatterService, ChatterError} = require('./chatter.service');
 const ParserService = require('./parser.service');
 
+/**
+ * @todo Update the method names of the JobsService and review architecture in 3.0.0 version.
+ */
 class JobsService {
 
     static async initialize() {
@@ -19,6 +22,11 @@ class JobsService {
         for (const user of users) {
             (new JobsManager(user)).runJobs();
         }
+    }
+
+    async getJobs(userId: number) {
+        const jobs = JSON.parse(await fs.readFile(JOBS_FILE, {encoding: 'utf8'}));
+        return jobs.filter((value: any) => value.user === userId);
     }
 
     addAutoRiaWhatsappTarasJob(userId: number, config: any) {
