@@ -167,13 +167,25 @@ class AutoriaService {
         const phoneNumbers = await this.parseAutoRia(hrefs, browser);
         await browser.close();
         console.log('Parsing completed! Phone numbers successfully found.')
-        resolve(phoneNumbers);
+        resolve(uniq(phoneNumbers));
       } else {
         console.log('Parsing completed! Phone numbers not found.')
         resolve([]);
       }
     })
   }
+}
+
+function uniq(a) {
+  var prims = {"boolean":{}, "number":{}, "string":{}}, objs = [];
+
+  return a.filter(function(item) {
+    var type = typeof item;
+    if(type in prims)
+      return prims[type].hasOwnProperty(item) ? false : (prims[type][item] = true);
+    else
+      return objs.indexOf(item) >= 0 ? false : objs.push(item);
+  });
 }
 
 module.exports = AutoriaService;
