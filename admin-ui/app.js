@@ -11,8 +11,8 @@ app.get('/', (req, res, next) => {
   res.render('create-job');
 })
 
-app.get('/processing', (req, res, next) => {
-  res.render('processing')
+app.get('/jobs', (req, res, next) => {
+  res.render('jobs')
 })
 
 // app.get('/clients', (req, res, next) => {
