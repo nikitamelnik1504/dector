@@ -13,7 +13,7 @@ class ApiCommunicator {
 
   static servers = [
     {
-      host: 'parser', // @todo Move to the env file.
+      host: 'dector-parser', // @todo Move to the env file.
       port: 3000,
       userId: 0
     }

@@ -12,6 +12,7 @@ async function authStatus(req, res, next) {
   try {
     res.json({status: await chatter.getAuthorAuthorizationStatus() ? 'authenticated' : 'not authenticated'});
   } catch (error) {
+    console.log(error);
     if (error instanceof ChatterError && error.statusCode === 31) {
       res.json({status: 'device_is_busy'});
     }
