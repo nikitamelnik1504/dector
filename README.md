@@ -3,7 +3,7 @@ This project collect people phone numbers from AutoRia and send messages to them
 
 ## Structure
 - `android-server` - Android emulator with Appium (_to install WhatsApp_).
-- `spammer` - Spammer _(to send messages via WhatsApp from emulator using REST API)_.
+- `core` - Backend with the Chatter service _(to send messages via WhatsApp on emulator)_.
 - `parser` - Puppeteer _(to collect phone numbers from the AutoRia site)_.
 - `admin-ui` - Front-end admin panel _(to display and control the data)_.
 - `db` - Data files. _(clients, messages, auth etc)_
@@ -13,20 +13,20 @@ This project collect people phone numbers from AutoRia and send messages to them
 - Docker 24.0.0 with Compose and above.
 
 #### (Recommended) To start project run commands listed in order below in root directory:
-1. Start Android emulator. 
+1. Start the Android emulator. 
    ```shell
    docker compose up --build android-server
    ```
    **Important!** Before running next command you need to see "Appium is connected to emulator!" message.
-2. Start Spammer.
+2. Start the Core.
    ```shell
-   docker compose up --build spammer
+   docker compose up --build core
    ```
-3. Start Parser.
+3. Start the Parser.
    ```shell
    docker compose up --build parser
    ```
-4. Start Admin UI.
+4. Start the Admin UI.
    ```shell
    docker compose up --build admin-ui
    ```

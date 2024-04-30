@@ -103,12 +103,11 @@
             font-size: 15px;
             line-height: 20px;
             font-family: Arial, Helvetica, sans-serif;
-            color: #414042;
+            color: white;
             text-align: left;
             text-decoration: none;
             -o-text-overflow: ellipsis;
             text-overflow: ellipsis;
-            text-shadow: 1px 0 0 #fff;
             overflow: hidden;
             vertical-align: middle;
             border: 1px solid #e0e3e4;
@@ -4951,11 +4950,6 @@
 
         .autoria-form .search-result {
             background: #fff;
-            position: -webkit-sticky;
-            position: -moz-sticky;
-            position: -o-sticky;
-            position: -ms-sticky;
-            position: sticky;
             bottom: 0;
             padding: 15px 0;
             z-index: 1;
@@ -5383,6 +5377,13 @@
             display: -webkit-flex;
             display: -ms-flexbox;
             display: flex;
+        }
+
+        .autoria-form .message-textarea {
+            background: #27293d !important;
+            outline: none;
+            border: none;
+            width: 100%;
         }
 
         .autoria-form .subscription-search .bl-subscribe .wrap-modal:before {
@@ -11789,6 +11790,7 @@
                                                     <div class="flex-jcsb"><select id="at_year-from"
                                                                                    class="elem grey">
                                                             <option value="0">Рік, від</option>
+                                                            <option value="2024">2024</option>
                                                             <option value="2023">2023</option>
                                                             <option value="2022">2022</option>
                                                             <option value="2021">2021</option>
@@ -11915,6 +11917,7 @@
                                                             <option value="1900">1900</option>
                                                         </select><select id="at_year-to" class="elem grey">
                                                             <option value="0">Рік, до</option>
+                                                            <option value="2024">2024</option>
                                                             <option value="2023">2023</option>
                                                             <option value="2022">2022</option>
                                                             <option value="2021">2021</option>
@@ -12164,19 +12167,19 @@
                                         <div class="rows"><label class="label">Показувати</label>
                                             <div class="indent">
                                                 <div class="radio-area"><input id="countpage-10" type="radio"
-                                                                               value="10"><label for="countpage-10"
+                                                                               value="10" name="count"><label for="countpage-10"
                                                                                                  class="radio-btn">По
                                                         10</label><input id="countpage-20" type="radio"
-                                                                         value="20"><label for="countpage-20"
+                                                                         value="20" name="count"><label for="countpage-20"
                                                                                            class="radio-btn">По
                                                         20</label><input id="countpage-30" type="radio"
-                                                                         value="30"><label for="countpage-30"
+                                                                         value="30" name="count"><label for="countpage-30"
                                                                                            class="radio-btn">По
                                                         30</label><input id="countpage-50" type="radio"
-                                                                         value="50"><label for="countpage-50"
+                                                                         value="50" name="count"><label for="countpage-50"
                                                                                            class="radio-btn">По
                                                         50</label><input id="countpage-100" type="radio" value="100"
-                                                                         checked="checked"><label for="countpage-100"
+                                                                         checked="checked" name="count"><label for="countpage-100"
                                                                                                   class="radio-btn">По
                                                         100</label></div>
                                             </div>
@@ -12199,13 +12202,20 @@
                                         </div>
                                     </div>
                                     <hr>
+                                    <div class="rows"><label class="label">Повідомлення</label>
+                                        <div class="indent">
+                                            <label>
+                                                <textarea class="message-textarea" name="message" cols="80" rows="4"></textarea>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <hr>
 
                                     <div class="search-result fixed-shadow" style="bottom:0px;">
                                         <div class="rows">
                                             <div>
-                                                <button type="button" class="button small"><i
-                                                            class="icon-search"></i>
-                                                    Пошук
+                                                <button type="button" class="button small">
+                                                    Додати Job
                                                 </button>
                                             </div>
                                         </div>
@@ -12223,8 +12233,6 @@
 </div>
 <div class="fixed-plugin"></div>
 
-<!--  Google Maps Plugin    -->
-<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_KEY_HERE"></script>
 <%- include('partials/scripts'); %>
 <script>
   const API_ADDRESS = '<%= process.env.CORE_ADDRESS %>';
