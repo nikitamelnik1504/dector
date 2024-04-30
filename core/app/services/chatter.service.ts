@@ -478,7 +478,8 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
     if (!(await appAgent.checkSearchResultOnTheSelectContactScreen(<string>this.receiver))) {
       await deviceAgent.stopAppAgent();
       this.androidCommunicator.stopDeviceAgent();
-      throw new ChatterError('Contact: ' + this.receiver + ' is not found in Whatsapp.', 1);
+      console.log('Contact: ' + this.receiver + ' is not found in Whatsapp.', 1);
+      return ; // @todo Do we need throw?
     }
     await appAgent.pressSearchResultOnTheSelectContactScreen();
     await appAgent.setMessageFieldValueOnTheContactChatScreen(<string>this.message);
