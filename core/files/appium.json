@@ -1,7 +1,7 @@
 [
   {
     "port": 4723,
-    "host": "android-server",
+    "host": "dector-android-server",
     "status": "inactive"
   }
 ]
