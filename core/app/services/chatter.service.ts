@@ -483,7 +483,7 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
     }
     await appAgent.pressSearchResultOnTheSelectContactScreen();
     await appAgent.setMessageFieldValueOnTheContactChatScreen(<string>this.message);
-    // await appAgent.pressSendMessageButtonOnTheContactChatScreen();
+    await appAgent.pressSendMessageButtonOnTheContactChatScreen();
 
     await deviceAgent.stopAppAgent();
     this.androidCommunicator.stopDeviceAgent();
