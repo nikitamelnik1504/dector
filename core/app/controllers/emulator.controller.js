@@ -8,7 +8,7 @@ async function status(req, res, next) {
 
   const chatterService = new ChatterService();
   const androidCommunicator = (await chatterService.getWhatsappChatter(+req.query.userId)).androidCommunicator;
-  res.json({status: await androidCommunicator.startDeviceAgent().getBootStatus()});
+  res.json({status: await (await androidCommunicator.startDeviceAgent()).getBootStatus()});
 }
 
 async function screenshot(req, res, next){
@@ -19,7 +19,7 @@ async function screenshot(req, res, next){
 
   const chatterService = new ChatterService();
   const androidCommunicator = (await chatterService.getWhatsappChatter(+req.query.userId)).androidCommunicator;
-  const screenshot = await androidCommunicator.startDeviceAgent().getScreenshot();
+  const screenshot = await (await androidCommunicator.startDeviceAgent()).getScreenshot();
 
   if (!screenshot) {
     res.json({error: 'Emulator error'});

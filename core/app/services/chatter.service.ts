@@ -3,10 +3,7 @@ import "webdriverio"
 const {remote} = require('webdriverio');
 const fs = require("fs").promises;
 
-const APPIUM_ANDROID_HOST = process.env.ANDROID_SERVER_APPIUM_HOST;
-const APPIUM_ANDROID_PORT = process.env.ANDROID_SERVER_APPIUM_PORT;
-
-const APPIUM_HOSTS_FILE = require.main?.path + '/files/appium.json';
+const DECTOR_FILE = require.main?.path + '/db/dector.json';
 
 class ChatterError extends Error {
 
@@ -43,17 +40,11 @@ class AndroidCommunicator {
     this.userId = userId;
   }
 
-  static emulators: Array<{ host: string, userId: number }> = [
-    {
-      host: <string>APPIUM_ANDROID_HOST, // @todo Replace with another var name.
-      userId: 0
-    },
-  ];
-
-  public startDeviceAgent() {
-    const emulator = AndroidCommunicator.emulators.filter((value) => +value.userId === +this.userId ? value : false)[0];
+  public async startDeviceAgent() {
+    const servers = JSON.parse(await fs.readFile(DECTOR_FILE, {encoding: 'utf-8'})).chatter.servers;
+    const emulator = servers.filter((value: any) => +value.userId === +this.userId ? value : false)[0];
     // @todo Check potentially missing emulator.
-    return this.deviceAgent = new AndroidDeviceAgent({host: emulator.host});
+    return this.deviceAgent = new AndroidDeviceAgent({host: emulator.host, port: emulator.port});
   }
 
   public stopDeviceAgent() {
@@ -209,7 +200,7 @@ class AndroidDeviceAgent {
   emulator;
   appAgent?: WhatsappAndroidAppAgent;
 
-  constructor(emulator: { host: string }) { // @todo Create ts type.
+  constructor(emulator: { host: string, port: number }) { // @todo Create ts type.
     this.emulator = emulator;
   }
 
@@ -225,22 +216,22 @@ class AndroidDeviceAgent {
    * @todo Implement multi-users in 3.0.0 version.
    */
   async getAppiumAvailabilityStatus(): Promise<boolean> {
-    const appiumHosts = JSON.parse(await fs.readFile(APPIUM_HOSTS_FILE, {encoding: 'utf-8'}));
+    const appiumHosts = JSON.parse(await fs.readFile(DECTOR_FILE, {encoding: 'utf-8'})).chatter.servers;
     const currentAppiumHost = appiumHosts.filter((value: any, index: number) => {
       return value.host === this.emulator.host ? value : false;
     })[0];
 
-    return currentAppiumHost.status === 'inactive';
+    return currentAppiumHost.appium.status === 'inactive';
   }
 
   async setAppiumAvailabilityStatus(status: boolean) {
-    const appiumHosts = JSON.parse(await fs.readFile(APPIUM_HOSTS_FILE, {encoding: 'utf-8'}));
+    const dectorConfig = JSON.parse(await fs.readFile(DECTOR_FILE, {encoding: 'utf-8'}));
     let currentAppiumHostIndex: number | false = false;
-    appiumHosts.filter((value: any, index: number) => {
+    dectorConfig.chatter.servers.filter((value: any, index: number) => {
       currentAppiumHostIndex = value.host === this.emulator.host ? index : false;
     })
-    appiumHosts[<number>(<unknown>currentAppiumHostIndex)].status = status ? 'inactive' : 'active'
-    await fs.writeFile(APPIUM_HOSTS_FILE, JSON.stringify(appiumHosts), {encoding: 'utf-8'});
+    dectorConfig.chatter.servers[<number>(<unknown>currentAppiumHostIndex)].appium.status = status ? 'inactive' : 'active'
+    await fs.writeFile(DECTOR_FILE, JSON.stringify(dectorConfig), {encoding: 'utf-8'});
   }
 
   async startAppAgent(appName: string): Promise<WhatsappAndroidAppAgent> {
@@ -280,7 +271,7 @@ class AndroidDeviceAgent {
     let status;
 
     try {
-      const responseBody = await fetch('http://' + this.emulator.host + ':3000' + '/status') // @todo Update.
+      const responseBody = await fetch('http://' + this.emulator.host + ':' + this.emulator.port + '/status')
         .then(result => result.json());
       status = responseBody.status;
     } catch (error) {
@@ -294,7 +285,7 @@ class AndroidDeviceAgent {
     let screenshot_path;
 
     try {
-      const responseBody = await fetch('http://' + this.emulator.host + ':3000' + '/screenshot').then(result => result.json()); // @todo Update.
+      const responseBody = await fetch('http://' + this.emulator.host + ':' + this.emulator.port + '/screenshot').then(result => result.json())
       screenshot_path = responseBody.screenshot_path;
     } catch (error) {
       screenshot_path = false;
@@ -306,7 +297,7 @@ class AndroidDeviceAgent {
   async resetAppData(app_id: string) {
     // @todo Implement app_id arg in 3.0.0 version.
     try {
-      await fetch('http://' + this.emulator.host + ':3000' + '/whatsapp/resetData'); // @todo Update.
+      await fetch('http://' + this.emulator.host + ':' + this.emulator.port + '/whatsapp/resetData');
     } catch (error) {
       return false;
     }
@@ -374,7 +365,7 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
     let deviceAgent, appAgent;
 
     try {
-      deviceAgent = this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
+      deviceAgent = await this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
     } catch (error) { // @todo Implement DeviceAgent error type in 3.0.0.
       return; // @todo Throw error in 3.0.0 version.
     }
@@ -412,7 +403,7 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
     let deviceAgent, appAgent;
 
     try {
-      deviceAgent = this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
+      deviceAgent = await this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
       appAgent = await deviceAgent.startAppAgent('Whatsapp');
     } catch (error) {
       return; // @todo Throw error in 3.0.0 version.
@@ -437,7 +428,7 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
     let deviceAgent, appAgent;
 
     try {
-      deviceAgent = this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
+      deviceAgent = await this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
       appAgent = await deviceAgent.startAppAgent('Whatsapp');
     } catch (error) {
       return; // @todo Throw error in 3.0.0 version.
@@ -454,7 +445,7 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
     let deviceAgent, appAgent;
 
     try {
-      deviceAgent = this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
+      deviceAgent = await this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
       appAgent = await deviceAgent.startAppAgent('Whatsapp');
     } catch (error) {
       throw error;

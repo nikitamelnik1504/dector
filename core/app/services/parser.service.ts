@@ -2,6 +2,8 @@
  * @todo Do we need parser logic in the Parser service? (as it was with the Chatter)
  * @todo For example, puppeteer communicator.
  */
+const fs = require("fs").promises;
+const DECTOR_FILE = require.main?.path + '/db/dector.json';
 
 class ParserService {
   getAutoriaParser(userId: number) {
@@ -11,23 +13,16 @@ class ParserService {
 
 class ApiCommunicator {
 
-  static servers = [
-    {
-      host: 'dector-parser', // @todo Move to the env file.
-      port: 3000,
-      userId: 0
-    }
-  ];
-
   userId;
 
   constructor(userId: number) {
     this.userId = userId;
   }
 
-  getApi() {
-    // @todo Match server from ApiCommunicator.servers.
-    return new AutoriaParserApi({host: ApiCommunicator.servers[0].host, port: ApiCommunicator.servers[0].port});
+  async getApi() {
+    const servers = JSON.parse(await fs.readFile(DECTOR_FILE, {encoding: 'utf-8'})).parser.servers;
+    // @todo Match server with userId in 3.0.0.
+    return new AutoriaParserApi({host: servers[0].host, port: servers[0].port});
   }
 
 }
@@ -74,37 +69,10 @@ class AutoriaParser {
   }
 
   async getSellersPhoneNumbers(data: unknown) {
-    const api = this.apiCommunicator.getApi();
+    const api = await this.apiCommunicator.getApi();
     return await api.parseSearch(data);
   }
 
 }
 
 module.exports = ParserService;
-
-//     document.querySelectorAll('input').forEach(el => {
-//         if (el.getAttribute('type') === 'radio') {
-//             if (el.checked) {
-//                 const idAttribute = '#' + el.getAttribute('id');
-//                 const label = 'label' + enumElements(el.nextElementSibling);
-//                 const obj = {
-//                     'value': el.value,
-//                     'element': idAttribute,
-//                     'label': label
-//                 };
-//                 data.radio.push(obj);
-//             }
-//         }
-//     })
-//     document.querySelectorAll('select').forEach(el => {
-//         if (el.value > 0) {
-//             const allAttributesText = 'select' + enumElements(el);
-//             const obj = {
-//                 'value': el.value,
-//                 'element': allAttributesText
-//             };
-//             data.select.push(obj);
-//         }
-//     });
-//     const json = JSON.stringify(data);
-//
