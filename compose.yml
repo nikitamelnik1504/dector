@@ -10,14 +10,10 @@ services:
   core:
     build: core
     container_name: core
-    env_file:
-      - path: core/.env
-        required: true
     ports:
       - 3004:3000
     volumes:
       - ./db:/app/db
-      - ./core/files:/app/files
   android-server:
     build: android-server
     container_name: android-server

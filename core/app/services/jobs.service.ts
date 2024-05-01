@@ -178,7 +178,6 @@ class AutoriaWhatsappTarasJob extends Job {
 
     const phone_numbers = await parser.getSellersPhoneNumbers(this.config);
     const used_phone_numbers: Array<string> = JSON.parse(await fs.readFile(require.main?.path + '/db/autoria_taras_phones.json', {encoding: 'utf8'}));
-
     chatter.setMessage(this.config.message_to_seller);
     for (const phone_number of phone_numbers) {
       if (used_phone_numbers.includes(phone_number)) {
