@@ -4143,7 +4143,7 @@ table.tablesorter thead tr .headerSortDown {
 .perfect-scrollbar-on .sidebar,
 .perfect-scrollbar-on .main-panel {
   height: 100%;
-  max-height: 100%;
+  max-height: calc(100vh - 14%);
 }
 
 .footer {

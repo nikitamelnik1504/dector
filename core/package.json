@@ -1,6 +1,6 @@
 {
-  "name": "core",
-  "version": "1.0.0",
+  "name": "dector",
+  "version": "2.2.2-alpha",
   "description": "",
   "main": "app.js",
   "scripts": {
