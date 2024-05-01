@@ -3,6 +3,7 @@
  * @todo For example, puppeteer communicator.
  */
 const fs = require("fs").promises;
+import { fetch, Agent } from 'undici'
 const DECTOR_FILE = require.main?.path + '/db/dector.json';
 
 class ParserService {
@@ -49,10 +50,13 @@ class AutoriaParserApi {
           'Accept': 'application/json',
           'Content-Type': 'application/json'
         },
+        dispatcher: new Agent({
+          headersTimeout: 3600e3
+        }),
         body: JSON.stringify(data)
       })
     } catch (error) {
-      console.log(`Error executing the request: ${error}`);
+      console.error(error); // @todo Replace with throw in 3.0.0 version.
     }
 
     return await response?.json();
