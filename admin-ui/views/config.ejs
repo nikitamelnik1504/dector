@@ -65,8 +65,8 @@
                                         <div>
                                             <label>Auth status</label>
                                             <input id="whatsappAuthStatus" type="button" class="form-control m-0"
-                                                   placeholder="Whatsapp Auth Status" value="..."
-                                                   style="color: rgba(255, 255, 255, 0.6);"/>
+                                                   placeholder="Whatsapp Auth Status" value="Check status"
+                                                   style="color: rgba(255, 255, 255, 0.6);background: #9e9ef0;cursor: pointer"/>
                                         </div>
                                         <div class="ml-3 d-flex align-items-end">
                                             <input id="whatsappDeauthenticateButton" name="" type="button"
@@ -176,8 +176,16 @@
     }
   }
 
-  loadWhatsappAuthStatus();
   loadEmulatorStatus();
+
+  const whatsappAuthStatusButtonClickEvent = () => {
+    whatsappAuthStatus.removeEventListener('click', whatsappAuthStatusButtonClickEvent)
+    whatsappAuthStatus.value = '...';
+    whatsappAuthStatus.style.background = 'none';
+    whatsappAuthStatus.style.cursor = 'default';
+    loadWhatsappAuthStatus();
+  }
+  whatsappAuthStatus.addEventListener('click', whatsappAuthStatusButtonClickEvent);
 
   whatsappAuthenticateBtn.addEventListener('click', () => {
     whatsappAuthenticateBtn.classList.add('d-none');
