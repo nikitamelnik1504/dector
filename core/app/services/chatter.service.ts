@@ -257,6 +257,7 @@ class AndroidDeviceAgent {
       appAgent.setAppiumSession(<WebdriverIO.Browser>appiumSession);
       return this.appAgent = appAgent;
     } catch (error) {
+      await this.setAppiumAvailabilityStatus(true);
       throw error;
     }
   }
