@@ -47,17 +47,4 @@ async function deauth(req, res, next) {
   res.end();
 }
 
-async function sendMessage(req, res, next) {
-  if (req.body.userId === undefined) {
-    res.json({error: 'Error. Missing userId arg in the request.'});
-    return;
-  }
-
-  const chatterService = new ChatterService();
-  const chatter = await chatterService.getWhatsappChatter();
-
-  await chatter.sendMessage('0687726842');
-  res.end();
-}
-
-module.exports = {authStatus, auth, deauth, sendMessage};
+module.exports = {authStatus, auth, deauth};
