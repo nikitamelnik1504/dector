@@ -185,6 +185,14 @@ class WhatsappAndroidAppAgent extends AndroidAppAgent {
     return await this.elementClick('resourceId("com.whatsapp:id/menuitem_search")', 5000);
   }
 
+  async pressContinueButtonOnTheLogoutScreen() {
+    return await this.elementClick('resourceId("com.whatsapp:id/continue_button")', 5000);
+  }
+
+  async getLoggedOutScreen() {
+    return await this.findElement('resourceId("com.whatsapp:id/post_logout_title")', 5000)
+  }
+
   async getChatsScreen() {
     // @todo Implement screen open in 3.0.0 version.
     return await this.findElement('resourceId("com.whatsapp:id/fab")', 5000);
@@ -379,7 +387,7 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
 
     await appAgent.closeApp();
     await appAgent.openApp();
-    const status = !(await appAgent.getWelcomeEulaScreen() || await appAgent.getWelcomeLanguageScreen());
+    const status = !(await appAgent.getWelcomeEulaScreen() || await appAgent.getWelcomeLanguageScreen() || await appAgent.getLoggedOutScreen());
 
     await deviceAgent.stopAppAgent();
     this.androidCommunicator.stopDeviceAgent();
@@ -412,6 +420,9 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
 
     await appAgent.closeApp();
     await appAgent.openApp();
+    if (await appAgent.getLoggedOutScreen()) {
+      await appAgent.pressContinueButtonOnTheLogoutScreen();
+    }
     await appAgent.pressNextButtonOnTheWelcomeLanguageScreen();
     await appAgent.pressEulaAcceptButtonOnTheWelcomeEulaScreen();
     await appAgent.pressDotsButtonOnThePhoneNumberScreen();
