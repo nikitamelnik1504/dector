@@ -1,4 +1,5 @@
-const {ChatterService, ChatterError} = require('../services/chatter.service');
+const ChatterService = require('../framework/core/ChatterService');
+const ChatterError = require('../framework/core/ChatterError');
 
 async function authStatus(req, res, next) {
   if (req.query.userId === undefined) {

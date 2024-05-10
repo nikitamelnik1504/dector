@@ -1,4 +1,4 @@
-const JobsService = require('../services/jobs.service');
+const JobsService = require('../framework/core/JobsService');
 
 async function addJob(req, res, next) {
   if (req.body.userId === undefined) {

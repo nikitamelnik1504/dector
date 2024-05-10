@@ -1,5 +1,5 @@
 import JobsManager from "./JobsManager";
-import AutoriaWhatsappTarasJob from "../custom/Jobs/AutoriaWhatsappTarasJob";
+import AutoriaWhatsappTarasJob from "../custom/Job/AutoriaWhatsappTarasJob";
 
 const fs = require("fs").promises;
 
@@ -49,3 +49,5 @@ class JobsService {
   }
 
 }
+
+module.exports = JobsService;

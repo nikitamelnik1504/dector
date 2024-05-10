@@ -1,4 +1,4 @@
-const { ChatterService } = require('../services/chatter.service');
+const ChatterService = require('../framework/core/ChatterService');
 
 async function status(req, res, next) {
   if (req.query.userId === undefined) {

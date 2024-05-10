@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors')
-const JobsService = require("./app/services/jobs.service");
+
+const JobsService = require("./app/framework/core/JobsService");
+
 const routes = require("./app/routes");
 
 let jobsService;
