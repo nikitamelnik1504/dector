@@ -176,7 +176,15 @@ class AutoriaWhatsappTarasJob extends Job {
     // @todo Replace 0 user id by real in 3.0.0 version.
     const chatter = (new ChatterService()).getWhatsappChatter(0);
 
-    const phone_numbers = await parser.getSellersPhoneNumbers(this.config);
+    let phone_numbers;
+    try {
+      phone_numbers = await parser.getSellersPhoneNumbers(this.config);
+    } catch (error) {
+      throw error;
+    }
+    console.log('Check phone numbers:');
+    console.log(phone_numbers);
+
     const used_phone_numbers: Array<string> = JSON.parse(await fs.readFile(require.main?.path + '/db/autoria_taras_phones.json', {encoding: 'utf8'}));
     chatter.setMessage(this.config.message_to_seller);
     for (const phone_number of phone_numbers) {
@@ -188,6 +196,7 @@ class AutoriaWhatsappTarasJob extends Job {
       try {
         await chatter.sendMessage();
         used_phone_numbers.push(phone_number);
+        // @todo Separate try-catch blocks for a files write procedure.
         await fs.writeFile(require.main?.path + '/db/autoria_taras_phones.json', JSON.stringify(used_phone_numbers), {encoding: 'utf8'})
       } catch (error) {
         throw error;
