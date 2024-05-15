@@ -372,6 +372,7 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
 
   async getAuthorAuthorizationStatus() {
     let deviceAgent, appAgent;
+    let authorizationStatus;
 
     try {
       deviceAgent = await this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
@@ -385,19 +386,26 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
       throw error;
     }
 
-    await appAgent.closeApp();
-    await appAgent.openApp();
-    const status = !(await appAgent.getWelcomeEulaScreen() || await appAgent.getWelcomeLanguageScreen() || await appAgent.getLoggedOutScreen());
+    try {
+      await appAgent.closeApp();
+      await appAgent.openApp();
+      authorizationStatus = !(await appAgent.getWelcomeEulaScreen() || await appAgent.getWelcomeLanguageScreen() || await appAgent.getLoggedOutScreen());
+    } catch (error) {
+      await deviceAgent.stopAppAgent();
+      this.androidCommunicator.stopDeviceAgent();
+      throw error;
+    }
 
     await deviceAgent.stopAppAgent();
     this.androidCommunicator.stopDeviceAgent();
 
-    return status;
+    return authorizationStatus;
   }
 
   // @todo Implement await until the user finish qr code scanning or timeout.
   async authorizeAuthor() {
     let authorAuthorizationStatus;
+    let screenshot_path;
 
     try {
       authorAuthorizationStatus = await this.getAuthorAuthorizationStatus();
@@ -418,17 +426,23 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
       return; // @todo Throw error in 3.0.0 version.
     }
 
-    await appAgent.closeApp();
-    await appAgent.openApp();
-    if (await appAgent.getLoggedOutScreen()) {
-      await appAgent.pressContinueButtonOnTheLogoutScreen();
+    try {
+      await appAgent.closeApp();
+      await appAgent.openApp();
+      if (await appAgent.getLoggedOutScreen()) {
+        await appAgent.pressContinueButtonOnTheLogoutScreen();
+      }
+      await appAgent.pressNextButtonOnTheWelcomeLanguageScreen();
+      await appAgent.pressEulaAcceptButtonOnTheWelcomeEulaScreen();
+      await appAgent.pressDotsButtonOnThePhoneNumberScreen();
+      await appAgent.pressLinkAsCompanionDeviceButtonOnThePhoneNumberScreen();
+      await new Promise((resolve) => setTimeout(resolve, 10000));
+      screenshot_path = await appAgent.screenshot(require.main?.path + '/db', 'qr.png'); // @todo Replace with getScreenshot(filename: string) in 3.0.0 version.
+    } catch (error) {
+      await deviceAgent.stopAppAgent();
+      this.androidCommunicator.stopDeviceAgent();
+      throw error;
     }
-    await appAgent.pressNextButtonOnTheWelcomeLanguageScreen();
-    await appAgent.pressEulaAcceptButtonOnTheWelcomeEulaScreen();
-    await appAgent.pressDotsButtonOnThePhoneNumberScreen();
-    await appAgent.pressLinkAsCompanionDeviceButtonOnThePhoneNumberScreen();
-    await new Promise((resolve) => setTimeout(resolve, 10000));
-    const screenshot_path = await appAgent.screenshot(require.main?.path + '/db', 'qr.png'); // @todo Replace with getScreenshot(filename: string) in 3.0.0 version.
 
     await deviceAgent.stopAppAgent();
     this.androidCommunicator.stopDeviceAgent();
@@ -446,8 +460,14 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
       return; // @todo Throw error in 3.0.0 version.
     }
 
-    await appAgent.closeApp();
-    await deviceAgent.resetAppData('com.whatsapp');
+    try {
+      await appAgent.closeApp();
+      await deviceAgent.resetAppData('com.whatsapp');
+    } catch (error) {
+      await deviceAgent.stopAppAgent();
+      this.androidCommunicator.stopDeviceAgent();
+      throw error;
+    }
 
     await deviceAgent.stopAppAgent();
     this.androidCommunicator.stopDeviceAgent();
@@ -463,30 +483,32 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
       throw error;
     }
 
-    await appAgent.closeApp();
-    await appAgent.openApp();
+    try {
+      await appAgent.closeApp();
+      await appAgent.openApp();
 
-    // @todo Implement auth status check in 3.0.0 version.
+      // @todo Implement auth status check in 3.0.0 version.
 
-    if (!await appAgent.getChatsScreen()) {
+      if (!await appAgent.getChatsScreen()) {
+        throw new ChatterError('Author is not authorized.', 0);
+      }
+
+      await appAgent.pressMessageButtonOnTheChatsScreen();
+      await appAgent.pressSearchButtonOnTheSelectContactScreen();
+      await appAgent.pressSearchFieldOnTheSelectContactScreen();
+      await appAgent.setSearchFieldValueOnTheSelectContactScreen(<string>this.receiver);
+      if (await appAgent.checkSearchResultOnTheSelectContactScreen(<string>this.receiver)) {
+        await appAgent.pressSearchResultOnTheSelectContactScreen();
+        await appAgent.setMessageFieldValueOnTheContactChatScreen(<string>this.message);
+        await appAgent.pressSendMessageButtonOnTheContactChatScreen();
+      } else {
+        console.log('Contact: ' + this.receiver + ' is not found in Whatsapp.', 1);
+      }
+    } catch (error) {
       await deviceAgent.stopAppAgent();
       this.androidCommunicator.stopDeviceAgent();
-      throw new ChatterError('Author is not authorized.', 0);
+      throw error;
     }
-
-    await appAgent.pressMessageButtonOnTheChatsScreen();
-    await appAgent.pressSearchButtonOnTheSelectContactScreen();
-    await appAgent.pressSearchFieldOnTheSelectContactScreen();
-    await appAgent.setSearchFieldValueOnTheSelectContactScreen(<string>this.receiver);
-    if (!(await appAgent.checkSearchResultOnTheSelectContactScreen(<string>this.receiver))) {
-      await deviceAgent.stopAppAgent();
-      this.androidCommunicator.stopDeviceAgent();
-      console.log('Contact: ' + this.receiver + ' is not found in Whatsapp.', 1);
-      return ; // @todo Do we need throw?
-    }
-    await appAgent.pressSearchResultOnTheSelectContactScreen();
-    await appAgent.setMessageFieldValueOnTheContactChatScreen(<string>this.message);
-    await appAgent.pressSendMessageButtonOnTheContactChatScreen();
 
     await deviceAgent.stopAppAgent();
     this.androidCommunicator.stopDeviceAgent();

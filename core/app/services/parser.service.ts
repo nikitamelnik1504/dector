@@ -56,7 +56,7 @@ class AutoriaParserApi {
         body: JSON.stringify(data)
       })
     } catch (error) {
-      console.error(error); // @todo Replace with throw in 3.0.0 version.
+      throw error;
     }
 
     return await response?.json();
