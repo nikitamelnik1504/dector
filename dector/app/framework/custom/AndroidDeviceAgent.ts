@@ -154,7 +154,7 @@ class AndroidDeviceAgent {
         }
       });
     } catch (error) {
-      // @todo Throw error in 3.0.0 version.
+      throw error;
     }
 
     return session;
