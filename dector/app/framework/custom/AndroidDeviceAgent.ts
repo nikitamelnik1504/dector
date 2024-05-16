@@ -45,6 +45,9 @@ class AndroidDeviceAgent {
     await fs.writeFile(DECTOR_FILE, JSON.stringify(dectorConfig), {encoding: 'utf-8'});
   }
 
+  /**
+   * @todo Implement AppAgent error type in 3.0.0.
+   */
   async startAppAgent(appName: string): Promise<WhatsappAndroidAppAgent> {
     if (!(appName in AndroidDeviceAgent.appAgents)) {
       throw 'Missing agent for the current app.'

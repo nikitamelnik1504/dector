@@ -19,12 +19,13 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
     try {
       deviceAgent = await this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
     } catch (error) { // @todo Implement DeviceAgent error type in 3.0.0.
-      return; // @todo Throw error in 3.0.0 version.
+      throw error;
     }
 
     try {
       appAgent = await deviceAgent.startAppAgent('Whatsapp');
     } catch (error) { // @todo Implement AppAgent error type in 3.0.0.
+      this.androidCommunicator.stopDeviceAgent();
       throw error;
     }
 
@@ -63,9 +64,15 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
 
     try {
       deviceAgent = await this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
+    } catch (error) { // @todo Implement DeviceAgent error type in 3.0.0.
+      throw error;
+    }
+
+    try {
       appAgent = await deviceAgent.startAppAgent('Whatsapp');
-    } catch (error) {
-      return; // @todo Throw error in 3.0.0 version.
+    } catch (error) { // @todo Implement AppAgent error type in 3.0.0.
+      this.androidCommunicator.stopDeviceAgent();
+      throw error;
     }
 
     try {
@@ -97,9 +104,15 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
 
     try {
       deviceAgent = await this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
+    } catch (error) { // @todo Implement DeviceAgent error type in 3.0.0.
+      throw error;
+    }
+
+    try {
       appAgent = await deviceAgent.startAppAgent('Whatsapp');
-    } catch (error) {
-      return; // @todo Throw error in 3.0.0 version.
+    } catch (error) { // @todo Implement AppAgent error type in 3.0.0.
+      this.androidCommunicator.stopDeviceAgent();
+      throw error;
     }
 
     try {
@@ -120,8 +133,14 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
 
     try {
       deviceAgent = await this.androidCommunicator.startDeviceAgent(); // @todo Implement async (agent pings, all checks and so on).
+    } catch (error) { // @todo Implement DeviceAgent error type in 3.0.0.
+      throw error;
+    }
+
+    try {
       appAgent = await deviceAgent.startAppAgent('Whatsapp');
-    } catch (error) {
+    } catch (error) { // @todo Implement AppAgent error type in 3.0.0.
+      this.androidCommunicator.stopDeviceAgent();
       throw error;
     }
 
