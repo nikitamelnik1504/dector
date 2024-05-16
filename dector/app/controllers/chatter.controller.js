@@ -1,5 +1,4 @@
 const ChatterService = require('../framework/core/ChatterService');
-const ChatterError = require('../framework/core/ChatterError');
 
 async function authStatus(req, res, next) {
   if (req.query.userId === undefined) {
@@ -14,7 +13,7 @@ async function authStatus(req, res, next) {
     res.json({status: await chatter.getAuthorAuthorizationStatus() ? 'authenticated' : 'not authenticated'});
   } catch (error) {
     console.log(error);
-    if (error instanceof ChatterError && error.statusCode === 31) {
+    if (error.statusCode === 31) { // @todo Implement error type check for ChatterError class.
       res.json({status: 'device_is_busy'});
     }
   }
