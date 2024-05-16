@@ -17,7 +17,7 @@ let jobsService;
   jobsService = await JobsService.initialize();
 
   app.listen(3000, () => {
-    console.log('Core node app has been started.');
+    console.log('Dector app has been started.');
   });
 
 })();

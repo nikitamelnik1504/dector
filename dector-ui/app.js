@@ -29,5 +29,5 @@ app.get('/config', (req, res, next) => {
 // })
 
 app.listen(3000, () => {
-  console.log('Admin UI node app has been started.');
+  console.log('Dector UI app has been started.');
 });
