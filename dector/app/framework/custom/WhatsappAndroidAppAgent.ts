@@ -100,6 +100,15 @@ class WhatsappAndroidAppAgent extends AndroidAppAgent {
   async pressNextButtonOnTheWelcomeLanguageScreen() {
     return await this.elementClick('resourceId("com.whatsapp:id/next_button")', 5000);
   }
+
+  async getDisappearingMessagesScreen() {
+    return await this.findElement('resourceId("com.whatsapp:id/ephemeral_nux_title")', 5000);
+  }
+
+  async pressOkButtonOnTheDisappearingMessagesScreen() {
+    return await this.elementClick('resourceId("com.whatsapp:id/ephemeral_nux_ok")', 5000);
+  }
+
 }
 
 export default WhatsappAndroidAppAgent;

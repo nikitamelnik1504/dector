@@ -151,6 +151,7 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
       // @todo Implement auth status check in 3.0.0 version.
 
       if (!await appAgent.getChatsScreen()) {
+        // @todo Run getAuthorAuthorizationStatus() in 3.0.0 version if the chats screen is missing.
         throw new ChatterError('Author is not authorized.', 0);
       }
 
@@ -160,6 +161,11 @@ class WhatsappAndroidChatter implements WhatsappChatterInterface {
       await appAgent.setSearchFieldValueOnTheSelectContactScreen(<string>this.receiver);
       if (await appAgent.checkSearchResultOnTheSelectContactScreen(<string>this.receiver)) {
         await appAgent.pressSearchResultOnTheSelectContactScreen();
+
+        if (await appAgent.getDisappearingMessagesScreen()) {
+          await appAgent.pressOkButtonOnTheDisappearingMessagesScreen();
+        }
+
         await appAgent.setMessageFieldValueOnTheContactChatScreen(<string>this.message);
         await appAgent.pressSendMessageButtonOnTheContactChatScreen();
       } else {
