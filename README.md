@@ -1,5 +1,5 @@
 # Dector
-This project collect people phone numbers from AutoRia and send messages to them via WhatsApp.
+This project collect people's data from websites and send messages to them via WhatsApp.
 
 ## Structure
 - `android-server` - Android emulator with Appium (_to install WhatsApp_).
