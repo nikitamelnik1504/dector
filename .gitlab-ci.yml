@@ -1,8 +1,7 @@
 stages:
   - build
-  - deploy
 
-production_build:
+stable_build:
   image: docker:latest
   services:
     - name: docker:dind
@@ -18,21 +17,4 @@ production_build:
     - docker build -t registry.gitlab.com/scfw2/dector .
     - docker push registry.gitlab.com/scfw2/dector
   only:
-    - 2.3.2-alpha
-
-production_deploy:
-  stage: deploy
-  before_script:
-    - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client git -y )'
-    - eval $(ssh-agent -s)
-    - ssh-add <(echo "$REMOTE_KEY" | base64 -d)
-    - mkdir -p ~/.ssh
-    - chmod 700 ~/.ssh
-    - ssh-keyscan ${REMOTE_HOST} >> ~/.ssh/known_hosts
-    - chmod 644 ~/.ssh/known_hosts
-  script:
-    - ssh ${REMOTE_USER}@${REMOTE_HOST} "cd $REMOTE_ROOT;docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin <<<$CI_REGISTRY_PASSWORD;docker compose up dector --build -d;docker logout"
-  only:
-    - 2.3.2-alpha
-  dependencies:
-    - production_build
+    - master
