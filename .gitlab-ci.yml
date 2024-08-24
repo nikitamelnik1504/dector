@@ -1,5 +1,6 @@
 stages:
   - build
+  - deploy
 
 stable_build:
   image: docker:latest
@@ -17,4 +18,19 @@ stable_build:
     - docker build -t registry.gitlab.com/scfw2/dector .
     - docker push registry.gitlab.com/scfw2/dector
   only:
-    - master
+    - 3.0.0-alpha
+
+scfw_do_deploy:
+  stage: deploy
+  before_script:
+    - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client git -y )'
+    - eval $(ssh-agent -s)
+    - ssh-add <(echo "$REMOTE_KEY" | base64 -d)
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan ${REMOTE_HOST} >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    - ssh ${REMOTE_USER}@${REMOTE_HOST} "cd ${REMOTE_ROOT};docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin <<<$CI_REGISTRY_PASSWORD;docker compose up --build -d dector;docker logout"
+  only:
+    - 3.0.0-alpha
