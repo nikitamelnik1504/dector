@@ -1,0 +1,9 @@
+class Validator {
+
+  definition() {
+  }
+
+  data() {
+  }
+
+}
