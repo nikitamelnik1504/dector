@@ -31,11 +31,19 @@ class WhatsappAndroidAppAgent extends AndroidAppAgent {
   }
 
   async getWelcomeLanguageScreen() {
+    if (await this.getRomAlert()) {
+      await this.closeRomAlert();
+    }
+
     // @todo Implement screen open in 3.0.0 version.
     return await this.findElement('resourceId("com.whatsapp:id/next_button")', 5000);
   }
 
   async getWelcomeEulaScreen() {
+    if (await this.getRomAlert()) {
+      await this.closeRomAlert();
+    }
+
     // @todo Implement screen open in 3.0.0 version.
     return await this.findElement('resourceId("com.whatsapp:id/eula_accept")', 5000);
   }
@@ -65,6 +73,10 @@ class WhatsappAndroidAppAgent extends AndroidAppAgent {
   }
 
   async pressEulaAcceptButtonOnTheWelcomeEulaScreen() {
+    if (await this.getRomAlert()) {
+      await this.closeRomAlert();
+    }
+
     return await this.elementClick('resourceId("com.whatsapp:id/eula_accept")', 5000);
   }
 
@@ -77,6 +89,10 @@ class WhatsappAndroidAppAgent extends AndroidAppAgent {
   }
 
   async pressMessageButtonOnTheChatsScreen() {
+    if (await this.getRomAlert()) {
+      await this.closeRomAlert();
+    }
+
     return await this.elementClick('resourceId("com.whatsapp:id/fab")', 5000);
   }
 
@@ -89,10 +105,17 @@ class WhatsappAndroidAppAgent extends AndroidAppAgent {
   }
 
   async getLoggedOutScreen() {
+    if (await this.getRomAlert()) {
+      await this.closeRomAlert();
+    }
+
     return await this.findElement('resourceId("com.whatsapp:id/post_logout_title")', 5000)
   }
 
   async getChatsScreen() {
+    if (await this.getRomAlert()) {
+      await this.closeRomAlert();
+    }
     // @todo Implement screen open in 3.0.0 version.
     return await this.findElement('resourceId("com.whatsapp:id/fab")', 5000);
   }
