@@ -1,5 +1,5 @@
 const express = require('express');
-const {getVersion} = require("../controllers/system.controller");
+const {getVersion} = require("./system.controller");
 const router = express.Router();
 
 router.get('/version', getVersion);

@@ -1,5 +1,5 @@
 const express = require('express');
-const {authStatus, auth, deauth} = require("../controllers/chatter.controller");
+const {authStatus, auth, deauth} = require("./chatter.controller");
 const router = express.Router();
 
 // @todo Pass /whatsapp/ as request arg to the controller in 3.0.0 version.
