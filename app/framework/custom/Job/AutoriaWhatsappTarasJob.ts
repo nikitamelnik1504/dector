@@ -1,5 +1,4 @@
 import Job from "../../core/Job";
-const ChatterService = require("../../core/ChatterService");
 const ParserService = require('../../core/ParserService');
 
 const fs = require("fs").promises;
