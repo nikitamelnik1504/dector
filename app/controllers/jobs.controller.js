@@ -38,7 +38,7 @@ const downloadParsedNumbers = async (req, res) => {
       const phoneNumbers = parsedNumbers[jobId];
 
       // Формуємо CSV: додаємо заголовок і кожному номеру додаємо порядковий номер
-      const csvContent = ['Index,Phone Number', ...phoneNumbers.map((num, index) => `${index + 1},${num}`)].join('\n');
+      const csvContent = ['Index,Phone Number','URL', ...phoneNumbers.map((data, index) => `${index + 1},${data.phoneNumber},${data.url}`)].join('\n');
 
       // Налаштовуємо заголовки для відповіді, щоб клієнт міг завантажити CSV файл
       res.setHeader('Content-Type', 'text/csv');

@@ -70,6 +70,7 @@ class AutoriaWhatsappTarasJob extends Job {
     const parser = new ParserService().getAutoriaParser(0);
 
     let phone_numbers;
+
     try {
       phone_numbers = await parser.getSellersPhoneNumbers(this.config);
     } catch (error) {
@@ -113,7 +114,7 @@ class AutoriaWhatsappTarasJob extends Job {
       }
     }
 
-    let parsed_numbers: Record<string, string[]> = {};
+    let parsed_numbers: Record<string, Array<{ phoneNumber: string, url: string }>> = {};
     try {
       parsed_numbers = JSON.parse(await fs.readFile(parsedNumbersPath, { encoding: 'utf8' }));
     } catch (error) {
@@ -126,11 +127,11 @@ class AutoriaWhatsappTarasJob extends Job {
       }
     }
 
-    let new_phone_numbers: Array<string> = [];
+    let new_phone_numbers: Array<{ phoneNumber: string, url: string }> = [];
     for (const phone_number of phone_numbers) {
-      if (!used_phone_numbers.includes(phone_number)) {
-        used_phone_numbers.push(phone_number);
-        new_phone_numbers.push(phone_number);
+      if (!used_phone_numbers.includes(phone_number.phoneNumber)) {
+        used_phone_numbers.push(phone_number.phoneNumber);
+        new_phone_numbers.push({ phoneNumber: phone_number.phoneNumber, url: phone_number.url });
       }
     }
 
