@@ -1,8 +1,10 @@
 const express = require('express');
-const {addJob, jobsList} = require("../controllers/jobs.controller");
+const { addJob, jobsList, downloadParsedNumbers } = require("../controllers/jobs.controller");
+
 const router = express.Router();
 
 router.post('/add', addJob);
 router.get('/list', jobsList);
+router.get('/download-parsed-numbers/:jobId', downloadParsedNumbers);
 
-module.exports = router
+module.exports = router;

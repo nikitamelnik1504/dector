@@ -1,4 +1,5 @@
 import Job from "../../core/Job";
+import * as path from "node:path";
 const ParserService = require('../../core/ParserService');
 
 const fs = require("fs").promises;
@@ -66,35 +67,120 @@ class AutoriaWhatsappTarasJob extends Job {
   }
 
   async run() {
-    // @todo Replace 0 user id by real in 3.0.0 version.
-    const parser = (new ParserService().getAutoriaParser(0));
-    // @todo Replace 0 user id by real in 3.0.0 version.
-
+    const parser = new ParserService().getAutoriaParser(0);
 
     let phone_numbers;
     try {
       phone_numbers = await parser.getSellersPhoneNumbers(this.config);
     } catch (error) {
-      throw error;
+      if (error instanceof Error) {
+        throw error;
+      } else {
+        throw new Error(String(error));
+      }
     }
+
     console.log('Check phone numbers:');
     console.log(phone_numbers);
 
-    const used_phone_numbers: Array<string> = JSON.parse(await fs.readFile(require.main?.path + '/db/autoria_taras_phones.json', {encoding: 'utf8'}));
-    for (const phone_number of phone_numbers) {
-      if (used_phone_numbers.includes(phone_number)) {
-        continue;
-      }
+    const dbPath = require.main?.path + '/db';
+    const usedPhonesPath = path.join(dbPath, 'autoria_taras_phones.json');
+    const parsedNumbersPath = path.join(dbPath, 'parsed_numbers.json');
 
-      try {
-        used_phone_numbers.push(phone_number);
-        // @todo Separate try-catch blocks for a files write procedure.
-        await fs.writeFile(require.main?.path + '/db/autoria_taras_phones.json', JSON.stringify(used_phone_numbers), {encoding: 'utf8'})
-      } catch (error) {
+    // Створюємо папку, якщо вона не існує
+    try {
+      await fs.mkdir(dbPath, { recursive: true });
+    } catch (error) {
+      if (error instanceof Error) {
         throw error;
+      } else {
+        throw new Error(String(error));
       }
     }
+
+    let used_phone_numbers: Array<string> = [];
+    try {
+      used_phone_numbers = JSON.parse(
+          await fs.readFile(usedPhonesPath, { encoding: 'utf8' })
+      );
+    } catch (error) {
+      if (error instanceof Error) {
+        if ((error as any).code !== 'ENOENT') {
+          throw error;
+        }
+      } else {
+        throw new Error(String(error));
+      }
+    }
+
+    let parsed_numbers: Record<string, string[]> = {};
+    try {
+      parsed_numbers = JSON.parse(await fs.readFile(parsedNumbersPath, { encoding: 'utf8' }));
+    } catch (error) {
+      if (error instanceof Error) {
+        if ((error as any).code !== 'ENOENT') {
+          throw error;
+        }
+      } else {
+        throw new Error(String(error));
+      }
+    }
+
+    let new_phone_numbers: Array<string> = [];
+    for (const phone_number of phone_numbers) {
+      if (!used_phone_numbers.includes(phone_number)) {
+        used_phone_numbers.push(phone_number);
+        new_phone_numbers.push(phone_number);
+      }
+    }
+
+    // Оновлюємо основний список номерів
+    try {
+      await fs.writeFile(
+          usedPhonesPath,
+          JSON.stringify(used_phone_numbers, null, 2),
+          { encoding: 'utf8' }
+      );
+    } catch (error) {
+      if (error instanceof Error) {
+        throw error;
+      } else {
+        throw new Error(String(error));
+      }
+    }
+
+    // Додаємо нові номери до parsed_numbers.json
+    if (new_phone_numbers.length > 0) {
+      // Знаходимо перший доступний ідентифікатор (0, 1, 2 ...)
+      let jobId = 0;
+      while (parsed_numbers.hasOwnProperty(jobId.toString())) {
+        jobId++;
+      }
+
+      // Додаємо нові номери за знайденим jobId
+      parsed_numbers[jobId.toString()] = new_phone_numbers;
+
+      try {
+        await fs.writeFile(
+            parsedNumbersPath,
+            JSON.stringify(parsed_numbers, null, 2),
+            { encoding: 'utf8' }
+        );
+      } catch (error) {
+        if (error instanceof Error) {
+          throw error;
+        } else {
+          throw new Error(String(error));
+        }
+      }
+
+      console.log(`Added ${new_phone_numbers.length} new phone numbers under jobId ${jobId}`);
+    } else {
+      console.log('No new phone numbers found.');
+    }
   }
+
+
 }
 
 export default AutoriaWhatsappTarasJob;
