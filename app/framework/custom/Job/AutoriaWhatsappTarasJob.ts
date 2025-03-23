@@ -180,8 +180,6 @@ class AutoriaWhatsappTarasJob extends Job {
       console.log('No new phone numbers found.');
     }
   }
-
-
 }
 
 export default AutoriaWhatsappTarasJob;
