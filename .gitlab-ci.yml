@@ -17,4 +17,4 @@ stable_build:
     - docker build -t registry.gitlab.com/scfw2/dector .
     - docker push registry.gitlab.com/scfw2/dector
   only:
-    - master
+    - 2.3.2-alpha-lite
